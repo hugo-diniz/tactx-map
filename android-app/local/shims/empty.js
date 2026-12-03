@@ -1,0 +1,2 @@
+/* Modules Node sans équivalent utile dans l'application (courrier SMTP, OCR, processus) : objets vides ; les appels d'exécution échouent proprement. */
+module.exports = { execFile: (c, a, o, cb) => { const f = typeof o === "function" ? o : cb; if (f) f(Object.assign(new Error("ENOENT " + c), { code: "ENOENT" })); }, tmpdir: () => "/tmp", connect() { throw new Error("réseau Node indisponible"); }, platform: () => "browser" };

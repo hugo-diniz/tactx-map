@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-notheme><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TACTX MAP</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/svg+xml" href="tactx-mark.svg"><link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="../brand/tokens.css?v=13">
+<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="../brand/prefs.css?v=14"><script src="../prefs.js?v=14"></script></head><body>
+<header>
+  <a class="brand" href="./"><img src="tactx-mark.svg" alt="" width="28" height="28"><b>TACTX</b><span>MAP</span></a>
+  <a class="home" href="../" title="TACTX MW">← TACTX MW</a>
+  <select id="lang" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option></select>
+  <form id="sf"><input id="q" placeholder="Town, ZIP, MGRS or lat, lon" autocomplete="off" spellcheck="false"><button class="b go">GO</button><button type="button" class="b loc" id="loc" aria-label="Use my location">⌖</button></form>
+</header>
+<div id="app">
+<aside data-tab="print">
+  <nav id="tabs"><button data-tab="print" class="on">Print</button><button data-tab="garmin">Garmin</button><button data-tab="atak">ATAK</button></nav>
+  <h2>Scale</h2>
+  <div class="seg" id="scale">
+    <button data-v="5000" title="Urban: building detail (NATO urban / city plan)">1:5K<small data-nt></small></button>
+    <button data-v="10000" title="Urban: city plan, blocks and buildings">1:10K<small data-nt></small></button>
+    <button data-v="15000" title="Orienteering">1:15K<small data-nt></small></button>
+    <button data-v="24000" title="USGS 7.5 minute">1:24K<small data-nt></small></button>
+    <button data-v="25000" class="on" title="French army / IGN TOP 25, NATO tactical">1:25K<small data-nt></small></button>
+    <button data-v="48000" title="USGS">1:48K<small data-nt></small></button>
+    <button data-v="50000" title="French army / NATO tactical">1:50K<small data-nt></small></button>
+    <button data-v="100000" title="French army / NATO operational">1:100K<small data-nt></small></button>
+    <button data-v="200000" title="Operational / regional">1:200K<small data-nt></small></button>
+    <button data-v="250000" title="NATO JOG / strategic">1:250K<small data-nt></small></button>
+  </div>
+  <div class="seg two" id="orient"><button data-v="portrait" class="on">Portrait</button><button data-v="landscape">Landscape</button></div>
+  <div class="opt"><span>Paper</span><div class="seg" id="paper"><button data-v="letter" class="on">US Letter</button><button data-v="a4">A4</button><button data-v="a3">A3</button></div></div>
+  <p class="hint" id="dimtxt" data-nt></p>
+
+  <h2>Pages <span id="n"></span></h2>
+  <p class="hint" data-ih="pages"></p>
+  <ul id="pages" data-nt></ul>
+  <div class="row"><button class="b" id="clear">Clear all</button><button class="b" id="undo" disabled>Undo</button><button class="b" id="redo" disabled>Redo</button></div>
+  <button class="b" id="zoomp">Zoom to pages</button>
+
+  <div class="tabpane" data-pane="print">
+    <div class="row3"><button class="b main" id="dl" disabled>Download</button><button class="b main" id="print" disabled>Print</button><button class="b main" id="share">Share</button></div>
+    <p class="hint" id="est" data-nt></p>
+    <p class="hint" data-ih="print"></p>
+    <div class="opt"><span>Sheet language</span><div class="seg" id="slang"><button data-v="en">EN</button><button data-v="fr">FR</button></div></div>
+    <div class="opt"><span>Quality</span><div class="seg" data-k="qual"><button data-v="draft">Draft</button><button data-v="std" class="on">Standard</button><button data-v="high">High</button></div></div>
+    <label class="sw"><span>Assembly page</span><input type="checkbox" data-x="xover"><i></i></label>
+    <label class="sw"><span>Ruler &amp; protractor sheet</span><input type="checkbox" data-x="xtools"><i></i></label>
+    <label class="sw"><span>Waypoint list (GPX/KML)</span><input type="checkbox" data-x="xwpt"><i></i></label>
+  </div>
+  <div class="tabpane" data-pane="garmin">
+    <p class="hint" data-ih="garmin"></p>
+    <button class="b main wide" id="garmin" disabled>Download Garmin KMZ</button>
+  </div>
+  <div class="tabpane" data-pane="atak">
+    <p class="hint" data-ih="atak"></p>
+    <button class="b main wide" id="atak" disabled>Download ATAK KMZ</button>
+  </div>
+  <div id="prog" hidden><div class="pbar"><i id="pfill"></i></div><div class="row"><button class="b" id="cancel">Cancel</button><button class="b" id="retry" hidden>Retry</button></div></div>
+  <p class="hint" id="msg" data-nt></p>
+
+  <h2>Map</h2>
+  <div class="opt"><span>Units</span><div class="seg" data-k="units"><button data-v="metric" class="on">Metric</button><button data-v="imperial">Imperial</button></div></div>
+  <div class="opt"><span>Labels</span><div class="seg" data-k="labels"><button data-v="sparse">Sparse</button><button data-v="full" class="on">Full</button></div></div>
+  <div class="opt"><span>Ink</span><div class="seg" data-k="ink"><button data-v="colour" class="on">Colour</button><button data-v="bw">B&amp;W</button><button data-v="eco">Eco</button><button data-v="night">Night</button></div></div>
+  <p class="hint">Eco saves ink; Night is red on black for red-light use. Applied to the PDF and the KMZ.</p>
+  <div class="opt"><span>Hillshade</span><div class="seg" data-k="hill"><button data-v="off">Off</button><button data-v="soft" class="on">Soft</button><button data-v="sharp">Sharp</button></div></div>
+  <div class="opt"><span>Contours</span><div class="seg" data-k="cont"><button data-v="off">Off</button><button data-v="sparse" class="on">Sparse</button><button data-v="full">Full</button></div></div>
+  <div class="opt"><span>Secondary</span><div class="seg" data-k="sec"><button data-v="off" class="on">Off</button><button data-v="utm">UTM</button><button data-v="ll">Lat/Long</button></div></div>
+  <div id="mainsw" data-nt></div>
+  <details class="morel"><summary>More layers</summary><div id="more" data-nt></div></details>
+
+  <h2>Favorites &amp; history</h2>
+  <div class="row"><input id="favname" maxlength="80" placeholder="Name (optional)" autocomplete="off" aria-label="Name (optional)"><button class="b" id="favadd">★ Save this view</button></div>
+  <details class="morel" id="favbox" open><summary>Favorites</summary><ul class="mine" id="favs" data-nt></ul></details>
+  <details class="morel" id="histbox"><summary>History</summary><ul class="mine" id="hist" data-nt></ul><div class="row"><button class="b" id="histclr">Clear history</button></div></details>
+  <div class="row"><button class="b" id="favdef" hidden>Use these settings as my defaults</button></div>
+  <p class="hint" id="favmsg" data-nt></p><p class="hint" id="favin" data-nt hidden></p>
+
+  <h2>Tools</h2>
+  <div class="row3"><button class="b" id="meas">Measure</button><label class="b filebtn">Import GPX / KML<input type="file" id="gpxf" accept=".gpx,.kml,application/gpx+xml,application/vnd.google-earth.kml+xml" hidden></label></div>
+  <div class="row"><button class="b" id="gpxclr" disabled>Clear track</button><button class="b" id="g-tools">Ruler &amp; protractor</button></div>
+  <label class="sw"><span>Local tile cache (offline)</span><input type="checkbox" id="offl"><i></i></label>
+  <div class="row"><button class="b" id="prefetch" disabled>Save this area offline</button></div>
+  <p class="hint" id="offmsg" data-nt></p>
+
+  <p class="hint docs" data-ih="docs"></p>
+  <div class="row3"><button class="b" id="g-legend">Legend</button><button class="b" id="g-print">Printing guide</button><button class="b" id="g-terrain">Terrain guide</button></div>
+  <p class="hint credits" data-ih="credits"></p>
+  <p class="hint ver" data-nt>TACTX MAP · TACTX MW 2.10.1 · 2026-11-17</p>
+</aside>
+<div id="mapwrap"><div id="map"></div>
+  <div id="badge" data-nt></div><div id="gm" data-nt></div><div id="mpanel" data-nt hidden></div><div id="pill" data-nt hidden></div><div id="fit" data-nt hidden></div>
+  <div id="dim"><button id="d2" class="on">2D</button><button id="d3">3D</button></div></div>
+</div>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="vendor/maplibre-contour.js"></script>
+<script src="vendor/proj4.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/geomag.js"></script>
+<script src="../account.js?v=14"></script><script src="i18n.js?v=13"></script><script src="logo.js?v=13"></script><script src="geo.js?v=13"></script><script src="styleopts.js?v=13"></script><script src="layout.js?v=13"></script><script src="icons.js?v=13"></script><script src="printstyle.js?v=13"></script>
+<script src="legend-data.js?v=13"></script>
+<script src="sheets.js?v=13"></script><script src="track.js?v=13"></script><script src="legend.js?v=13"></script><script src="app.js?v=13"></script>
+</body></html>

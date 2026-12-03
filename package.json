@@ -1,0 +1,20 @@
+{
+ "name": "tactx-map-tests",
+ "private": true,
+ "scripts": {
+  "test": "node test/geo.test.js && node test/layout.test.js && node test/styleopts.test.js && node test/printstyle.test.js && node test/i18n.test.js && node test/smoke.test.js && node --no-warnings test/api.test.js && node --no-warnings test/library.test.js && node --no-warnings test/mooc.test.js && node --no-warnings test/mooc-en.test.js && node --no-warnings test/account.test.js && node --no-warnings test/mail.test.js && node --no-warnings test/newsletter.test.js && node --no-warnings test/stage.test.js",
+  "e2e": "node test/e2e.js",
+    "e2e:account": "node test/account.e2e.js",
+  "dev": "node --no-warnings dev/server.js",
+  "library:fetch": "node tools/fetch-library.js",
+  "mooc:build": "node tools/build-mooc.js"
+ },
+ "devDependencies": {
+  "jspdf": "2.5.2",
+  "proj4": "2.12.1",
+  "qrcode-generator": "1.4.4",
+  "jsdom": "^25.0.0",
+  "@maplibre/maplibre-gl-style-spec": "^20.4.0"
+ },
+ "version": "2.10.1"
+}

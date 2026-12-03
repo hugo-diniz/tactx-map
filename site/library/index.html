@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
+<title>Bibliothèque — TACTX MW</title>
+<meta name="description" content="Bibliothèque de PDF TACTX MW : survie, orientation, montagne, infanterie, artillerie. Recherche plein texte, étiquettes et carte mentale.">
+<link rel="icon" href="../brand/tactx-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../brand/tokens.css?v=13"><link rel="stylesheet" href="../style.css?v=13"><link rel="stylesheet" href="library.css?v=13"><link rel="stylesheet" href="../brand/prefs.css?v=14"><script src="../prefs.js?v=14"></script><script src="../theme.js?v=13"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../" aria-label="TACTX MW"><img src="../brand/tactx-mark.svg" alt=""><span class="bt">TACTX <b>MW</b></span></a>
+  <nav class="main-nav"><a href="../#context" data-i="nav_context">Contexte</a><a href="../#solution" data-i="nav_solution">Solution</a><a href="../#history" data-i="nav_history">Histoire</a><a href="./" data-i="nav_library" aria-current="page">Bibliothèque</a><a href="../mooc/" data-i="nav_mooc">Formation</a><a href="../#contact" data-i="nav_contact">Contact</a></nav>
+  <details class="more" id="more"><summary data-i="nav_more">Plus</summary><div class="menu"><a class="sm" href="../#context" data-i="nav_context">Contexte</a><a class="sm" href="../#solution" data-i="nav_solution">Solution</a><a class="sm" href="../#history" data-i="nav_history">Histoire</a><a class="sm" href="./" data-i="nav_library">Bibliothèque</a><a class="sm" href="../mooc/" data-i="nav_mooc">Formation</a><a class="sm" href="../#contact" data-i="nav_contact">Contact</a><a href="../#goals" data-i="nav_goals">Objectifs</a><a href="../#timeline" data-i="nav_timeline">Calendrier</a><a href="../#budget" data-i="nav_budget">Budget</a><a href="../#team" data-i="nav_team">Équipe</a><a href="../#risks" data-i="nav_risks">Risques</a><a href="../#notes" data-i="nav_notes">Nouveautés</a><a href="../brand/" data-i="brandpage">Charte graphique</a><a href="../admin/" data-i="admin">Administration</a></div></details>
+  <a class="btn sm keep" href="../map/" data-i="nav_open">Ouvrir la carte →</a>
+  <button class="theme" id="theme" type="button"><i></i></button>
+  <select class="lang" id="lang" aria-label="Langue / Language"><option value="fr">FR</option><option value="en">EN</option></select>
+</div></header>
+<main>
+<section class="lib-head"><div class="wrap"><div class="crumb"><a href="../">TACTX MW</a> / <span data-i="nav_library">Bibliothèque</span></div><div class="head-split"><div><h1 data-i="title">Bibliothèque</h1><p data-i="lead"></p></div><div class="ill-frame" data-ill="library"></div></div></div></section>
+<div class="wrap app">
+  <aside class="side">
+    <div><h2 data-i="f_search">Recherche</h2><div class="searchbox"><input id="q" type="search" list="sugg" autocomplete="off" spellcheck="false" aria-label="Recherche"><button id="qx" type="button" aria-label="Effacer" hidden>×</button></div><datalist id="sugg"></datalist><p class="fine" id="ftnote" style="margin:8px 0 0"></p></div>
+    <div><h2 data-i="f_theme">Thèmes</h2><div class="chips2" id="themes"></div></div>
+    <div><h2 data-i="f_tags">Étiquettes</h2><div class="chips2" id="tags"></div><button class="reset" id="moretags" type="button" style="margin-top:8px"></button></div>
+    <div id="mine" hidden><h2>Mon espace</h2><div class="chips2" id="minefav"></div><div id="recent"></div><p class="hint" id="minein" hidden></p></div>
+    <button class="reset" id="reset" type="button" hidden data-i="reset">Réinitialiser les filtres</button>
+  </aside>
+  <div>
+    <div class="toolbar"><div class="count" id="count" role="status" aria-live="polite"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><div class="seg2" id="viewseg" role="group"><button type="button" data-v="list" data-i="v_list">Liste</button><button type="button" data-v="map" data-i="v_map">Mindmap</button></div><div class="seg2" id="modeseg" role="group"><button type="button" data-m="theme" data-i="m_theme">Par thème</button><button type="button" data-m="tag" data-i="m_tag">Par étiquette</button></div></div></div>
+    <div id="mapbox" class="mapwrap"><svg id="mm" viewBox="0 0 1000 640" role="group" aria-label="Carte mentale de la bibliothèque"></svg><p class="hint" id="hint"></p></div>
+    <div class="detail crop" id="detail" hidden></div>
+    <ol class="results" id="list" hidden></ol>
+    <p class="note2" id="note"></p>
+  </div>
+</div>
+</main>
+<footer><div class="wrap"><div>TACTX MW 2.10.1 — Military Work</div><div><a href="../">← TACTX MW</a> · <a href="../map/" data-i="nav_open">Ouvrir la carte →</a></div></div></footer>
+<script src="../illus.js?v=1"></script><script src="../account.js?v=14"></script><script src="library.js?v=13"></script>
+</body></html>

@@ -1,0 +1,53 @@
+{
+  "id": "b5",
+  "title": "Alerting, signalling, being rescued",
+  "summary": "Call the emergency services correctly, make yourself seen, stay or move, find your way without instruments.",
+  "objectives": ["Raise a complete alert", "Use the standardised distress signals", "Decide whether to stay or move", "Find your way with the sun, shadows and stars"],
+  "lessons": [
+    {
+      "title": "Raising the alert",
+      "blocks": [
+        { "t": "p", "x": "In France, as throughout Europe, **112** is the single emergency number. In the mountains, it leads to the specialised rescue services (PGHM, CRS Montagne). At sea, use **196** (CROSS) or VHF channel 16. **114** lets deaf and hard-of-hearing people send an emergency text message. 112 can get through even without coverage from your own operator if another network picks up, and on some phones without a SIM card." },
+        { "t": "h", "x": "The alert message" },
+        { "t": "ul", "x": ["**Who**: your name, your number, the number of people", "**Where**: grid reference or coordinates, name of the place, description of the terrain", "**What**: nature of the accident, number and condition of casualties, actions already taken", "**When**: time of the accident", "**Need**: helicopter, stretcher, specific equipment"] },
+        { "t": "p", "x": "Do not hang up until the dispatcher tells you to, keep the phone on and free, save the battery. If the network is weak, a **text message** sometimes goes through when a call fails." },
+        { "t": "key", "x": ["112 European number, 114 text message", "Message: who, where, what, when, need", "Do not hang up before being cleared to"] }
+      ]
+    },
+    {
+      "title": "Making yourself seen",
+      "blocks": [
+        { "t": "ul", "x": ["**Audible or visual mountain distress signal**: **6 signals per minute** (whistle, light, mirror), then a minute's pause; repeat. The reply is **3 signals per minute**", "**Mirror**: aim the reflection at the aircraft or the search area", "**Fire and smoke**: three fires in a triangle, or a smoky fire (green leaves) by day", "**Ground signs**: large, contrasting, at least 3 m. **V**: need assistance · **X**: need medical help · **→**: direction taken", "**Bright clothing**: spread out clothes or brightly coloured fabric"] },
+        { "t": "p", "x": "A **PLB distress beacon** (406 MHz) or a **satellite phone** transmits a located alert, even without mobile coverage." },
+        { "t": "h", "x": "With a helicopter" },
+        { "t": "p", "x": "Clear away anything that could blow off, stay visible, **approach only on a sign from the crew**, avoid the rear of the aircraft and the uphill side of the terrain." },
+        { "t": "key", "x": ["6 signals/min, reply 3/min", "V = need assistance, X = need medical help", "PLB or satellite phone if there is no coverage"] }
+      ]
+    },
+    {
+      "title": "Staying or moving; finding your way without a compass",
+      "blocks": [
+        { "t": "p", "x": "As a general rule, **stay near** the place where you reported your route: that is where the rescuers will search first. Move only if:" },
+        { "t": "ul", "x": ["your position is **dangerous** (flood, avalanche, rockfall)", "you know with certainty the direction of a nearby shelter or road", "nobody knows where you are and no alert is possible"] },
+        { "t": "h", "x": "Finding your way without a compass" },
+        { "t": "ul", "x": ["**Sun**: it rises roughly in the east and sets in the west (exactly so only at the equinoxes). At solar noon, it is due south in the northern hemisphere", "**Analogue watch** (northern hemisphere): point the hour hand at the sun; south lies halfway between that hand and the noon line (1 p.m. in summer time)", "**Stick and shadow**: plant a stick, mark the tip of the shadow, wait about 15 min, mark again: the line between the two marks runs from **west** (first) to **east** (second)", "**Pole Star**: extend five times the distance between the two stars on the edge of the \"pan\" of the Plough (Big Dipper)"] },
+        { "t": "warn", "x": "The \"moss side\" of trees is **not** a reliable indicator of north." },
+        { "t": "key", "x": ["Stay near the reported place, unless in danger", "Stick and shadow: west → east", "Moss does not give north"] }
+      ]
+    }
+  ],
+  "quiz": [
+    { "id": "b5-q1", "q": "Which European emergency number should you use first?", "o": ["112", "15", "3115", "17"], "why": "112 is the single European number." },
+    { "id": "b5-q2", "q": "What is the mountain distress signal with a whistle or a light?", "o": ["One long continuous signal", "1 signal per second", "3 signals per minute", "6 signals per minute, then a minute's pause"], "why": "Six per minute; the reply is three per minute." },
+    { "id": "b5-q3", "q": "What does a large \"X\" marked on the ground mean?", "o": ["Need medical help", "No need", "Direction of north", "Dangerous area"], "why": "X: need medical help (V: need assistance)." },
+    { "id": "b5-q4", "q": "What should you generally do if you are lost and someone knows your route?", "o": ["Stay near the reported point and make yourself visible", "Cut across the mountain", "Leave the area immediately", "Turn off all your lights"], "why": "The rescuers will search first at the planned place." },
+    { "id": "b5-q5", "q": "What does a good alert message contain?", "o": ["The dinner menu", "The full route of the last three years", "Who, where, what, when, need", "Only \"help\""], "why": "A structured alert speeds up the rescue." },
+    { "id": "b5-q6", "q": "What is the flaw in finding north by the moss on trees?", "o": ["None", "It requires a tool", "It works only at night", "It is not reliable"], "why": "Dampness depends on many other factors." },
+    { "id": "b5-q7", "q": "With the stick-and-shadow method, what does the line between the two marks represent?", "o": ["North-east", "South-west", "West-east", "North-south"], "why": "The first mark is to the west, the second to the east." },
+    { "id": "b5-q8", "q": "What does PLB stand for?", "o": ["Dotted line", "Light panel", "Personal locator beacon", "Waterproof pouch"], "why": "Personal Locator Beacon, transmitting on 406 MHz." },
+    { "id": "b5-q9", "q": "Which number allows an emergency text message for deaf and hard-of-hearing people?", "o": ["118", "115", "114", "116"], "why": "114 is an accessible emergency number." },
+    { "id": "b5-q10", "q": "You spot a rescue helicopter. What should you do?", "o": ["Run towards it", "Throw stones at it", "Stay visible, secure loose objects, wait for a sign from the crew before approaching", "Turn off your lights"], "why": "The crew guides the approach." },
+    { "id": "b5-q11", "q": "You have reported your route, it is foggy and you are safe. What do you decide?", "o": ["Walk in the fog", "Climb higher", "Go down a ravine", "Wait in shelter for the fog to end"], "why": "Moving blind increases the risk." },
+    { "id": "b5-q12", "q": "Where does the Sun generally set?", "o": ["Always exactly in the north", "In the south", "In the west, approximately", "At the zenith"], "why": "In the west, with a variation according to season." }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "b4",
+  "title": "Fire and food",
+  "summary": "Light a fire safely, cook, and know what you can and cannot eat.",
+  "objectives": ["Bring together the fire triangle and prepare a fire site", "Light, maintain and put out a fire safely", "Apply cautious rules for eating in the wild"],
+  "lessons": [
+    {
+      "title": "Fire: principles and preparation",
+      "blocks": [
+        { "t": "p", "x": "A fire provides warmth, light, drinking water (by boiling), cooking, morale and a signal. It needs three elements, the **fire triangle**: **fuel**, **oxidiser** (the oxygen in the air) and **heat**. Remove one and the fire goes out." },
+        { "t": "h", "x": "Prepare before lighting" },
+        { "t": "ul", "x": ["**Tinder** (very fine, dry material: birch bark, dry grasses, a cotton pad coated with petroleum jelly, shavings)", "**Kindling** (twigs, from the thickness of a matchstick to that of a pencil)", "**Medium wood, then large wood**, in sufficient quantity"] },
+        { "t": "p", "x": "Gather **everything** before striking the match. In damp conditions, look for wood that is **dead but still on the tree**, split it to reach the dry inside, and raise the fire on a platform of logs to insulate it from the wet ground." },
+        { "t": "ul", "x": ["Ways of lighting: lighter, **storm matches**, ferrocerium rod, magnifying glass. Friction is a last resort, and very difficult"] },
+        { "t": "key", "x": ["Fire triangle: fuel, oxygen, heat", "Gather tinder, kindling and large wood before lighting", "Standing dead wood, dry heart"] }
+      ]
+    },
+    {
+      "title": "Fire safety and regulations",
+      "blocks": [
+        { "t": "ul", "x": ["**Clear** a circle of at least 3 m (leaves, grass, branches) or build the fire on mineral soil", "No fire **under low branches**, near roots or peat, or in strong wind", "Never leave a fire unattended", "**Put it out completely**: drench, stir, drench again until the ashes are cold to the touch", "Respect the **regulations**: in France, forest fires are strictly controlled (prefectoral orders, fire-risk periods, bans in many forest areas)"] },
+        { "t": "warn", "x": "Never use embers, charcoal or a stove indoors or in a closed shelter: **carbon monoxide** is odourless and deadly." },
+        { "t": "note", "x": "In a genuine emergency, people's safety comes first, but an uncontrolled fire can make the situation worse and start a wildfire." },
+        { "t": "key", "x": ["Clear 3 m, watch it, put it out until cold", "No fire in a closed shelter: carbon monoxide", "Find out about local regulations"] }
+      ]
+    },
+    {
+      "title": "Eating in the wild",
+      "blocks": [
+        { "t": "p", "x": "You can survive several weeks without eating, whereas water, shelter and alerting are priorities. Eat what you brought, in small regular amounts, and drink at the same time (digesting protein uses water). In extreme cold, energy needs increase." },
+        { "t": "ul", "x": ["Favour **carbohydrates and fats**: quick and lasting energy", "In case of hypothermia or exhaustion, quick sugar helps, but does not replace shelter and warmth"] },
+        { "t": "warn", "x": "**Never eat** a mushroom, berry or plant that you cannot identify **with certainty**. \"Universal edibility tests\" (taste a little, wait) are dangerous: some poisonings (amanitas, hemlock) are delayed and deadly." },
+        { "t": "p", "x": "Hunting and fishing in a survival situation use a lot of energy for an uncertain gain and are regulated. For an outing of one to three days, simply add **extra rations** to those planned." },
+        { "t": "key", "x": ["Priority: shelter, water, alerting before food", "No universal edibility test is reliable", "Plan extra rations"] }
+      ]
+    }
+  ],
+  "quiz": [
+    { "id": "b4-q1", "q": "What are the three elements of the fire triangle?", "o": ["Wood, water, air", "Matches, paper, wood", "Heat, cold, wind", "Fuel, oxidiser, heat"], "why": "Fuel, oxygen (oxidiser) and heat." },
+    { "id": "b4-q2", "q": "What is tinder?", "o": ["An ash", "A type of lighter", "A very fine, dry material that ignites easily", "A large log"], "why": "It is the ignition medium." },
+    { "id": "b4-q3", "q": "How do you put out a campfire properly?", "o": ["Drench, stir, drench again until the ashes are cold", "Cover it with leaves", "Let it die on its own", "Cover it with branches"], "why": "A fire that looks out can still smoulder." },
+    { "id": "b4-q4", "q": "Why should you not use embers in a closed shelter?", "o": ["Because it takes up space", "Because it gives too much light", "Because of odourless, deadly carbon monoxide", "Because it smells bad"], "why": "CO is a silent asphyxiant." },
+    { "id": "b4-q5", "q": "What should you do if all the wood is damp?", "o": ["Look for standing dead wood, split it to reach the dry heart, raise the fire site", "Use petrol", "Give up on the fire", "Burn plastics"], "why": "The inside of dead wood often stays dry." },
+    { "id": "b4-q6", "q": "Why are \"universal edibility tests\" on plants dangerous?", "o": ["They make you thirsty", "Some poisons have delayed effects or are deadly at low doses", "They are forbidden", "They are too slow"], "why": "No immediate reaction proves nothing." },
+    { "id": "b4-q7", "q": "What minimum distance should you clear around the fire site?", "o": ["About 3 m", "10 cm", "50 m", "1 m"], "why": "To limit the risk of spreading." },
+    { "id": "b4-q8", "q": "Why drink when eating protein-rich foods?", "o": ["Because digestion uses water", "Because they are salty", "Because it is polite", "To avoid cramps"], "why": "Water is needed to eliminate urea." },
+    { "id": "b4-q9", "q": "In France, in a fire-risk period, lighting a fire in the forest is:", "o": ["Compulsory", "Often regulated or banned depending on local orders", "Always allowed", "Banned only at night"], "why": "You must check locally." },
+    { "id": "b4-q10", "q": "Which means of lighting is the most reliable in the rain?", "o": ["A wet lighter", "A storm match or a protected lighter", "Friction of wood", "An ordinary match"], "why": "Storm matches burn despite wind and damp." },
+    { "id": "b4-q11", "q": "Which priority comes before food?", "o": ["None", "Hunting", "Shelter, water and alerting", "Fishing"], "why": "You can go for weeks without eating." }
+  ]
+}

@@ -1,0 +1,1567 @@
+{
+  "hero": {
+    "tagline": {
+      "fr": "Des cartes de terrain exactes, et une bibliothèque de référence.",
+      "en": "Exact field maps, and a reference library."
+    },
+    "summary": {
+      "fr": "Des cartes topographiques exactes, prêtes à imprimer. Chez vous, sans compte, même hors ligne.",
+      "en": "Exact topographic maps, ready to print. On your machine, no account, even offline."
+    },
+    "figures": [
+      {
+        "v": "10",
+        "l": {
+          "fr": "échelles, 1:5K à 1:250K",
+          "en": "scales, 1:5K to 1:250K"
+        }
+      },
+      {
+        "v": "A4·A3·Letter",
+        "l": {
+          "fr": "formats papier",
+          "en": "paper formats"
+        }
+      },
+      {
+        "v": "PDF·KMZ",
+        "l": {
+          "fr": "exports PDF, Garmin, ATAK",
+          "en": "PDF, Garmin, ATAK exports"
+        }
+      }
+    ]
+  },
+  "context": {
+    "problem": {
+      "fr": "Sur le terrain, la carte papier reste le support qui ne tombe pas en panne : ni batterie, ni réseau, ni brouillage. Mais la produire à la bonne échelle, avec la grille MGRS et la bonne zone, demande aujourd'hui des outils en ligne, des comptes, ou des logiciels SIG lourds à maîtriser.",
+      "en": "In the field, the paper map is the medium that never fails: no battery, no network, no jamming. But producing it at the right scale, with the MGRS grid and the right area, still takes online tools, accounts or heavy GIS software to master."
+    },
+    "points": [
+      {
+        "h": {
+          "fr": "Échelle fiable",
+          "en": "Reliable scale"
+        },
+        "p": {
+          "fr": "Une carte imprimée à la mauvaise taille fausse toutes les distances. Il faut pouvoir le vérifier à la règle.",
+          "en": "A map printed at the wrong size distorts every distance. You must be able to check it with a ruler."
+        }
+      },
+      {
+        "h": {
+          "fr": "Dépendance au réseau",
+          "en": "Network dependence"
+        },
+        "p": {
+          "fr": "Les générateurs en ligne exigent une connexion et un compte, au moment même où l'on prépare une mission.",
+          "en": "Online generators require a connection and an account, exactly when a mission is being prepared."
+        }
+      },
+      {
+        "h": {
+          "fr": "Une seule échelle ne suffit pas",
+          "en": "One scale is not enough"
+        },
+        "p": {
+          "fr": "Un îlot urbain, un itinéraire tactique et un secteur opératif ne se lisent pas à la même échelle.",
+          "en": "A city block, a tactical route and an operational sector are not read at the same scale."
+        }
+      },
+      {
+        "h": {
+          "fr": "Maîtrise des données",
+          "en": "Data control"
+        },
+        "p": {
+          "fr": "Les zones consultées et exportées ne devraient pas dépendre d'un service tiers : l'auto-hébergement et le cache local réduisent cette exposition.",
+          "en": "The areas viewed and exported should not depend on a third-party service: self-hosting and the local cache reduce that exposure."
+        }
+      }
+    ],
+    "facts": [
+      {
+        "v": "34",
+        "l": {
+          "fr": "couches cartographiques actives",
+          "en": "active map layers"
+        }
+      },
+      {
+        "v": "3",
+        "l": {
+          "fr": "formats papier : Letter, A4, A3",
+          "en": "paper formats: Letter, A4, A3"
+        }
+      },
+      {
+        "v": "0",
+        "l": {
+          "fr": "compte, abonnement ou télémétrie",
+          "en": "account, subscription or telemetry"
+        }
+      }
+    ],
+    "feedback": [
+      {
+        "q": {
+          "fr": "« Le téléchargement dure 8 à 10 minutes pour une page. »",
+          "en": "“The download takes 8 to 10 minutes for one page.”"
+        },
+        "a": {
+          "fr": "Retour utilisateur → refonte du rendu en v7 : moteur réutilisé, pages en parallèle, couche FEMA ignorée hors États-Unis.",
+          "en": "User feedback → rendering rework in v7: reused engine, parallel pages, FEMA layer skipped outside the US."
+        }
+      },
+      {
+        "q": {
+          "fr": "« Le mode nuit fait un PDF juste noir. »",
+          "en": "“Night mode produces a PDF that is just black.”"
+        },
+        "a": {
+          "fr": "Retour utilisateur → mode Nuit refait en v8 sur le modèle d'une carte sombre (fond anthracite, traits clairs).",
+          "en": "User feedback → Night mode redone in v8 on the model of a dark map (charcoal background, light lines)."
+        }
+      },
+      {
+        "q": {
+          "fr": "« Il faut les échelles de l'armée française et OTAN, dont une échelle urbaine. »",
+          "en": "“We need French army and NATO scales, including an urban scale.”"
+        },
+        "a": {
+          "fr": "Retour utilisateur → échelles 1:5K, 1:10K, 1:100K, 1:200K et 1:250K ajoutées en v8.",
+          "en": "User feedback → 1:5K, 1:10K, 1:100K, 1:200K and 1:250K scales added in v8."
+        }
+      }
+    ]
+  },
+  "goals": {
+    "targets": [
+      {
+        "v": "100 mm",
+        "l": {
+          "fr": "barre de contrôle imprimée sur chaque page pour vérifier l'échelle",
+          "en": "check bar printed on every page to verify the scale"
+        }
+      },
+      {
+        "v": "1:5K → 1:250K",
+        "l": {
+          "fr": "10 échelles couvrant l'urbain au stratégique",
+          "en": "10 scales from urban to strategic"
+        }
+      },
+      {
+        "v": "< 1 min",
+        "l": {
+          "fr": "objectif de rendu par page en usage normal (à mesurer sur le terrain)",
+          "en": "target render time per page in normal use (to be measured in the field)"
+        }
+      },
+      {
+        "v": "100 %",
+        "l": {
+          "fr": "fonctionnement sans compte, hébergé chez vous",
+          "en": "runs without an account, hosted by you"
+        }
+      },
+      {
+        "v": "9",
+        "l": {
+          "fr": "documents officiels en bibliothèque, avec recherche et mindmap",
+          "en": "official documents in the library, with search and mind map"
+        }
+      }
+    ],
+    "in": [
+      {
+        "fr": "Génération de cartes PDF, KMZ Garmin et ATAK à partir de données ouvertes",
+        "en": "PDF, Garmin KMZ and ATAK KMZ map generation from open data"
+      },
+      {
+        "fr": "Grille MGRS, courbes, ombrage, cartouche et légende",
+        "en": "MGRS grid, contours, hillshade, collar and legend"
+      },
+      {
+        "fr": "Import GPX/KML, mesure, planche règle / romer / rapporteur",
+        "en": "GPX/KML import, measure tool, ruler / romer / protractor sheet"
+      },
+      {
+        "fr": "Interface et feuilles en français et en anglais",
+        "en": "French and English interface and sheets"
+      },
+      {
+        "fr": "Site de présentation, notes de mise à jour et administration",
+        "en": "Presentation site, update notes and administration"
+      },
+      {
+        "fr": "Bibliothèque de PDF : survie, infanterie, artillerie, montagne, orientation (première sélection de 9 documents)",
+        "en": "PDF library: survival, infantry, artillery, mountain, navigation (first selection of 9 documents)"
+      }
+    ],
+    "out": [
+      {
+        "fr": "Navigation en temps réel ou guidage GPS",
+        "en": "Real-time navigation or GPS guidance"
+      },
+      {
+        "fr": "Données classifiées ou produits cartographiques officiels : seules les données ouvertes sont utilisées",
+        "en": "Classified data or official map products: only open data is used"
+      },
+      {
+        "fr": "Navigation aérienne : les obstacles sont des données OSM bénévoles",
+        "en": "Air navigation: obstacles are volunteered OSM data"
+      },
+      {
+        "fr": "Détermination officielle des zones inondables (FEMA)",
+        "en": "Official flood-zone determination (FEMA)"
+      },
+      {
+        "fr": "Hébergement public : l'outil est conçu pour un usage local ou en réseau privé",
+        "en": "Public hosting: the tool is designed for local or private-network use"
+      },
+      {
+        "fr": "Diffusion de documents dont les droits ne sont pas clairs ou qui ne sont pas publics",
+        "en": "Distributing documents whose rights are unclear or that are not public"
+      }
+    ]
+  },
+  "solution": {
+    "steps": [
+      {
+        "h": {
+          "fr": "Cadrer",
+          "en": "Frame"
+        },
+        "p": {
+          "fr": "Cherchez un lieu ou une référence MGRS, choisissez l'échelle, le papier et l'orientation.",
+          "en": "Search a place or MGRS reference, choose the scale, paper and orientation."
+        }
+      },
+      {
+        "h": {
+          "fr": "Choisir les pages",
+          "en": "Pick the pages"
+        },
+        "p": {
+          "fr": "Cliquez ou glissez : le cadre d'export s'affiche, les pages s'aimantent entre elles.",
+          "en": "Click or drag: the export frame appears and pages snap together."
+        }
+      },
+      {
+        "h": {
+          "fr": "Régler",
+          "en": "Tune"
+        },
+        "p": {
+          "fr": "Couches, relief, courbes, encre (couleur, N&B, éco, nuit), langue de la feuille, qualité.",
+          "en": "Layers, terrain, contours, ink (colour, B&W, eco, night), sheet language, quality."
+        }
+      },
+      {
+        "h": {
+          "fr": "Exporter",
+          "en": "Export"
+        },
+        "p": {
+          "fr": "PDF à imprimer à 100 %, KMZ Garmin ou ATAK, avec page d'assemblage et feuille d'outils.",
+          "en": "PDF to print at 100 %, Garmin or ATAK KMZ, with assembly page and tools sheet."
+        }
+      }
+    ],
+    "deliverables": [
+      {
+        "t": {
+          "fr": "TACTX MAP : générateur de cartes (PDF, Garmin, ATAK)",
+          "en": "TACTX MAP: map generator (PDF, Garmin, ATAK)"
+        },
+        "s": "done"
+      },
+      {
+        "t": {
+          "fr": "10 échelles, 3 formats papier, grille adaptée à chaque échelle",
+          "en": "10 scales, 3 paper formats, grid adapted to each scale"
+        },
+        "s": "done"
+      },
+      {
+        "t": {
+          "fr": "Import GPX/KML, mesure, planche d'outils, page d'assemblage",
+          "en": "GPX/KML import, measure, tools sheet, assembly page"
+        },
+        "s": "done"
+      },
+      {
+        "t": {
+          "fr": "Site TACTX MW, notes de mise à jour et portail d'administration",
+          "en": "TACTX MW site, update notes and admin portal"
+        },
+        "s": "done"
+      },
+      {
+        "t": {
+          "fr": "Cache hors ligne des tuiles (Docker/nginx)",
+          "en": "Offline tile cache (Docker/nginx)"
+        },
+        "s": "check"
+      },
+      {
+        "t": {
+          "fr": "Exports Garmin et ATAK validés sur appareils réels",
+          "en": "Garmin and ATAK exports validated on real devices"
+        },
+        "s": "check"
+      },
+      {
+        "t": {
+          "fr": "Rendu avec de vraies données sur différents matériels",
+          "en": "Rendering with real data on different hardware"
+        },
+        "s": "next"
+      },
+      {
+        "t": {
+          "fr": "Bibliothèque de PDF : 9 documents, recherche, étiquettes, carte mentale (copies locales à récupérer)",
+          "en": "PDF library: 9 documents, search, tags, mind map (local copies to be fetched)"
+        },
+        "s": "done"
+      },
+      {
+        "t": {
+          "fr": "Histoire illustrée des cartes militaires sur le site",
+          "en": "Illustrated history of military maps on the site"
+        },
+        "s": "done"
+      },
+      {
+        "t": {
+          "fr": "Thème clair et sombre du site",
+          "en": "Light and dark site theme"
+        },
+        "s": "done"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "date": {
+        "fr": "15 nov. 2026",
+        "en": "Nov 15, 2026"
+      },
+      "s": "done",
+      "t": {
+        "fr": "Fondations",
+        "en": "Foundations"
+      },
+      "d": {
+        "fr": "Première version : carte, grille MGRS, relief, courbes, exports.",
+        "en": "First release: map, MGRS grid, terrain, contours, exports."
+      }
+    },
+    {
+      "date": {
+        "fr": "16 nov. 2026",
+        "en": "Nov 16, 2026"
+      },
+      "s": "done",
+      "t": {
+        "fr": "Légende et cartouche",
+        "en": "Legend and collar"
+      },
+      "d": {
+        "fr": "Légende, guides et cartouche repris à l'identique.",
+        "en": "Legend, guides and collar reproduced identically."
+      }
+    },
+    {
+      "date": {
+        "fr": "17 nov. 2026",
+        "en": "Nov 17, 2026"
+      },
+      "s": "done",
+      "t": {
+        "fr": "Fonctions avancées",
+        "en": "Advanced features"
+      },
+      "d": {
+        "fr": "FR/EN, A4/A3, hors ligne, GPX/KML, mesure, encres, rendu rapide, échelles armée/OTAN.",
+        "en": "FR/EN, A4/A3, offline, GPX/KML, measure, inks, fast rendering, army/NATO scales."
+      }
+    },
+    {
+      "date": {
+        "fr": "17 nov. 2026",
+        "en": "Nov 17, 2026"
+      },
+      "s": "now",
+      "t": {
+        "fr": "Site et identité",
+        "en": "Site and identity"
+      },
+      "d": {
+        "fr": "Site TACTX MW, administration, charte graphique commune.",
+        "en": "TACTX MW site, administration, shared graphic charter."
+      }
+    },
+    {
+      "date": {
+        "fr": "17 nov. 2026",
+        "en": "Nov 17, 2026"
+      },
+      "s": "now",
+      "t": {
+        "fr": "Bibliothèque PDF",
+        "en": "PDF library"
+      },
+      "d": {
+        "fr": "Première sélection de 9 publications publiques, catalogue, recherche et mindmap. À enrichir, notamment en français.",
+        "en": "First selection of 9 public publications, catalogue, search and mind map. To be extended, notably in French."
+      }
+    },
+    {
+      "date": {
+        "fr": "À planifier",
+        "en": "To be scheduled"
+      },
+      "s": "next",
+      "t": {
+        "fr": "Validation terrain",
+        "en": "Field validation"
+      },
+      "d": {
+        "fr": "Essais Garmin/ATAK, cache hors ligne et rendu sur matériel réel.",
+        "en": "Garmin/ATAK trials, offline cache and rendering on real hardware."
+      }
+    },
+    {
+      "date": {
+        "fr": "À définir",
+        "en": "To be defined"
+      },
+      "s": "next",
+      "t": {
+        "fr": "Livraison",
+        "en": "Delivery"
+      },
+      "d": {
+        "fr": "Version stable documentée. Date à fixer avec le porteur du projet.",
+        "en": "Documented stable release. Date to be set with the project owner."
+      }
+    }
+  ],
+  "budget": {
+    "intro": {
+      "fr": "TACTX repose sur des briques libres et des données ouvertes : le coût direct est faible. Les montants ci-dessous sont à compléter par le porteur du projet.",
+      "en": "TACTX relies on free software and open data: direct costs are low. The amounts below are to be completed by the project owner."
+    },
+    "lines": [
+      {
+        "l": {
+          "fr": "Licences logicielles",
+          "en": "Software licences"
+        },
+        "a": {
+          "fr": "0 €",
+          "en": "€0"
+        },
+        "n": {
+          "fr": "MapLibre, nginx, Node, jsPDF… : toutes libres",
+          "en": "MapLibre, nginx, Node, jsPDF…: all open source"
+        }
+      },
+      {
+        "l": {
+          "fr": "Données cartographiques",
+          "en": "Map data"
+        },
+        "a": {
+          "fr": "0 €",
+          "en": "€0"
+        },
+        "n": {
+          "fr": "OpenStreetMap, relief AWS, OpenFreeMap : gratuits, dons encouragés",
+          "en": "OpenStreetMap, AWS terrain, OpenFreeMap: free, donations encouraged"
+        }
+      },
+      {
+        "l": {
+          "fr": "Hébergement",
+          "en": "Hosting"
+        },
+        "a": {
+          "fr": "0 € si matériel existant",
+          "en": "€0 on existing hardware"
+        },
+        "n": {
+          "fr": "Un conteneur Docker sur votre machine ou un serveur privé",
+          "en": "One Docker container on your machine or a private server"
+        }
+      },
+      {
+        "l": {
+          "fr": "Serveur de tuiles dédié (option)",
+          "en": "Dedicated tile server (option)"
+        },
+        "a": {
+          "fr": "À chiffrer",
+          "en": "To be quoted"
+        },
+        "n": {
+          "fr": "Pour ne plus dépendre d'OpenFreeMap en production",
+          "en": "To stop depending on OpenFreeMap in production"
+        }
+      },
+      {
+        "l": {
+          "fr": "Temps de développement et maintenance",
+          "en": "Development and maintenance time"
+        },
+        "a": {
+          "fr": "À chiffrer",
+          "en": "To be quoted"
+        },
+        "n": {
+          "fr": "Évolutions, tests terrain, documentation",
+          "en": "Improvements, field tests, documentation"
+        }
+      },
+      {
+        "l": {
+          "fr": "Bibliothèque PDF : sélection et droits",
+          "en": "PDF library: selection and rights"
+        },
+        "a": {
+          "fr": "À chiffrer",
+          "en": "To be quoted"
+        },
+        "n": {
+          "fr": "Temps de tri et de vérification des licences ; stockage négligeable",
+          "en": "Time to sort and check licences; storage negligible"
+        }
+      }
+    ],
+    "model": {
+      "fr": "Outil libre et auto-hébergé : pas de modèle commercial défini à ce stade. Pistes : financement par l'organisation utilisatrice, subvention de développement, ou soutien aux services de données libres.",
+      "en": "Free, self-hosted tool: no commercial model defined at this stage. Options: funding by the user organisation, a development grant, or support for the open-data services."
+    },
+    "need": {
+      "fr": "Besoin de financement : à définir (voir Contenu dans l'administration).",
+      "en": "Funding need: to be defined (see Content in the administration)."
+    }
+  },
+  "team": {
+    "members": [
+      {
+        "name": {
+          "fr": "Porteur du projet",
+          "en": "Project owner"
+        },
+        "role": {
+          "fr": "Pilotage, besoin terrain, validation",
+          "en": "Direction, field needs, validation"
+        },
+        "skills": {
+          "fr": "À renseigner dans l'administration",
+          "en": "To be filled in the administration"
+        }
+      },
+      {
+        "name": "Claude (Anthropic)",
+        "role": {
+          "fr": "Conception et développement logiciel",
+          "en": "Software design and development"
+        },
+        "skills": {
+          "fr": "Cartographie web, rendu PDF, interface, tests automatisés",
+          "en": "Web mapping, PDF rendering, interface, automated tests"
+        }
+      }
+    ],
+    "partners": [
+      {
+        "name": "OpenStreetMap",
+        "d": {
+          "fr": "Données routes, bâtiments, lieux",
+          "en": "Roads, buildings, places data"
+        }
+      },
+      {
+        "name": "OpenFreeMap · OpenMapTiles",
+        "d": {
+          "fr": "Tuiles vectorielles et style",
+          "en": "Vector tiles and style"
+        }
+      },
+      {
+        "name": "AWS Terrain Tiles",
+        "d": {
+          "fr": "Relief pour ombrage et courbes",
+          "en": "Terrain for hillshade and contours"
+        }
+      },
+      {
+        "name": "MapLibre GL",
+        "d": {
+          "fr": "Moteur de rendu cartographique",
+          "en": "Map rendering engine"
+        }
+      },
+      {
+        "name": "OpenSeaMap · FEMA",
+        "d": {
+          "fr": "Carte marine, zones inondables (USA)",
+          "en": "Marine chart, flood zones (US)"
+        }
+      }
+    ],
+    "note": {
+      "fr": "Les partenaires listés sont les sources et briques libres utilisées ; aucun partenariat contractuel n'est déclaré à ce jour.",
+      "en": "Listed partners are the open sources and components used; no contractual partnership is declared to date."
+    }
+  },
+  "risks": [
+    {
+      "r": {
+        "fr": "Dépendance à des serveurs de tuiles tiers",
+        "en": "Dependence on third-party tile servers"
+      },
+      "lvl": "high",
+      "m": {
+        "fr": "Cache local hors ligne, enregistrement de zones, serveur de tuiles dédié en option.",
+        "en": "Local offline cache, area saving, optional dedicated tile server."
+      }
+    },
+    {
+      "r": {
+        "fr": "Exports Garmin / ATAK non validés sur appareils",
+        "en": "Garmin / ATAK exports not yet validated on devices"
+      },
+      "lvl": "high",
+      "m": {
+        "fr": "Campagne d'essais terrain avant la version stable.",
+        "en": "Field-trial campaign before the stable release."
+      }
+    },
+    {
+      "r": {
+        "fr": "Échelle d'impression faussée par le réglage de l'imprimante",
+        "en": "Print scale distorted by printer settings"
+      },
+      "lvl": "mid",
+      "m": {
+        "fr": "Barre de contrôle de 100 mm et guide d'impression sur chaque page.",
+        "en": "100 mm check bar and printing guide on every page."
+      }
+    },
+    {
+      "r": {
+        "fr": "Droits de diffusion et contenu sensible des documents de la bibliothèque",
+        "en": "Distribution rights and sensitive content of library documents"
+      },
+      "lvl": "high",
+      "m": {
+        "fr": "Ne publier que des documents publics ou sous licence libre ; vérifier chaque document ; source et licence affichées.",
+        "en": "Publish only public or openly licensed documents; check each one; source and licence displayed."
+      }
+    },
+    {
+      "r": {
+        "fr": "Données ouvertes incomplètes ou obsolètes",
+        "en": "Open data incomplete or outdated"
+      },
+      "lvl": "mid",
+      "m": {
+        "fr": "Mentions d'usage sur chaque page ; contrôle sur le terrain ; pas de navigation aérienne.",
+        "en": "Usage notices on every page; field checking; no air navigation."
+      }
+    },
+    {
+      "r": {
+        "fr": "Rendu lent sur certains matériels",
+        "en": "Slow rendering on some hardware"
+      },
+      "lvl": "mid",
+      "m": {
+        "fr": "Rendu parallèle, réglage de qualité, mesures de temps dans la console.",
+        "en": "Parallel rendering, quality setting, timing in the console."
+      }
+    },
+    {
+      "r": {
+        "fr": "Sécurité du portail d'administration",
+        "en": "Admin portal security"
+      },
+      "lvl": "low",
+      "m": {
+        "fr": "Mot de passe haché, session signée, limite d'essais, HTTPS si exposé au réseau.",
+        "en": "Hashed password, signed session, attempt limit, HTTPS if exposed to a network."
+      }
+    },
+    {
+      "r": {
+        "fr": "Documents de la bibliothèque disponibles seulement en anglais",
+        "en": "Library documents available only in English"
+      },
+      "lvl": "mid",
+      "m": {
+        "fr": "Ajouter des documents publics en français ; résumés bilingues dans chaque fiche.",
+        "en": "Add public documents in French; bilingual summaries in each entry."
+      }
+    }
+  ],
+  "cta": {
+    "title": {
+      "fr": "Testez, rejoignez, contribuez.",
+      "en": "Test, join, contribute."
+    },
+    "text": {
+      "fr": "Ouvrez la carte et générez votre première page, ou écrivez-nous : rejoindre l'équipe, tester sur le terrain, soutenir le projet, proposer un document pour la future bibliothèque, ou prendre rendez-vous.",
+      "en": "Open the map and generate your first page, or write to us: join the team, field-test, support the project, suggest a document for the future library, or book a meeting."
+    },
+    "options": [
+      {
+        "k": "test",
+        "l": {
+          "fr": "Tester le produit",
+          "en": "Test the product"
+        }
+      },
+      {
+        "k": "join",
+        "l": {
+          "fr": "Rejoindre l'équipe",
+          "en": "Join the team"
+        }
+      },
+      {
+        "k": "fund",
+        "l": {
+          "fr": "Soutenir / financer",
+          "en": "Support / fund"
+        }
+      },
+      {
+        "k": "meet",
+        "l": {
+          "fr": "Prendre rendez-vous",
+          "en": "Book a meeting"
+        }
+      },
+      {
+        "k": "library",
+        "l": {
+          "fr": "Proposer un document pour la bibliothèque",
+          "en": "Suggest a document for the library"
+        }
+      }
+    ],
+    "email": "",
+    "note": {
+      "fr": "Votre message est enregistré sur ce serveur et lu par l'administrateur. Aucune donnée n'est transmise à un tiers.",
+      "en": "Your message is stored on this server and read by the administrator. Nothing is sent to a third party."
+    }
+  },
+  "history": {
+    "intro": {
+      "fr": "Une carte militaire répond toujours à la même question : où suis-je, où est l'objectif, quel est le terrain entre les deux ? Les techniques changent, la question reste.",
+      "en": "A military map always answers the same question: where am I, where is the objective, and what is the terrain in between? The techniques change; the question stays."
+    },
+    "items": [
+      {
+        "year": {
+          "fr": "v. 1150 av. J.-C.",
+          "en": "c. 1150 BC"
+        },
+        "t": {
+          "fr": "Le papyrus de Turin",
+          "en": "The Turin Papyrus"
+        },
+        "p": {
+          "fr": "La plus ancienne carte topographique connue : un tracé de mines d'or et de carrières du désert oriental égyptien, dressé pour une expédition royale. Déjà, une carte sert à préparer un déplacement.",
+          "en": "The oldest known topographic map: a plan of gold mines and quarries in Egypt's Eastern Desert, drawn for a royal expedition. Already, a map is used to prepare a movement."
+        },
+        "img": {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Geography_032_-_Turin_Papyrus_Map.jpg/500px-Geography_032_-_Turin_Papyrus_Map.jpg",
+          "alt": {
+            "fr": "Fragment du papyrus de Turin, carte de mines égyptiennes",
+            "en": "Fragment of the Turin Papyrus, map of Egyptian mines"
+          },
+          "credit": "Wikimedia Commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Geography_032_-_Turin_Papyrus_Map.jpg"
+        }
+      },
+      {
+        "year": {
+          "fr": "XVIIIᵉ siècle",
+          "en": "18th century"
+        },
+        "t": {
+          "fr": "La carte de Cassini",
+          "en": "The Cassini map"
+        },
+        "p": {
+          "fr": "Première carte générale de la France fondée sur une triangulation, à l'échelle de 1:86 400. Elle impose l'idée d'une carte mesurée plutôt que dessinée de mémoire.",
+          "en": "The first general map of France based on triangulation, at 1:86,400. It establishes the idea of a measured map rather than one drawn from memory."
+        },
+        "img": {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Carte_de_Cassini_Paris_BNF07711505.jpg/960px-Carte_de_Cassini_Paris_BNF07711505.jpg",
+          "alt": {
+            "fr": "Feuille de la carte de Cassini couvrant Paris",
+            "en": "Cassini map sheet covering Paris"
+          },
+          "credit": "BnF / Wikimedia Commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Carte_de_Cassini_Paris_BNF07711505.jpg"
+        }
+      },
+      {
+        "year": {
+          "fr": "1818 – 1866",
+          "en": "1818 – 1866"
+        },
+        "t": {
+          "fr": "La carte d'état-major",
+          "en": "The état-major map"
+        },
+        "p": {
+          "fr": "Levée par les ingénieurs-géographes de l'armée sur minutes au 1:40 000 et publiée au 1:80 000, avec le relief rendu par hachures. Elle devient la référence des officiers pendant près d'un siècle.",
+          "en": "Surveyed by army geographer-engineers at 1:40,000 and published at 1:80,000, with relief shown by hachures. It becomes the officers' reference for nearly a century."
+        },
+        "img": {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Carte_d'%C3%89tat-major_de_la_France,_Feuille_Paris.jpg/960px-Carte_d'%C3%89tat-major_de_la_France,_Feuille_Paris.jpg",
+          "alt": {
+            "fr": "Feuille Paris de la carte d'état-major",
+            "en": "Paris sheet of the état-major map"
+          },
+          "credit": "Wikimedia Commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Carte_d'%C3%89tat-major_de_la_France,_Feuille_Paris.jpg"
+        }
+      },
+      {
+        "year": {
+          "fr": "1914 – 1918",
+          "en": "1914 – 1918"
+        },
+        "t": {
+          "fr": "Cartes de tranchées et photographie aérienne",
+          "en": "Trench maps and aerial photography"
+        },
+        "p": {
+          "fr": "La guerre de position exige des cartes à grande échelle, quadrillées pour coordonner l'artillerie et mises à jour à partir de photographies aériennes. Des unités entières de topographes travaillent au plus près du front.",
+          "en": "Static warfare demands large-scale maps, gridded to coordinate artillery and updated from aerial photographs. Entire mapping units work close to the front."
+        },
+        "img": {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/US_Army_Corps_of_Engineers_Map_Making,_World_War_I.jpg/960px-US_Army_Corps_of_Engineers_Map_Making,_World_War_I.jpg",
+          "alt": {
+            "fr": "Cartographes de l'US Army Corps of Engineers pendant la Première Guerre mondiale",
+            "en": "US Army Corps of Engineers mapmakers during the First World War"
+          },
+          "credit": "US Army / Wikimedia Commons",
+          "page": "https://commons.wikimedia.org/wiki/File:US_Army_Corps_of_Engineers_Map_Making,_World_War_I.jpg"
+        }
+      },
+      {
+        "year": {
+          "fr": "1939 – 1945",
+          "en": "1939 – 1945"
+        },
+        "t": {
+          "fr": "Production industrielle et cartes d'évasion",
+          "en": "Industrial production and escape maps"
+        },
+        "p": {
+          "fr": "Les services cartographiques produisent des cartes par centaines de milliers. Les cartes d'évasion, imprimées sur soie, rayonne ou tissu fin pour résister à l'eau et aux plis, se glissent dans les vêtements des équipages. Environ 35 000 soldats alliés se sont évadés en territoire ennemi, et près de la moitié auraient utilisé ces cartes (Wikipédia, Escape and evasion map).",
+          "en": "Mapping services turn out maps by the hundreds of thousands. Escape maps, printed on silk, rayon or thin cloth to survive water and folding, are slipped into aircrew clothing. About 35,000 Allied troops escaped enemy territory, and nearly half are estimated to have used them (Wikipedia, Escape and evasion map)."
+        },
+        "img": {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/U.S._Army_Map_Service,_Paris_1944_-_Mapster.jpg/960px-U.S._Army_Map_Service,_Paris_1944_-_Mapster.jpg",
+          "alt": {
+            "fr": "Feuille de l'US Army Map Service sur Paris, 1944",
+            "en": "US Army Map Service sheet of Paris, 1944"
+          },
+          "credit": "US Army Map Service / Wikimedia Commons",
+          "page": "https://commons.wikimedia.org/wiki/File:U.S._Army_Map_Service,_Paris_1944_-_Mapster.jpg"
+        }
+      },
+      {
+        "year": {
+          "fr": "1945 – 1991",
+          "en": "1945 – 1991"
+        },
+        "t": {
+          "fr": "Guerre froide : normes et grilles",
+          "en": "Cold War: standards and grids"
+        },
+        "p": {
+          "fr": "Les alliés unifient leurs repérages : la grille UTM, puis le MGRS qui en dérive, devient le langage commun de l'OTAN. En face, l'état-major soviétique cartographie une grande partie du monde à plusieurs échelles.",
+          "en": "The allies unify their referencing: the UTM grid, then the MGRS derived from it, becomes NATO's common language. On the other side, the Soviet General Staff maps much of the world at several scales."
+        },
+        "img": null
+      },
+      {
+        "year": {
+          "fr": "1978 – 2000",
+          "en": "1978 – 2000"
+        },
+        "t": {
+          "fr": "Le GPS change la position",
+          "en": "GPS changes positioning"
+        },
+        "p": {
+          "fr": "Le premier satellite Navstar est lancé en 1978 et le système est déclaré pleinement opérationnel en 1995. En mai 2000, la dégradation volontaire du signal civil est supprimée : la position à quelques mètres près devient accessible à tous.",
+          "en": "The first Navstar satellite launches in 1978 and the system is declared fully operational in 1995. In May 2000 the deliberate degradation of the civilian signal is switched off: positions to within a few metres become available to everyone."
+        },
+        "img": {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/GPS_Satellite_NASA_art-iif.jpg/500px-GPS_Satellite_NASA_art-iif.jpg",
+          "alt": {
+            "fr": "Illustration d'un satellite GPS de bloc IIF",
+            "en": "Illustration of a GPS Block IIF satellite"
+          },
+          "credit": "NASA / Wikimedia Commons",
+          "page": "https://commons.wikimedia.org/wiki/File:GPS_Satellite_NASA_art-iif.jpg"
+        }
+      },
+      {
+        "year": {
+          "fr": "2004 – aujourd'hui",
+          "en": "2004 – today"
+        },
+        "t": {
+          "fr": "Données ouvertes, cartes vectorielles… et papier",
+          "en": "Open data, vector maps… and paper"
+        },
+        "p": {
+          "fr": "OpenStreetMap naît en 2004 : des données cartographiques mondiales, ouvertes et à jour. Les écrans et le GPS dominent, mais la carte papier reste le support de secours que ni la batterie ni le réseau ne peuvent mettre en défaut.",
+          "en": "OpenStreetMap starts in 2004: global, open, up-to-date map data. Screens and GPS dominate, but the paper map remains the fallback that neither battery nor network can defeat."
+        },
+        "img": null
+      },
+      {
+        "year": {
+          "fr": "2026",
+          "en": "2026"
+        },
+        "t": {
+          "fr": "TACTX : la carte papier, rendue reproductible",
+          "en": "TACTX: the paper map, made repeatable"
+        },
+        "p": {
+          "fr": "TACTX MAP reprend ce que cette histoire a appris : une échelle contrôlable, une grille lisible, un cartouche complet, et la possibilité de tout produire soi-même, sans réseau, avec des données ouvertes.",
+          "en": "TACTX MAP takes what this history has taught: a verifiable scale, a readable grid, a full collar, and the ability to produce everything yourself, offline, from open data."
+        },
+        "img": {
+          "src": "assets/hero-sheet.svg",
+          "alt": {
+            "fr": "Feuille type produite par TACTX MAP",
+            "en": "Sample sheet produced by TACTX MAP"
+          },
+          "credit": "TACTX",
+          "page": ""
+        }
+      }
+    ],
+    "note": {
+      "fr": "Images : Wikimedia Commons, domaine public ou licences libres ; la page de chaque fichier indique l'auteur et la licence exacte. Elles sont chargées depuis le site de Wikimedia et ne s'affichent donc qu'en ligne.",
+      "en": "Images: Wikimedia Commons, public domain or free licences; each file's page gives the exact author and licence. They are loaded from Wikimedia's servers and therefore only display online."
+    }
+  },
+  "library": {
+    "status": {
+      "fr": "Première sélection en ligne",
+      "en": "First selection online"
+    },
+    "intro": {
+      "fr": "TACTX MW ne se limite pas à la carte : une bibliothèque de documents PDF la complète. Elle réunit une première sélection de neuf publications officielles sur la survie, l'orientation, la montagne, l'infanterie et l'artillerie, avec recherche, étiquettes et carte mentale.",
+      "en": "TACTX MW is not only the map: a library of PDF documents complements it. It gathers a first selection of nine official publications on survival, navigation, mountain, infantry and artillery, with search, tags and a mind map."
+    },
+    "cats": [
+      {
+        "h": {
+          "fr": "Survie",
+          "en": "Survival"
+        },
+        "p": {
+          "fr": "Eau, feu, abri, orientation, signalisation, premiers secours : les fondamentaux pour tenir en milieu isolé.",
+          "en": "Water, fire, shelter, navigation, signalling, first aid: the fundamentals for staying alive when isolated."
+        },
+        "theme": "survie"
+      },
+      {
+        "h": {
+          "fr": "Infanterie",
+          "en": "Infantry"
+        },
+        "p": {
+          "fr": "Techniques et procédures du combattant et du groupe : déplacement, observation, progression.",
+          "en": "Soldier and squad techniques and procedures: movement, observation, advance."
+        },
+        "theme": "infanterie"
+      },
+      {
+        "h": {
+          "fr": "Artillerie",
+          "en": "Artillery"
+        },
+        "p": {
+          "fr": "Principes d'appui-feu, observation et conduite de tir, repérage sur la carte.",
+          "en": "Fire-support principles, observation and fire adjustment, locating on the map."
+        },
+        "theme": "artillerie"
+      },
+      {
+        "h": {
+          "fr": "Montagne",
+          "en": "Mountain"
+        },
+        "p": {
+          "fr": "Évolution en terrain montagneux, météo, itinéraires, sécurité en altitude.",
+          "en": "Moving in mountain terrain, weather, routes, safety at altitude."
+        },
+        "theme": "montagne"
+      },
+      {
+        "h": {
+          "fr": "Orientation et cartographie",
+          "en": "Navigation and mapping"
+        },
+        "p": {
+          "fr": "Lecture de carte, boussole, grille MGRS : le prolongement direct de TACTX MAP.",
+          "en": "Map reading, compass, MGRS grid: the direct extension of TACTX MAP."
+        },
+        "theme": "orientation"
+      },
+      {
+        "h": {
+          "fr": "Autres thèmes",
+          "en": "Other topics"
+        },
+        "p": {
+          "fr": "À définir avec les utilisateurs, selon les besoins du terrain et les documents disponibles.",
+          "en": "To be defined with users, according to field needs and the documents available."
+        },
+        "theme": ""
+      }
+    ],
+    "rules": [
+      {
+        "fr": "Format PDF. Chaque fiche renvoie vers la source officielle ; une copie locale se récupère avec la commande « npm run library:fetch » pour consulter hors ligne.",
+        "en": "PDF format. Each entry links to the official source; a local copy can be fetched with “npm run library:fetch” for offline use."
+      },
+      {
+        "fr": "Uniquement des documents dont la diffusion est autorisée : ici des publications du gouvernement américain portant la mention « approved for public release ».",
+        "en": "Only documents cleared for distribution: here US government publications marked “approved for public release”."
+      },
+      {
+        "fr": "Chaque fiche porte sa source, sa date, son éditeur, sa langue et sa licence. Tous les documents de cette première sélection sont en anglais.",
+        "en": "Every entry carries its source, date, publisher, language and licence. All documents in this first selection are in English."
+      },
+      {
+        "fr": "Catalogue modifiable depuis l'administration (Contenu > Catalogue de la bibliothèque).",
+        "en": "Catalogue editable from the administration (Content > Library catalogue)."
+      }
+    ]
+  },
+  "catalog": {
+    "themes": [
+      {
+        "id": "survie",
+        "label": {
+          "fr": "Survie",
+          "en": "Survival"
+        }
+      },
+      {
+        "id": "orientation",
+        "label": {
+          "fr": "Orientation et cartographie",
+          "en": "Navigation and mapping"
+        }
+      },
+      {
+        "id": "montagne",
+        "label": {
+          "fr": "Montagne",
+          "en": "Mountain"
+        }
+      },
+      {
+        "id": "infanterie",
+        "label": {
+          "fr": "Infanterie",
+          "en": "Infantry"
+        }
+      },
+      {
+        "id": "artillerie",
+        "label": {
+          "fr": "Artillerie",
+          "en": "Artillery"
+        }
+      }
+    ],
+    "tags": [
+      {
+        "id": "eau",
+        "label": {
+          "fr": "eau",
+          "en": "water"
+        }
+      },
+      {
+        "id": "feu",
+        "label": {
+          "fr": "feu",
+          "en": "fire"
+        }
+      },
+      {
+        "id": "abri",
+        "label": {
+          "fr": "abri",
+          "en": "shelter"
+        }
+      },
+      {
+        "id": "signalisation",
+        "label": {
+          "fr": "signalisation",
+          "en": "signalling"
+        }
+      },
+      {
+        "id": "evasion",
+        "label": {
+          "fr": "évasion",
+          "en": "evasion"
+        }
+      },
+      {
+        "id": "recuperation",
+        "label": {
+          "fr": "récupération",
+          "en": "recovery"
+        }
+      },
+      {
+        "id": "premiers-secours",
+        "label": {
+          "fr": "premiers secours",
+          "en": "first aid"
+        }
+      },
+      {
+        "id": "blessures",
+        "label": {
+          "fr": "blessures",
+          "en": "injuries"
+        }
+      },
+      {
+        "id": "carte",
+        "label": {
+          "fr": "lecture de carte",
+          "en": "map reading"
+        }
+      },
+      {
+        "id": "boussole",
+        "label": {
+          "fr": "boussole",
+          "en": "compass"
+        }
+      },
+      {
+        "id": "azimut",
+        "label": {
+          "fr": "azimut",
+          "en": "azimuth"
+        }
+      },
+      {
+        "id": "mgrs",
+        "label": {
+          "fr": "grille MGRS / UTM",
+          "en": "MGRS / UTM grid"
+        }
+      },
+      {
+        "id": "gps",
+        "label": {
+          "fr": "GPS",
+          "en": "GPS"
+        }
+      },
+      {
+        "id": "cordes",
+        "label": {
+          "fr": "cordes",
+          "en": "ropes"
+        }
+      },
+      {
+        "id": "noeuds",
+        "label": {
+          "fr": "nœuds",
+          "en": "knots"
+        }
+      },
+      {
+        "id": "escalade",
+        "label": {
+          "fr": "escalade",
+          "en": "climbing"
+        }
+      },
+      {
+        "id": "neige-glace",
+        "label": {
+          "fr": "neige et glace",
+          "en": "snow and ice"
+        }
+      },
+      {
+        "id": "securite",
+        "label": {
+          "fr": "sécurité",
+          "en": "safety"
+        }
+      },
+      {
+        "id": "section",
+        "label": {
+          "fr": "section et groupe",
+          "en": "platoon and squad"
+        }
+      },
+      {
+        "id": "patrouille",
+        "label": {
+          "fr": "patrouille",
+          "en": "patrol"
+        }
+      },
+      {
+        "id": "offensive",
+        "label": {
+          "fr": "offensive",
+          "en": "offense"
+        }
+      },
+      {
+        "id": "defensive",
+        "label": {
+          "fr": "défensive",
+          "en": "defense"
+        }
+      },
+      {
+        "id": "doctrine",
+        "label": {
+          "fr": "doctrine",
+          "en": "doctrine"
+        }
+      },
+      {
+        "id": "appui-feu",
+        "label": {
+          "fr": "appui-feu",
+          "en": "fire support"
+        }
+      },
+      {
+        "id": "tir",
+        "label": {
+          "fr": "conduite du tir",
+          "en": "gunnery"
+        }
+      },
+      {
+        "id": "coordination",
+        "label": {
+          "fr": "coordination",
+          "en": "coordination"
+        }
+      },
+      {
+        "id": "historique",
+        "label": {
+          "fr": "historique",
+          "en": "historical"
+        }
+      },
+      {
+        "id": "planification",
+        "label": {
+          "fr": "planification",
+          "en": "planning"
+        }
+      }
+    ],
+    "docs": [
+      {
+        "id": "atp-3-50-21",
+        "pub": "ATP 3-50.21",
+        "title": "Survival",
+        "short": {
+          "fr": "Survie (guide de l'Army)",
+          "en": "Survival (Army guide)"
+        },
+        "theme": "survie",
+        "tags": [
+          "eau",
+          "feu",
+          "abri",
+          "signalisation",
+          "premiers-secours",
+          "carte",
+          "boussole"
+        ],
+        "year": 2018,
+        "org": "Headquarters, Department of the Army",
+        "lang": "en",
+        "url": "https://irp.fas.org/doddir/army/atp3-50-21.pdf",
+        "host": "Federation of American Scientists",
+        "d": {
+          "fr": "Publication de technique de l'US Army sur la survie : planification, besoins vitaux (eau, abri, feu), signalisation, soins et orientation de base.",
+          "en": "US Army techniques publication on survival: planning, vital needs (water, shelter, fire), signalling, care and basic navigation."
+        },
+        "licence": {
+          "fr": "Publication du gouvernement fédéral des États-Unis, mention « approved for public release; distribution is unlimited ».",
+          "en": "US federal government publication marked “approved for public release; distribution is unlimited”."
+        }
+      },
+      {
+        "id": "fm-21-76-1",
+        "pub": "FM 21-76-1",
+        "title": "Survival, Evasion, and Recovery: Multiservice Procedures for Survival, Evasion, and Recovery",
+        "short": {
+          "fr": "Survie, évasion et récupération",
+          "en": "Survival, evasion and recovery"
+        },
+        "theme": "survie",
+        "tags": [
+          "evasion",
+          "recuperation",
+          "signalisation",
+          "abri",
+          "eau",
+          "premiers-secours"
+        ],
+        "year": 1999,
+        "org": "ALSA Center (Army, Marine Corps, Navy, Air Force)",
+        "lang": "en",
+        "url": "https://rmp.nc.gov/LCF/Publications/AL_Resources/Survival/Multi%20Service%20Survival%20Manual.pdf",
+        "host": "Resource Management Program, Caroline du Nord",
+        "d": {
+          "fr": "Manuel interarmées de poche : procédures de survie, d'évasion et de récupération (FM 21-76-1, MCRP 3-02H, NWP 3-50.3, AFTTP 3-2.26).",
+          "en": "Pocket multiservice manual: survival, evasion and recovery procedures (FM 21-76-1, MCRP 3-02H, NWP 3-50.3, AFTTP 3-2.26)."
+        },
+        "licence": {
+          "fr": "Publication du gouvernement fédéral des États-Unis, mention « approved for public release; distribution is unlimited ».",
+          "en": "US federal government publication marked “approved for public release; distribution is unlimited”."
+        }
+      },
+      {
+        "id": "fm-4-25-11",
+        "pub": "FM 4-25.11",
+        "title": "First Aid",
+        "short": {
+          "fr": "Premiers secours",
+          "en": "First aid"
+        },
+        "theme": "survie",
+        "tags": [
+          "premiers-secours",
+          "blessures"
+        ],
+        "year": 2002,
+        "org": "Headquarters, Departments of the Army, the Navy and the Air Force",
+        "lang": "en",
+        "url": "https://irp.fas.org/doddir/milmed/first.pdf",
+        "host": "Federation of American Scientists",
+        "d": {
+          "fr": "Manuel interarmées de premiers secours (FM 4-25.11, NTRP 4-02.1, AFMAN 44-163). Il remplace le FM 21-11.",
+          "en": "Joint first-aid manual (FM 4-25.11, NTRP 4-02.1, AFMAN 44-163). It supersedes FM 21-11."
+        },
+        "licence": {
+          "fr": "Publication du gouvernement fédéral des États-Unis, mention « approved for public release; distribution is unlimited ».",
+          "en": "US federal government publication marked “approved for public release; distribution is unlimited”."
+        }
+      },
+      {
+        "id": "fm-3-25-26",
+        "pub": "FM 3-25.26",
+        "title": "Map Reading and Land Navigation",
+        "short": {
+          "fr": "Lecture de carte et orientation",
+          "en": "Map reading and land navigation"
+        },
+        "theme": "orientation",
+        "tags": [
+          "carte",
+          "boussole",
+          "azimut",
+          "mgrs",
+          "gps"
+        ],
+        "year": 2001,
+        "org": "Headquarters, Department of the Army",
+        "lang": "en",
+        "url": "https://archive.org/download/MManuals/Fm3-25.26MapReadingAndLandNavigation.pdf",
+        "host": "Internet Archive",
+        "d": {
+          "fr": "La référence de l'Army pour lire une carte et se déplacer : coordonnées de grille, azimuts, boussole, navigation. Complète directement les cartes produites par TACTX MAP (ancien FM 21-26).",
+          "en": "The Army reference for reading a map and moving across terrain: grid coordinates, azimuths, compass, navigation. A direct companion to the maps TACTX MAP produces (formerly FM 21-26)."
+        },
+        "licence": {
+          "fr": "Publication du gouvernement fédéral des États-Unis, mention « approved for public release; distribution is unlimited ».",
+          "en": "US federal government publication marked “approved for public release; distribution is unlimited”."
+        }
+      },
+      {
+        "id": "fm-3-97-61",
+        "pub": "FM 3-97.61",
+        "title": "Military Mountaineering",
+        "short": {
+          "fr": "Alpinisme militaire",
+          "en": "Military mountaineering"
+        },
+        "theme": "montagne",
+        "tags": [
+          "cordes",
+          "noeuds",
+          "escalade",
+          "neige-glace",
+          "securite"
+        ],
+        "year": 2002,
+        "org": "Headquarters, Department of the Army",
+        "lang": "en",
+        "url": "https://archive.org/download/MManuals/Fm3-97UsArmyMilitaryMountaineering2002.pdf",
+        "host": "Internet Archive",
+        "d": {
+          "fr": "Techniques d'évolution en terrain montagneux : matériel, nœuds, assurage, progression sur rocher, neige et glace (FM 3-97.61, ancien TC 90-6-1).",
+          "en": "Techniques for moving in mountain terrain: equipment, knots, belaying, rock, snow and ice movement (FM 3-97.61, formerly TC 90-6-1)."
+        },
+        "licence": {
+          "fr": "Publication du gouvernement fédéral des États-Unis, mention « approved for public release; distribution is unlimited ».",
+          "en": "US federal government publication marked “approved for public release; distribution is unlimited”."
+        }
+      },
+      {
+        "id": "fm-3-21-8",
+        "pub": "FM 3-21.8",
+        "title": "The Infantry Rifle Platoon and Squad",
+        "short": {
+          "fr": "Section et groupe d'infanterie",
+          "en": "Infantry rifle platoon and squad"
+        },
+        "theme": "infanterie",
+        "tags": [
+          "section",
+          "patrouille",
+          "offensive",
+          "defensive",
+          "doctrine"
+        ],
+        "year": 2007,
+        "org": "Headquarters, Department of the Army",
+        "lang": "en",
+        "url": "https://www.marines.mil/Portals/1/Publications/FM%203-21.8%20%20The%20Infantry%20Rifle%20Platoon%20and%20Squad_1.pdf",
+        "host": "US Marine Corps (marines.mil)",
+        "d": {
+          "fr": "Doctrine d'emploi de la section et du groupe d'infanterie : organisation, opérations offensives et défensives, patrouilles (FM 3-21.8, ancien FM 7-8).",
+          "en": "Doctrine for the infantry rifle platoon and squad: organisation, offensive and defensive operations, patrols (FM 3-21.8, formerly FM 7-8)."
+        },
+        "licence": {
+          "fr": "Publication du gouvernement fédéral des États-Unis, mention « approved for public release; distribution is unlimited ».",
+          "en": "US federal government publication marked “approved for public release; distribution is unlimited”."
+        }
+      },
+      {
+        "id": "fm-3-09",
+        "pub": "FM 3-09",
+        "title": "Fire Support",
+        "short": {
+          "fr": "Appui-feu",
+          "en": "Fire support"
+        },
+        "theme": "artillerie",
+        "tags": [
+          "appui-feu",
+          "coordination",
+          "planification",
+          "doctrine"
+        ],
+        "year": 2011,
+        "org": "Headquarters, Department of the Army",
+        "lang": "en",
+        "url": "https://irp.fas.org/doddir/army/fm3-09.pdf",
+        "host": "Federation of American Scientists",
+        "d": {
+          "fr": "Doctrine de l'appui-feu : planification, coordination et emploi de l'artillerie et des autres feux.",
+          "en": "Fire-support doctrine: planning, coordination and employment of artillery and other fires."
+        },
+        "licence": {
+          "fr": "Publication du gouvernement fédéral des États-Unis, mention « approved for public release; distribution is unlimited ».",
+          "en": "US federal government publication marked “approved for public release; distribution is unlimited”."
+        }
+      },
+      {
+        "id": "fm-6-40-1996",
+        "pub": "FM 6-40 / MCWP 3-16.4",
+        "title": "Tactics, Techniques, and Procedures for the Field Artillery: Manual Cannon Gunnery",
+        "short": {
+          "fr": "Conduite du tir au canon",
+          "en": "Cannon gunnery"
+        },
+        "theme": "artillerie",
+        "tags": [
+          "tir",
+          "appui-feu",
+          "doctrine"
+        ],
+        "year": 1996,
+        "org": "Headquarters, Department of the Army / US Marine Corps (Change 1, 1999)",
+        "lang": "en",
+        "url": "https://www.marines.mil/Portals/1/Publications/mcwp3_16_4.pdf",
+        "host": "US Marine Corps (marines.mil)",
+        "d": {
+          "fr": "Techniques et procédures de la conduite du tir de l'artillerie de campagne au canon (édition d'avril 1996, avec le changement 1 d'octobre 1999).",
+          "en": "Field-artillery cannon gunnery techniques and procedures (April 1996 edition, with Change 1 of October 1999)."
+        },
+        "licence": {
+          "fr": "Publication du gouvernement fédéral des États-Unis, mention « approved for public release; distribution is unlimited ».",
+          "en": "US federal government publication marked “approved for public release; distribution is unlimited”."
+        }
+      },
+      {
+        "id": "fm-6-40-1939",
+        "pub": "FM 6-40",
+        "title": "Field Artillery Field Manual: Firing",
+        "short": {
+          "fr": "Artillerie de campagne : le tir (1939)",
+          "en": "Field artillery: firing (1939)"
+        },
+        "theme": "artillerie",
+        "tags": [
+          "tir",
+          "historique",
+          "doctrine"
+        ],
+        "year": 1939,
+        "org": "War Department",
+        "lang": "en",
+        "url": "https://ibiblio.org/hyperwar/USA/ref/FM/PDFs/FM6-40.pdf",
+        "host": "HyperWar (ibiblio)",
+        "d": {
+          "fr": "Édition historique : devoirs du personnel de la batterie de tir et commandements de tir. À lire comme document d'époque, non comme doctrine actuelle.",
+          "en": "Historical edition: duties of firing-battery personnel and fire commands. To be read as a period document, not current doctrine."
+        },
+        "licence": {
+          "fr": "Publication du War Department de 1939 ; aucune restriction n'est indiquée dans le document.",
+          "en": "1939 War Department publication; no restriction is stated in the document."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "b6",
+  "title": "First aid in remote areas",
+  "summary": "Life-saving actions: protect, alert, give aid; bleeding, unconsciousness, cardiac arrest, injuries, burns, bites.",
+  "objectives": ["Apply the Protect, Alert, Aid sequence", "Stop bleeding and place an unconscious casualty in the recovery position", "Recognise life-threatening emergencies linked to heat, cold and altitude"],
+  "lessons": [
+    {
+      "title": "Protect, alert, aid",
+      "blocks": [
+        { "t": "p", "x": "This training **does not replace** a first-aid course (**PSC1** in France, or a remote-area first-aid course). It recalls the principles." },
+        { "t": "ol", "x": ["**Protect**: remove the danger (rockfall, current, vehicle) without putting yourself in danger. Protect the casualty from cold and damp", "**Examine**: consciousness (does the person respond?), breathing (seen, heard, felt for 10 seconds), visible bleeding", "**Alert**: give the precise alert (112)", "**Aid**: apply the appropriate action, monitor, reassure, note the times"] },
+        { "t": "p", "x": "In a remote place, rescuers can take time. If the situation is stable, **avoid moving** a casualty who may have a spinal injury (fall, accident), unless there is immediate danger." },
+        { "t": "key", "x": ["Protect, alert, aid", "Check consciousness and breathing", "Do not needlessly move a casualty with a serious injury"] }
+      ]
+    },
+    {
+      "title": "Bleeding, unconsciousness, cardiac arrest",
+      "blocks": [
+        { "t": "h", "x": "Severe bleeding" },
+        { "t": "ul", "x": ["**Direct pressure** on the wound with a protected hand or a cloth, continuously", "If it does not stop or if the bleeding is massive: **tourniquet** at the root of the limb (above the wound), never over a joint; note the time applied and **do not loosen it**", "Alert immediately"] },
+        { "t": "h", "x": "Unconscious but breathing" },
+        { "t": "ul", "x": ["**Recovery position**: keeps the airway clear and prevents choking", "Monitor breathing continuously; cover the casualty"] },
+        { "t": "h", "x": "Cardiorespiratory arrest (unconscious and not breathing)" },
+        { "t": "ol", "x": ["Call **112** (or have someone do it) and ask for a defibrillator (AED)", "Start **chest compressions** at the centre of the chest: about **5 to 6 cm** deep, **100 to 120 per minute**, without unnecessary interruption", "If you are trained: alternate 30 compressions and 2 rescue breaths; otherwise compressions only", "Use the **AED** as soon as it arrives, following its voice instructions"] },
+        { "t": "key", "x": ["Bleeding: direct pressure, tourniquet if necessary", "Recovery position for the unconscious who breathes", "Cardiac arrest: 112, compressions 100–120/min, AED"] }
+      ]
+    },
+    {
+      "title": "Injuries, burns, bites, altitude sickness",
+      "blocks": [
+        { "t": "ul", "x": ["**Fracture or sprain**: immobilise the limb in the position found, without trying to reposition it; check sensation and circulation beyond the injury; protect from cold", "**Burn**: cool with tepid water for at least **10 minutes**; remove rings and clothing that is not stuck; do not pierce blisters; apply no butter or grease", "**Viper bite**: calm the person, immobilise the limb, remove rings and watch, call the emergency services. **No incision, no suction, no tourniquet**", "**Tick**: remove it with a tick remover, disinfect, note the date and watch the area (Lyme disease)", "**Choking** (complete obstruction): 5 back blows, then 5 abdominal thrusts, alternating", "**Frostbite**: rewarm gradually, do not rub, avoid rewarming if there is still a risk of refreezing", "**Acute mountain sickness** (above about 2,500 m): headache, nausea, fatigue. **Descending** is the treatment. Confusion, breathlessness at rest or loss of balance: emergency, descend immediately"] },
+        { "t": "note", "x": "In a kit: sterile dressings, bandages, plasters, scissors, gloves, survival blanket, antiseptic, tick remover, tourniquet, painkillers on medical advice." },
+        { "t": "key", "x": ["Burn: cool for 10 min with tepid water", "Viper: no tourniquet, no incision", "Altitude sickness: descend"] }
+      ]
+    }
+  ],
+  "quiz": [
+    { "id": "b6-q1", "q": "What is the basic sequence of action?", "o": ["Protect, alert, aid", "Aid, alert, protect", "Alert, ignore, leave", "Drink, eat, sleep"], "why": "Protect yourself before acting." },
+    { "id": "b6-q2", "q": "How do you first stop a major bleed?", "o": ["Press directly on the wound", "Apply a tourniquet immediately in all cases", "Wash it thoroughly", "Wait for the rescuers"], "why": "Direct pressure is the first-line action." },
+    { "id": "b6-q3", "q": "What should you do with an unconscious casualty who is breathing?", "o": ["Leave them on their back", "Place them in the recovery position and monitor breathing", "Give them a drink", "Make them walk"], "why": "The recovery position protects the airway." },
+    { "id": "b6-q4", "q": "What rate of chest compressions for an adult?", "o": ["60 per minute", "200 per minute", "100 to 120 per minute", "30 per minute"], "why": "Between 100 and 120 per minute." },
+    { "id": "b6-q5", "q": "What should you do for a viper bite?", "o": ["Apply a tight tourniquet", "Apply ice directly", "Calm, immobilise the limb, remove rings and alert", "Cut and suck"], "why": "None of those actions (incision, suction, tourniquet) is recommended." },
+    { "id": "b6-q6", "q": "How long should you cool a thermal burn?", "o": ["30 seconds", "1 hour with ice-cold water", "Never", "At least 10 minutes with tepid water"], "why": "Cooling limits the spread of the burn." },
+    { "id": "b6-q7", "q": "What is the first treatment for severe acute mountain sickness?", "o": ["Stay where you are", "Run", "Drink alcohol", "Descend"], "why": "Descending quickly improves the condition." },
+    { "id": "b6-q8", "q": "What precaution applies when removing a tick?", "o": ["Put oil on it", "Douse it with alcohol", "Remove it with a tick remover, disinfect and monitor", "Crush it"], "why": "Avoid squeezing the tick's body." },
+    { "id": "b6-q9", "q": "Where do you place a tourniquet?", "o": ["On the neck", "Directly on the wound", "On the joint", "At the root of the limb, between the wound and the heart"], "why": "On the proximal part of the limb, never over a joint." },
+    { "id": "b6-q10", "q": "If a spinal injury is suspected, what should you avoid?", "o": ["Covering them", "Reassuring them", "Needlessly moving the casualty", "Calling the emergency services"], "why": "Movement can aggravate an injury." },
+    { "id": "b6-q11", "q": "For a complete airway obstruction, what should you do?", "o": ["Wait", "Give a drink", "5 back blows then 5 abdominal thrusts", "Lay the casualty down"], "why": "You alternate blows and thrusts." },
+    { "id": "b6-q12", "q": "When should you call 112 in a cardiorespiratory arrest?", "o": ["After 30 minutes of resuscitation", "Only if there is a witness", "Immediately, before starting compressions if you are alone with a phone", "Never"], "why": "The chain of survival begins with the alert." },
+    { "id": "b6-q13", "q": "Which altitude sign requires an immediate descent?", "o": ["Appetite", "Thirst", "Mild headache", "Breathlessness at rest, confusion or loss of balance"], "why": "Possible pulmonary or cerebral oedema." }
+  ]
+}

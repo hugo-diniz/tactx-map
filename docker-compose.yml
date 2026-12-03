@@ -1,0 +1,88 @@
+# TACTX MW / TACTX MAP — docker compose up -d --build
+# Réglages : copiez .env.example en .env (mot de passe admin, ports, limites d'import PDF…).
+services:
+  web:                                 # nginx : page de présentation, bibliothèque, portail admin, carte (/map/), cache de tuiles
+    build: .
+    container_name: tactx-web
+    ports:
+      - "${HTTP_PORT:-80}:80"          # http://localhost
+      - "8081:80"                      # ancien port, toujours valable
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - tactx-tiles:/var/cache/nginx/tiles
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+  cloudflared:                         # facultatif : tunnel Cloudflare (accès HTTPS depuis internet sans ouvrir de port). docker compose --profile tunnel up -d
+    image: cloudflare/cloudflared:2025.11.1
+    container_name: tactx-tunnel
+    profiles: ["tunnel"]
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    depends_on:
+      - web
+    restart: unless-stopped
+  smtp:                                # facultatif : serveur d'envoi intégré (Postfix + signature DKIM). docker compose --profile smtp up -d   (voir TUTO-smtp.md)
+    image: boky/postfix:latest         # image communautaire (non vérifiée ici) : fixez une version précise une fois testée
+    container_name: tactx-smtp
+    profiles: ["smtp"]
+    environment:
+      ALLOWED_SENDER_DOMAINS: ${SMTP_DOMAIN:-tactx.dev}       # domaine autorisé à envoyer (celui de MAIL_FROM)
+      POSTFIX_myhostname: ${SMTP_HOSTNAME:-mail.tactx.dev}    # nom d'hôte annoncé ; doit correspondre au PTR/rDNS de votre IP
+      DKIM_AUTOGENERATE: "1"                                  # génère la clé DKIM au premier démarrage (sélecteur « mail »)
+      RELAYHOST: ${SMTP_RELAYHOST:-}                          # vide = envoi direct ; sinon relais (ex. [smtp-relay.brevo.com]:587), recommandé
+      RELAYHOST_USERNAME: ${SMTP_RELAY_USER:-}
+      RELAYHOST_PASSWORD: ${SMTP_RELAY_PASS:-}
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      - tactx-dkim:/etc/opendkim/keys                         # clés DKIM conservées entre les redémarrages
+      - tactx-mailqueue:/var/spool/postfix
+    expose:
+      - "25"                                                  # joignable uniquement par l'API (réseau interne), jamais publié
+    restart: unless-stopped
+  api:                                 # Node 22 + SQLite : contenu, messages, bibliothèque PDF (OCR), sauvegardes
+    build:
+      context: .                       # racine du projet : l'API embarque content/default.json
+      dockerfile: api/Dockerfile
+    container_name: tactx-api
+    environment:
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@tactx.local}   # e-mail du compte administrateur (un compte comme les autres, avec le rôle « admin »)
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}      # vide = mot de passe aléatoire affiché dans « docker compose logs api » à la création du compte
+      MAX_PDF_MB: ${MAX_PDF_MB:-150}           # taille maximale d'un PDF importé
+      OCR_MAX_PAGES: ${OCR_MAX_PAGES:-400}     # pages OCRisées au plus par document
+      BACKUP_EVERY_H: ${BACKUP_EVERY_H:-24}    # fréquence des sauvegardes automatiques de la base
+      BACKUP_KEEP: ${BACKUP_KEEP:-7}           # nombre de sauvegardes conservées
+      PUBLIC_URL: ${PUBLIC_URL:-}              # ex. https://tactx.example.org (liens de vérification des attestations)
+      SMTP_HOST: ${SMTP_HOST:-}                # e-mails (confirmation d'adresse, mot de passe oublié) : laisser vide pour désactiver ; exige PUBLIC_URL
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}       # true = TLS implicite (port 465) ; sinon STARTTLS
+      SMTP_TLS_VERIFY: ${SMTP_TLS_VERIFY:-}    # 0 = accepter le certificat auto-signé du service « smtp » intégré
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:-}                # ex. TACTX MW <no-reply@example.org>
+      NEWSLETTER_PER_MIN: ${NEWSLETTER_PER_MIN:-40}        # newsletter : nombre d'e-mails envoyés par minute (respecte les limites de votre fournisseur SMTP)
+      FRANCETRAVAIL_ID: ${FRANCETRAVAIL_ID:-}              # veille de stage (page privée /stage) : clés gratuites, voir TUTO-stage.md
+      FRANCETRAVAIL_SECRET: ${FRANCETRAVAIL_SECRET:-}
+      ADZUNA_ID: ${ADZUNA_ID:-}
+      ADZUNA_KEY: ${ADZUNA_KEY:-}
+      STAGE_TO: ${STAGE_TO:-}                              # destinataire par défaut des e-mails de la veille (modifiable dans /stage)
+      NEWSLETTER_FOOTER: ${NEWSLETTER_FOOTER:-}            # mention d'expéditeur ajoutée au pied de chaque newsletter (nom, adresse postale…)
+      MAIL_REQUIRE_VERIFIED: ${MAIL_REQUIRE_VERIFIED:-1}   # 1 = l'examen exige une adresse confirmée
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      - tactx-data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp                           # fichiers temporaires de l'OCR
+    restart: unless-stopped
+volumes:
+  tactx-tiles:
+  tactx-data:
+  tactx-dkim:
+  tactx-mailqueue:

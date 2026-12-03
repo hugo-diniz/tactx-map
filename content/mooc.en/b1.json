@@ -1,0 +1,51 @@
+{
+  "id": "b1",
+  "title": "Principles, mindset and preparation",
+  "summary": "The priorities of survival, the role of the mind, and what is decided before you even set off.",
+  "objectives": ["Apply the STOP method and the order of priorities", "Recognise and manage psychological reactions", "Prepare your outing: plan, essential gear, information"],
+  "lessons": [
+    {
+      "title": "Priorities and the rule of 3",
+      "blocks": [
+        { "t": "p", "x": "Surviving means responding to threats in the order in which they kill. A classic rule of thumb, indicative and not a guarantee, is the **rule of 3**: about **3 minutes** without air (or with massive bleeding, or in extreme cold in water), **3 hours** without thermal protection in extreme conditions, **3 days** without water, **3 weeks** without food." },
+        { "t": "ol", "x": ["**Immediate safety**: move yourself and the group out of danger (rockfall, current, fire)", "**Health**: breathing, bleeding, level of consciousness", "**Protection**: warmth or shade, shelter, clothing", "**Alerting and signalling**: let people know where you are", "**Water**", "**Food**, last"] },
+        { "t": "p", "x": "The **STOP** method applies as soon as you feel in difficulty: **S**top (halt), **T**hink (reflect), **O**bserve (the environment, the group, the resources), **P**lan (decide on a simple plan and share it)." },
+        { "t": "key", "x": ["Rule of 3: air, shelter, water, food", "STOP: stop, think, observe, plan", "Alerting comes before water and food"] }
+      ]
+    },
+    {
+      "title": "The mind: fear, panic and willpower",
+      "blocks": [
+        { "t": "p", "x": "Survival accidents are decided as much in the head as in the pack. Common reactions: **fear** (useful if it leads to caution), **panic** (which makes people run, throw away their gear, split up), **discouragement**, **boredom**, **loneliness**, **anger** at oneself or the group. They are normal." },
+        { "t": "ul", "x": ["**Breathe** slowly to lower arousal", "**Act in small steps**: a simple task, finished, restores a sense of control", "**Talk** out loud, share out roles in a group", "**Stay busy**: improve the shelter, organise the gear, keep watch", "**Keep a goal**: loved ones, getting back, plans"] },
+        { "t": "p", "x": "Survivors stand out by their **adaptability**: they accept the situation, assess, adjust. Those who deny it or rebel lose precious time." },
+        { "t": "note", "x": "In a group, appoint a leader. Listen to opinions, but do not wait for unanimity to decide when safety is at stake." },
+        { "t": "key", "x": ["Fear can be useful, panic is harmful", "Small tasks = control regained", "A designated leader in the group"] }
+      ]
+    },
+    {
+      "title": "Preparing your outing",
+      "blocks": [
+        { "t": "p", "x": "The best survival is the one you avoid. Before leaving:" },
+        { "t": "ul", "x": ["**Tell** a reliable person the route, the number of participants, the planned return time and when to alert the rescue services", "**Check the local weather** and, in the mountains, the avalanche risk bulletin", "**Adapt** the route to the fitness of the weakest member", "**Know** the emergency numbers and check the phone battery"] },
+        { "t": "h", "x": "The ten essentials" },
+        { "t": "ul", "x": ["Navigation (map, compass, GPS)", "Sun protection (glasses, cream, hat)", "Warm, waterproof spare clothing", "Lighting (headlamp + spare batteries)", "First-aid kit", "Fire starter (lighter, storm matches)", "Repair kit (knife, tape, cord)", "Extra food", "Water and a means of purification", "Emergency shelter (bivvy, survival blanket), whistle"] },
+        { "t": "warn", "x": "A survival blanket helps for a few hours but is not a sleeping bag. It forms condensation and tears easily." },
+        { "t": "key", "x": ["Tell a third party: where, who, when to alert", "Weather before leaving", "Ten essentials in the pack"] }
+      ]
+    }
+  ],
+  "quiz": [
+    { "id": "b1-q1", "q": "In what order should priorities be handled in an accident in an isolated area?", "o": ["Food, water, shelter", "Immediate safety and health, protection, alerting, water, food", "Alerting, food, shelter", "Water, food, shelter"], "why": "You deal first with what kills fastest." },
+    { "id": "b1-q2", "q": "What does STOP stand for?", "o": ["Stabilise, Find, Orient, Protect", "Secure, Pull, Occupy, Proceed", "Stop, Think, Observe, Plan", "Leave, Test, Observe, Depart"], "why": "Stop, think, observe, make a plan." },
+    { "id": "b1-q3", "q": "According to the rule of 3, without water an adult generally lasts about:", "o": ["3 hours", "3 months", "3 weeks", "3 days"], "why": "About 3 days, depending on heat and effort." },
+    { "id": "b1-q4", "q": "What is the main risk of panic?", "o": ["It warms you up", "It leads to dangerous decisions (running, splitting up, throwing away gear)", "It saves time", "It improves memory"], "why": "Panic replaces thought with impulse." },
+    { "id": "b1-q5", "q": "What should the exit plan left with a third party include?", "o": ["Your bank card number", "Route, participants, return time, when to alert", "Last month's weather", "Only the name of the place"], "why": "Without it, nobody knows where to look for you." },
+    { "id": "b1-q6", "q": "What is the role of a survival blanket?", "o": ["Purify water", "Light a fire", "Replace a sleeping bag", "Temporarily limit heat loss"], "why": "It helps out, but does not replace a real shelter." },
+    { "id": "b1-q7", "q": "Which action helps calm panic?", "o": ["Breathing slowly and carrying out a small task", "Running faster", "Isolating yourself from the group", "Drinking alcohol"], "why": "Breathing and a simple action restore control." },
+    { "id": "b1-q8", "q": "Why does a group need a designated leader in an emergency?", "o": ["To decide quickly and clearly when safety is at stake", "To carry the pack", "To avoid discussion", "By legal obligation"], "why": "A leader avoids indecision, while listening to the group." },
+    { "id": "b1-q9", "q": "Among these items, which is not one of the ten essentials?", "o": ["First-aid kit", "Lighting", "Pack of cards", "Fire starter"], "why": "A pack of cards is pleasant, not essential." },
+    { "id": "b1-q10", "q": "What is the danger of a survival blanket used as the only shelter at night?", "o": ["It gives no protection at all", "It insulates poorly from the ground and traps condensation; it is not enough in prolonged cold", "It attracts animals", "It is too heavy"], "why": "It must be supplemented with ground insulation and clothing." },
+    { "id": "b1-q11", "q": "What is an \"avalanche risk bulletin\"?", "o": ["A forecast published by the weather services to assess danger in the mountains", "An insurance policy", "A hiking permit", "A topographic map"], "why": "It is published in season by the weather services." }
+  ]
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
+<title>TACTX MW — Military Work</title>
+<meta name="description" content="TACTX MW (Military Work) : outils de terrain auto-hébergés. TACTX MAP génère des cartes topographiques imprimables (MGRS, Garmin, ATAK) ; une bibliothèque de PDF sur la survie et les méthodes militaires est prévue.">
+<link rel="icon" href="brand/tactx-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="brand/tokens.css?v=13"><link rel="stylesheet" href="style.css?v=16"><link rel="stylesheet" href="brand/prefs.css?v=14"><script src="prefs.js?v=14"></script><script src="theme.js?v=13"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./" aria-label="TACTX MW"><img src="brand/tactx-mark.svg" alt=""><span class="bt">TACTX <b>MW</b></span></a>
+  <nav class="main-nav"><a href="#context" data-i="nav_context">Contexte</a><a href="#solution" data-i="nav_solution">Solution</a><a href="#history" data-i="nav_history">Histoire</a><a href="library/" data-i="nav_library">Bibliothèque</a><a href="mooc/" data-i="nav_mooc">Formation</a><a href="#contact" data-i="nav_contact">Contact</a></nav>
+  <details class="more" id="more"><summary data-i="nav_more">Plus</summary><div class="menu"><a class="sm" href="#context" data-i="nav_context">Contexte</a><a class="sm" href="#solution" data-i="nav_solution">Solution</a><a class="sm" href="#history" data-i="nav_history">Histoire</a><a class="sm" href="library/" data-i="nav_library">Bibliothèque</a><a class="sm" href="mooc/" data-i="nav_mooc">Formation</a><a class="sm" href="#contact" data-i="nav_contact">Contact</a><a href="#goals" data-i="nav_goals">Objectifs</a><a href="#timeline" data-i="nav_timeline">Calendrier</a><a href="#budget" data-i="nav_budget">Budget</a><a href="#team" data-i="nav_team">Équipe</a><a href="#risks" data-i="nav_risks">Risques</a><a href="#notes" data-i="nav_notes">Nouveautés</a><a href="brand/" data-i="brandpage">Charte graphique</a><a href="admin/" data-i="admin">Administration</a></div></details>
+  <a class="btn sm keep" href="map/" data-i="nav_open">Ouvrir la carte →</a>
+  <button class="theme" id="theme" type="button"><i></i></button>
+  <select class="lang" id="lang" aria-label="Langue / Language"><option value="fr">FR</option><option value="en">EN</option></select>
+</div></header>
+<div class="banner" id="banner" hidden></div>
+
+<main>
+<!-- 1 · Accroche et résumé exécutif -->
+<div class="hero" id="summary"><div class="wrap">
+  <div>
+    <span class="wm">TACTX <b>MW</b> · Military Work</span>
+    <h1 id="tagline">Des cartes de terrain exactes, et bientôt une bibliothèque de référence.</h1>
+    <p class="lead" id="lead"></p>
+    <div class="cta"><a class="btn" href="map/" id="cta1" data-i="cta_open">Ouvrir TACTX MAP →</a><a class="btn ghost" href="library/" data-i="nav_library">Bibliothèque</a></div>
+    <div class="figs" id="figs"></div>
+  </div>
+  <figure class="sheet crop"><img src="assets/hero-sheet.svg" alt="Feuille de carte TACTX : courbes de niveau, grille MGRS, cartouche et barre d'échelle" width="640" height="840"><figcaption id="shot"></figcaption></figure>
+</div></div>
+
+
+
+
+
+
+
+
+
+
+
+
+<section id="tools" class="vis"><div class="wrap">
+  <div class="tcards" id="tcards"></div>
+</div></section>
+
+<section id="glance" class="vis alt"><div class="wrap">
+  <h2 class="vh" data-i="v_glance">En un coup d'œil</h2>
+  <div class="tiles" id="tiles"></div>
+</div></section>
+
+<section id="how" class="vis"><div class="wrap">
+  <h2 class="vh" data-i="v_how">Trois gestes</h2>
+  <ol class="vsteps" id="vsteps"></ol>
+  <div class="cta c"><a class="btn" href="map/" data-i="cta_open">Ouvrir TACTX MAP →</a></div>
+</div></section>
+
+<section id="mooc"><div class="wrap sec">
+  <div class="rail" data-tag="07" data-s="mooc"></div>
+  <div class="main"><h2 data-i="h_mooc">Une formation, de la carte à la survie</h2><p class="lede" data-i="mooc_lead"></p>
+    <div class="blk split"><div><div class="figs"><div><b>14</b><span data-i="mooc_f1">modules</span></div><div><b>42</b><span data-i="mooc_f2">leçons</span></div><div><b>160+</b><span data-i="mooc_f3">questions</span></div><div><b>60</b><span data-i="mooc_f4">questions à l'examen final</span></div></div></div><div class="ill-frame" data-ill="compass"></div></div>
+    <div class="cta"><a class="btn" href="mooc/" data-i="mooc_open">Commencer la formation →</a><a class="btn ghost" href="mooc/#/examen" data-i="mooc_exam">Passer l'examen</a></div></div>
+</div></section>
+<details class="dossier" id="dossier"><summary class="wrap"><span class="dt" data-i="dossier">Dossier du projet</span><span class="ds" data-i="dossier_s">Contexte · objectifs · calendrier · budget · équipe · risques</span></summary>
+<section id="context"><div class="wrap sec">
+  <div class="rail" data-tag="02" data-s="context"></div>
+  <div class="main"><h2 data-i="h_context"></h2><p class="lede" id="ctx-problem"></p><div class="blk"><div class="cols" id="ctx-points"></div></div><div class="blk"><h3 class="sub3" data-i="h_facts"></h3><div class="stats" id="ctx-facts"></div></div><div class="blk"><h3 class="sub3" data-i="h_feedback"></h3><div class="quotes" id="ctx-fb"></div></div></div>
+</div></section>
+<section id="goals"><div class="wrap sec">
+  <div class="rail" data-tag="03" data-s="goals"></div>
+  <div class="main"><h2 data-i="h_goals"></h2><p class="lede" data-i="p_goals"></p><div class="blk"><div class="stats" id="goal-t"></div></div><div class="blk"><div class="two"><div><h3 data-i="h_in">Inclus</h3><ul class="list yes" id="goal-in"></ul></div><div><h3 data-i="h_out">Exclu</h3><ul class="list no" id="goal-out"></ul></div></div></div></div>
+</div></section>
+<section id="solution"><div class="wrap sec">
+  <div class="rail" data-tag="04" data-s="solution"></div>
+  <div class="main"><h2 data-i="h_solution"></h2><p class="lede" data-i="p_solution"></p><div class="blk"><h3 class="sub3" data-i="h_how"></h3><ol class="steps" id="sol-steps"></ol></div><div class="blk"><h3 class="sub3" data-i="h_deliv"></h3><div class="deliv" id="sol-deliv"></div></div><div class="blk"><h3 class="sub3" data-i="h_features"></h3><div class="fgrid" id="fgrid"></div></div><div class="blk"><h3 class="sub3" data-i="h_scales" id="scales"></h3><table><thead><tr><th>1:</th><th data-i="t_use">Emploi</th><th data-i="t_page">Page A4</th><th data-i="t_grid">Grille</th></tr></thead><tbody id="stab"></tbody></table></div></div>
+</div></section>
+<section id="history"><div class="wrap sec">
+  <div class="rail" data-tag="05" data-s="history"></div>
+  <div class="main"><h2 data-i="h_history"></h2><p class="lede" id="hist-intro"></p><div class="blk"><ol class="hist" id="hist"></ol><p class="fine" id="hist-note"></p></div></div>
+</div></section>
+<section id="library"><div class="wrap sec">
+  <div class="rail" data-tag="06" data-s="library"></div>
+  <div class="main"><h2 data-i="h_library"></h2><p class="lede" id="lib-intro"></p><div class="blk split"><div><div class="lib" id="lib-cats"></div><span class="status" id="lib-status"></span></div><div class="ill-frame" data-ill="library"></div></div><div class="blk"><h3 class="sub3" data-i="h_libr"></h3><ul class="list yes" id="lib-rules"></ul></div><div class="cta"><a class="btn" href="library/" data-i="lib_open">Ouvrir la bibliothèque →</a><a class="btn ghost" href="#contact" id="lib-cta" data-i="lib_cta">Proposer un document</a></div></div>
+</div></section>
+<section id="timeline"><div class="wrap sec">
+  <div class="rail" data-tag="08" data-s="timeline"></div>
+  <div class="main"><h2 data-i="h_timeline"></h2><p class="lede" data-i="p_timeline"></p><div class="blk"><div class="gantt" id="gantt"></div><div class="deliv-date" id="deliv-date" hidden></div></div></div>
+</div></section>
+<section id="budget"><div class="wrap sec">
+  <div class="rail" data-tag="09" data-s="budget"></div>
+  <div class="main"><h2 data-i="h_budget"></h2><p class="lede" id="bud-intro"></p><div class="blk"><table><thead><tr><th data-i="t_item">Poste</th><th data-i="t_amount">Montant</th><th data-i="t_note">Détail</th></tr></thead><tbody id="bud-rows"></tbody></table></div><div class="blk"><div class="two"><div class="card"><span class="n" data-i="h_model">Modèle économique</span><p id="bud-model"></p></div><div class="card"><span class="n" data-i="h_need">Plan de financement</span><p id="bud-need"></p></div></div></div></div>
+</div></section>
+<section id="team"><div class="wrap sec">
+  <div class="rail" data-tag="10" data-s="team"></div>
+  <div class="main"><h2 data-i="h_team"></h2><p class="lede" data-i="p_team"></p><div class="blk"><div class="people" id="team-m"></div></div><div class="blk"><h3 class="sub3" data-i="h_partners"></h3><div class="chips" id="team-p"></div><p class="fine" id="team-note"></p></div></div>
+</div></section>
+<section id="risks"><div class="wrap sec">
+  <div class="rail" data-tag="11" data-s="risks"></div>
+  <div class="main"><h2 data-i="h_risks"></h2><p class="lede" data-i="p_risks"></p><div class="blk"><table><thead><tr><th data-i="t_risk">Risque</th><th data-i="t_lvl">Niveau</th><th data-i="t_mit">Solution envisagée</th></tr></thead><tbody id="risk-rows"></tbody></table></div></div>
+</div></section>
+</details>
+
+<section id="notes"><div class="wrap sec">
+  <div class="rail" data-tag="12" data-s="notes"></div>
+  <div class="main"><h2 data-i="h_notes"></h2><p class="lede" data-i="p_notes"></p><div class="blk"><div class="filters" id="filters" role="group"></div><ol class="tl" id="tl"><li class="empty" data-i="loading">Chargement…</li></ol><button class="btn ghost sm" id="tl-more" type="button" hidden></button></div></div>
+</div></section>
+<section id="news" class="vis alt" hidden><div class="wrap"><h2 class="vh">La newsletter</h2><p class="lede" style="text-align:center;max-width:56ch;margin:0 auto 18px"></p>
+  <form class="nlform" novalidate><input type="email" required maxlength="200" autocomplete="email" placeholder="Votre adresse e-mail"><div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit">S'abonner</button></form><p class="msg" role="status" style="text-align:center"></p></div></section>
+<section id="contact"><div class="wrap sec">
+  <div class="rail" data-tag="13" data-s="contact"></div>
+  <div class="contact main">
+    <div><h2 id="cta-title"></h2><p class="lede" id="cta-text"></p>
+      <p class="mono" style="margin-top:18px"><a id="cta-mail" href="#" hidden></a></p>
+      <div class="cta"><a class="btn ghost" href="map/" data-i="cta_map">Ouvrir la carte</a></div></div>
+    <form id="cf" class="box crop" novalidate>
+      <label><span data-i="f_kind">Je souhaite</span><select name="kind" id="f-kind"></select></label>
+      <label><span data-i="f_name">Nom</span><input name="name" maxlength="120" autocomplete="name" required></label>
+      <label><span data-i="f_email">E-mail</span><input name="email" type="email" maxlength="200" autocomplete="email" required></label>
+      <label><span data-i="f_msg">Message</span><textarea name="message" rows="5" maxlength="4000" required></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" type="submit" name="send" data-i="f_send">Envoyer</button><p class="msg" id="f-msg" role="status"></p><p class="fine" id="cta-note"></p>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div>TACTX MW 2.10.1 — Military Work · <span class="coord mono"></span><br><span data-i="foot_data">Données : contributeurs OpenStreetMap, OpenMapTiles, OpenFreeMap, AWS Terrain Tiles, FEMA, OpenSeaMap.</span></div>
+  <div><a href="map/" data-i="nav_open">Ouvrir la carte →</a> · <a href="brand/" data-i="brandpage">Charte graphique</a> · <a href="admin/" data-i="admin">Administration</a></div>
+</div></footer>
+<script src="account.js?v=14"></script><script src="md.js?v=13"></script><script src="illus.js?v=1"></script><script src="news.js?v=1" defer></script><script src="site.js?v=16"></script>
+</body></html>

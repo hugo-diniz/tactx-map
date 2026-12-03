@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>TACTX MW — Administration</title><link rel="icon" href="../brand/tactx-mark.svg" type="image/svg+xml"><meta name="color-scheme" content="dark light"><link rel="stylesheet" href="../brand/tokens.css?v=13"><link rel="stylesheet" href="../style.css?v=13"><script src="../theme.js?v=13"></script><link rel="stylesheet" href="admin.css?v=10"></head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><img src="../brand/tactx-mark.svg" alt="">TACTX <b>MW</b> <span class="mono" style="color:var(--mut);font-weight:400">/ admin</span></a>
+  <nav><a class="keep" href="../">← Site</a><a class="keep" href="../map/">Carte</a></nav><button class="theme" id="theme" type="button"><i></i></button><a class="keep" href="../account/">Mon compte</a></div></header>
+<main class="wrap adm">
+  <section id="login" class="box narrow" hidden><h2 id="lh">Administration</h2>
+    <p class="intro" id="lmsg" role="alert">Accès réservé aux comptes administrateurs.</p>
+    <p><a class="btn" id="lgo" href="../account/">Se connecter avec mon compte</a></p>
+    <p class="hint">L'administration n'a plus de mot de passe séparé : le compte défini par <code>ADMIN_EMAIL</code> (et <code>ADMIN_PASSWORD</code>) se connecte comme tout le monde, puis peut nommer d'autres administrateurs dans l'onglet « Formation ».</p></section>
+
+  <div id="app" hidden>
+    <div class="tabs" role="tablist"><button role="tab" data-t="notes" aria-selected="true">Notes de version</button><button role="tab" data-t="pdfs" aria-selected="false">Bibliothèque PDF</button><button role="tab" data-t="content" aria-selected="false">Contenu</button><button role="tab" data-t="msgs" aria-selected="false">Messages <span id="mcount"></span></button><button role="tab" data-t="site" aria-selected="false">Site</button><button role="tab" data-t="mooc" aria-selected="false">Formation</button><button role="tab" data-t="news" aria-selected="false">Newsletter</button><button role="tab" data-t="sys" aria-selected="false">Système</button></div>
+
+    <section data-p="mooc" hidden><div class="bar"><h2>Formation : attestations</h2><button class="btn ghost sm" id="mooc-re" type="button">Actualiser</button></div>
+      <p class="hint">Attestations délivrées par l'examen final. Une attestation révoquée apparaît comme invalide sur sa page de vérification publique. Le nom est celui saisi par le candidat : il n'est pas contrôlé.</p>
+      <div class="kpis" id="mooc-kpi"></div><p class="hint" id="mooc-msg" role="status"></p>
+      <table class="list"><thead><tr><th>N°</th><th>Nom</th><th>Date</th><th>Score</th><th>Carte / Survie</th><th>État</th><th></th></tr></thead><tbody id="mooc-rows"></tbody></table>
+      <div class="bar" style="margin-top:26px"><h3 style="margin:0">Comptes apprenants</h3></div>
+      <p class="hint">Si le courrier est configuré, chaque personne peut réinitialiser son mot de passe depuis « Mot de passe oublié » ; sinon, réinitialisez-le ici et transmettez le mot de passe temporaire. La suppression efface le compte et la progression (les attestations déjà délivrées restent valides ; révoquez-les au besoin).</p>
+      <p class="msg" id="mooc-lmsg" role="status"></p>
+      <table class="list"><thead><tr><th>Nom</th><th>E-mail</th><th>Inscrit</th><th>Dernière connexion</th><th>Modules validés</th><th>Attestations</th><th></th></tr></thead><tbody id="mooc-learners"></tbody></table>
+    </section>
+    <section data-p="news" hidden><div class="bar"><h2>Newsletter</h2><button class="btn ghost sm" id="nl-re" type="button">Actualiser</button></div>
+      <p class="hint" id="nl-off" hidden>Le courrier n'est pas configuré : renseignez <code>SMTP_HOST</code> et <code>PUBLIC_URL</code> dans <code>.env</code> (voir <code>TUTO-smtp.md</code>), puis relancez Docker. La newsletter est indisponible tant que ce n'est pas fait.</p>
+      <div class="kpis" id="nl-kpi"></div><p class="msg" id="nl-msg" role="status"></p>
+
+      <div class="bar" style="margin-top:22px"><h3 style="margin:0">Rédiger et envoyer</h3><button class="btn sm" id="nl-new" type="button">+ Nouvelle newsletter</button></div>
+      <form id="nl-ed" class="box" hidden>
+        <div class="cols"><div><h4>Français</h4><label>Objet<input name="subject_fr" maxlength="200"></label><label>Texte<textarea name="body_fr" rows="11"></textarea></label></div>
+          <div><h4>English</h4><label>Subject<input name="subject_en" maxlength="200"></label><label>Text<textarea name="body_en" rows="11"></textarea></label></div></div>
+        <div class="row4" style="grid-template-columns:1fr 1fr 2fr"><label>Destinataires<select name="audience"><option value="all">Tous les abonnés actifs</option><option value="fr">Abonnés francophones</option><option value="en">Abonnés anglophones</option></select></label><label>Illustration<select name="illustration"><option value="relief">Relief (courbes de niveau)</option><option value="sheet">Feuille de carte</option><option value="grid">Grille MGRS</option><option value="compass">Boussole</option><option value="route">Itinéraire</option><option value="terrain">Analyse du terrain</option><option value="tools">Outils numériques</option><option value="prep">Préparation</option><option value="shelter">Abri</option><option value="water">Eau</option><option value="fire">Feu</option><option value="signal">Signalisation</option><option value="firstaid">Premiers secours</option><option value="weather">Météo et dangers</option><option value="library">Bibliothèque</option><option value="cert">Attestation</option><option value="none">Aucune</option></select></label>
+          <p class="hint" style="align-self:end;margin:0 0 14px">Chaque abonné reçoit la version de sa langue ; si elle est vide, l'autre version est envoyée. Un lien de désabonnement et la mention d'expéditeur sont ajoutés automatiquement. Mise en forme : <code>## Titre</code>, <code>- liste</code>, <code>**gras**</code>, <code>[texte](https://lien)</code>, <code>&gt; note</code>, <code>---</code> et, seul sur sa ligne, un bouton : <code>[[Ouvrir la formation]](https://tactx.dev/mooc/)</code>.</p></div>
+        <div class="bar"><div><button class="btn" type="submit">Enregistrer le brouillon</button> <button class="btn ghost" type="button" id="nl-cancel">Fermer</button></div>
+          <div><button class="btn ghost sm" type="button" id="nl-pfr">Aperçu FR</button> <button class="btn ghost sm" type="button" id="nl-pen">Aperçu EN</button></div></div>
+        <iframe id="nl-prev" title="Aperçu de la newsletter" sandbox="" hidden style="width:100%;height:420px;border:1px solid var(--line);background:#f1efe6;margin-top:14px"></iframe>
+        <div class="bar" style="margin-top:14px"><div class="bar"><input id="nl-to" type="email" placeholder="votre-adresse@exemple.org" aria-label="Adresse de test" style="width:260px"><select id="nl-tl" aria-label="Langue du test" style="width:auto"><option value="fr">FR</option><option value="en">EN</option></select><button class="btn ghost sm" type="button" id="nl-test">Envoyer un test</button></div>
+          <button class="btn" type="button" id="nl-send">Envoyer aux abonnés…</button></div>
+        <p class="msg" id="nl-emsg" role="status"></p>
+      </form>
+      <table class="list"><thead><tr><th>Date</th><th>Objet</th><th>Cible</th><th>État</th><th>Envoi</th><th></th></tr></thead><tbody id="nl-rows"></tbody></table>
+
+      <div class="bar" style="margin-top:30px"><h3 style="margin:0">Abonnés</h3><div class="bar"><input id="nl-q" type="search" placeholder="Rechercher…" aria-label="Rechercher un abonné" style="width:200px"><select id="nl-st" aria-label="Filtrer par état" style="width:auto"><option value="">Tous</option><option value="active">Actifs</option><option value="pending">En attente</option><option value="unsub">Désabonnés</option></select><a class="btn ghost sm" id="nl-export" href="../api/admin/newsletter/export">Exporter (CSV)</a></div></div>
+      <form class="box" id="nl-add"><label>Ajouter des adresses (séparées par des espaces, virgules ou lignes)<textarea name="emails" rows="3" placeholder="a@exemple.org, b@exemple.org"></textarea></label>
+        <div class="bar"><div class="bar"><select name="lang" style="width:auto"><option value="fr">Français</option><option value="en">English</option></select><label style="margin:0;text-transform:none;font-family:var(--sans);letter-spacing:0"><input type="checkbox" name="ok" required> Ces personnes ont donné leur accord pour recevoir la newsletter</label></div><button class="btn sm" type="submit">Ajouter</button></div>
+        <p class="hint">Les personnes qui se sont désabonnées ne sont jamais réinscrites par cette liste.</p><p class="msg" id="nl-amsg" role="status"></p></form>
+      <table class="list"><thead><tr><th>E-mail</th><th>Nom</th><th>Langue</th><th>État</th><th>Source</th><th>Inscrit</th><th></th></tr></thead><tbody id="nl-subs"></tbody></table>
+    </section>
+    <section data-p="sys" hidden><div class="bar"><h2>Système et sauvegardes</h2><button class="btn ghost sm" id="sysre" type="button">Actualiser</button></div>
+      <p class="hint">État du serveur et de la base. Une sauvegarde cohérente de la base (notes, messages, contenu, texte OCR indexé) est faite automatiquement et conservée en rotation. Les fichiers PDF eux-mêmes sont dans le volume <code>tactx-data</code> (voir le README pour la sauvegarde complète).</p>
+      <div class="kpis" id="syskpi"></div>
+      <div class="bar" style="margin-top:22px"><h3 style="margin:0">Sauvegardes de la base</h3><button class="btn sm" id="sysbk" type="button">Sauvegarder maintenant</button></div>
+      <div class="bar" style="margin-top:22px"><h3 style="margin:0">E-mails</h3></div>
+      <p class="hint">Confirmation d'adresse et réinitialisation du mot de passe des comptes. Envoyez un message de test pour vérifier la configuration SMTP.</p>
+      <form class="bar" id="mailform"><input id="mailto" type="email" required placeholder="adresse@exemple.org" aria-label="Adresse de test" style="max-width:320px"><button class="btn sm" type="submit">Envoyer un e-mail de test</button></form>
+      <p class="hint" id="sysmsg" role="status"></p>
+      <table class="list"><thead><tr><th>Fichier</th><th>Date</th><th>Taille</th><th></th></tr></thead><tbody id="sysbks"></tbody></table>
+    </section>
+    <section data-p="notes">
+      <div class="bar"><h2>Notes de version</h2><button class="btn sm" id="new">+ Nouvelle note</button></div>
+      <p class="msg" id="nmsg" role="status"></p>
+      <table class="list"><thead><tr><th>Version</th><th>Date</th><th>Titre</th><th>Type</th><th>État</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+      <form id="ed" class="box" hidden>
+        <h3 id="edt">Nouvelle note</h3>
+        <div class="row4"><label>Version<input name="version" maxlength="24" placeholder="2.4.0"></label><label>Date<input name="date" type="date" required></label>
+          <label>Type<select name="category"><option value="new">Nouveau</option><option value="improvement">Amélioration</option><option value="fix">Correctif</option><option value="security">Sécurité</option><option value="info">Info</option></select></label>
+          <div class="chk"><label><input type="checkbox" name="published"> Publiée</label><label><input type="checkbox" name="pinned"> Épinglée</label></div></div>
+        <div class="cols"><div><h4>Français</h4><label>Titre<input name="title_fr" maxlength="160"></label><label>Texte<textarea name="body_fr" rows="9"></textarea></label></div>
+          <div><h4>English</h4><label>Title<input name="title_en" maxlength="160"></label><label>Text<textarea name="body_en" rows="9"></textarea></label></div></div>
+        <p class="hint">Mise en forme : une ligne vide sépare les paragraphes ; <code>- </code> en début de ligne fait une liste ; <code>**gras**</code> ; <code>`code`</code>. Une note sans titre FR ou EN est refusée ; si une langue manque, l'autre est affichée.</p>
+        <div class="bar"><div><button class="btn" type="submit">Enregistrer</button> <button class="btn ghost" type="button" id="cancel">Annuler</button></div><div id="prevbtn"><button class="btn ghost sm" type="button" id="prev">Aperçu</button></div></div>
+        <div id="preview" class="preview" hidden></div><p class="msg" id="emsg" role="alert"></p>
+      </form>
+    </section>
+
+    <section data-p="pdfs" hidden><div class="bar"><h2>Bibliothèque de PDF</h2><a class="btn ghost sm" href="../library/" target="_blank" rel="noopener">Voir la bibliothèque</a></div>
+      <p class="hint">Déposez vos PDF : le texte est extrait automatiquement, et l'OCR est lancé sur les pages scannées pour que la recherche plein texte les retrouve. Un PDF reste invisible du public tant qu'il n'est pas <strong>publié</strong> ; vous êtes responsable des droits de diffusion de ce que vous publiez.</p>
+      <div class="box"><div id="drop" class="drop" tabindex="0" role="button" aria-label="Déposer des PDF">Glissez vos PDF ici, ou <label class="link"><u>choisissez des fichiers</u><input type="file" id="pdffiles" accept="application/pdf,.pdf" multiple hidden></label></div>
+        <div class="row4" style="margin-top:14px"><label>Langue de l'OCR<select id="ocrlang"><option value="fra+eng">Français + anglais</option><option value="fra">Français</option><option value="eng">Anglais</option></select></label><div class="chk"><label><input type="checkbox" id="forceocr"> Forcer l'OCR sur toutes les pages</label></div></div>
+        <div id="uplist"></div></div>
+      <p class="msg" id="lmsg2" role="status"></p><p class="hint" id="toolsmsg"></p>
+      <table class="list"><thead><tr><th>Titre</th><th>Pages</th><th>Texte</th><th>État</th><th></th></tr></thead><tbody id="pdfrows"></tbody></table>
+      <form id="pdfform" class="box" hidden><h3 id="pdft">Fiche du document</h3>
+        <div class="cols"><div><label>Titre<input name="title" maxlength="200" required></label><div class="row4" style="grid-template-columns:1fr 1fr"><label>Référence<input name="pub" maxlength="60" placeholder="FM 3-25.26"></label><label>Année<input name="year" type="number" min="1000" max="2100"></label></div><label>Éditeur / source<input name="org" maxlength="160"></label>
+          <div class="row4" style="grid-template-columns:1fr 1fr"><label>Thème<select name="theme"></select></label><label>Langue du document<select name="lang"><option value="fr">Français</option><option value="en">Anglais</option><option value="de">Allemand</option><option value="es">Espagnol</option><option value="it">Italien</option><option value="other">Autre</option></select></label></div>
+          <label>Étiquettes (séparées par des virgules)<input name="tags" list="taglist" placeholder="boussole, lecture de carte"></label><datalist id="taglist"></datalist></div>
+          <div><label>Description (français)<textarea name="desc_fr" rows="4" maxlength="1500"></textarea></label><label>Description (English)<textarea name="desc_en" rows="4" maxlength="1500"></textarea></label><label>Licence / droits<input name="licence" maxlength="400" placeholder="Domaine public, CC BY 4.0, usage interne…"></label><div class="chk"><label><input type="checkbox" name="published"> Publié dans la bibliothèque</label></div></div></div>
+        <div class="bar"><div><button class="btn" type="submit">Enregistrer</button> <button class="btn ghost" type="button" id="pdfcancel">Annuler</button></div><div><button class="btn ghost sm" type="button" id="pdfre">Relancer l'extraction / OCR</button></div></div><p class="msg" id="pdfmsg" role="alert"></p></form>
+    </section>
+    <section data-p="content" hidden><h2>Contenu des sections</h2>
+      <p class="hint">Chaque section du site (résumé, contexte, objectifs, solution, calendrier, budget, équipe, risques, contact) est un bloc JSON bilingue <code>{"fr": "…", "en": "…"}</code>. Modifiez les textes, les montants et les dates, puis enregistrez. « Rétablir » revient au contenu d'origine livré avec le projet.</p>
+      <form id="cform" class="box"><label>Section<select id="ckey"></select></label><label>Contenu (JSON)<textarea id="cjson" rows="22" spellcheck="false"></textarea></label>
+        <div class="bar"><div><button class="btn" type="submit">Enregistrer</button> <button class="btn ghost" type="button" id="creset">Rétablir l'original</button></div><a class="btn ghost sm" href="../" target="_blank" rel="noopener">Voir le site</a></div><p class="msg" id="cmsg" role="status"></p></form></section>
+    <section data-p="msgs" hidden><div class="bar"><h2>Messages reçus</h2><button class="btn ghost sm" id="mrefresh">Actualiser</button></div><p class="msg" id="mmsg" role="status"></p>
+      <table class="list"><thead><tr><th>Date</th><th>Objet</th><th>Contact</th><th>Message</th><th></th></tr></thead><tbody id="mrows"></tbody></table></section>
+    <section data-p="site" hidden><h2>Site</h2><form id="sf" class="box narrow"><label>Bandeau d'annonce (FR)<input name="banner_fr" maxlength="300" placeholder="Maintenance prévue samedi…"></label><label>Announcement banner (EN)<input name="banner_en" maxlength="300"></label>
+      <label>Version actuelle de TACTX MAP<input name="version" maxlength="24" placeholder="2.4.0"></label><p class="hint">Laissez les bandeaux vides pour ne rien afficher.</p><button class="btn" type="submit">Enregistrer</button><p class="msg" id="smsg" role="status"></p></form></section>
+
+  </div>
+</main>
+<script src="../md.js?v=10"></script><script src="admin.js?v=10"></script>
+</body></html>

@@ -1,0 +1,57 @@
+{
+  "id": "b2",
+  "title": "Heat, cold and shelter",
+  "summary": "Understand heat loss, dress properly, choose and build a shelter, prevent hypothermia and excessive heat.",
+  "objectives": ["Explain the four modes of heat loss", "Choose a site and build a shelter", "Recognise and treat hypothermia"],
+  "lessons": [
+    {
+      "title": "Heat loss and clothing",
+      "blocks": [
+        { "t": "p", "x": "The body maintains a core temperature of about **37 °C**. It loses heat in four ways: **conduction** (contact with the ground or water), **convection** (wind carries away warm air), **radiation** (heat escapes outwards) and **evaporation** (sweat, breathing, wet clothes)." },
+        { "t": "p", "x": "Hence the **three-layer** rule:" },
+        { "t": "ul", "x": ["**Base layer**: wicks away perspiration (synthetic or merino wool)", "**Insulating layer**: traps air (fleece, down jacket)", "**Outer layer**: windproof and waterproof"] },
+        { "t": "ul", "x": ["Adjust constantly: **take off** a layer before you sweat, **put it back on** when you stop", "Keep the extremities (head, hands, feet) covered", "Cotton absorbs moisture and stays wet: avoid it in cold, damp conditions"] },
+        { "t": "key", "x": ["4 modes: conduction, convection, radiation, evaporation", "3 layers: base, insulating, outer", "Sweating = losing heat later"] }
+      ]
+    },
+    {
+      "title": "Choosing and building a shelter",
+      "blocks": [
+        { "t": "p", "x": "A shelter protects from wind, rain, cold or sun. It is built **before** you are exhausted and before nightfall." },
+        { "t": "h", "x": "Choosing the site" },
+        { "t": "ul", "x": ["Out of the prevailing wind, **out of a watercourse bed** (flash flood) and **away from the bottom of a gully** (cold air, damp)", "Not under a dead tree, an overhang, a scree slope or an avalanche zone", "Dry, flat ground, close to materials, water and wood if possible, but not right next to them", "Visible to any rescuers if you are waiting"] },
+        { "t": "h", "x": "Building principles" },
+        { "t": "ul", "x": ["**Insulate from the ground first**: branches, leaves, backpack. The ground steals more heat than the air", "**Small volume**: the smaller it is, the faster it warms up with your own heat", "Entrance **back to the wind**, with a ventilation opening", "Simple forms: **lean-to**, **A-frame**, snow shelter (hole or igloo) in snowy surroundings"] },
+        { "t": "warn", "x": "In a snow shelter or any enclosed space, **always ventilate**: carbon monoxide (embers, stove) and CO₂ build up with no warning sign." },
+        { "t": "key", "x": ["Insulate from the ground first", "Small volume, entrance back to the wind", "Ventilate any enclosed shelter"] }
+      ]
+    },
+    {
+      "title": "Hypothermia and excess heat",
+      "blocks": [
+        { "t": "p", "x": "**Hypothermia** begins when core temperature drops below **35 °C**. It also occurs in cool weather, with wind, dampness or exhaustion." },
+        { "t": "ul", "x": ["**Mild**: intense shivering, clumsy hands, fatigue", "**Moderate**: shivering stops, confusion, slurred speech, apathy", "**Severe**: unconsciousness, very weak pulse and breathing"] },
+        { "t": "p", "x": "The \"**umbles**\" give warning: *stumbles*, *mumbles*, *fumbles*, *grumbles*." },
+        { "t": "h", "x": "What to do" },
+        { "t": "ol", "x": ["Get them out of the wind and damp, remove wet clothing", "Insulate from the ground, cover completely, including the head", "If the person is conscious and can swallow: hot sweet drinks", "Handle gently (risk of heart rhythm disturbance), do not rub", "**Alert the emergency services** in cases of moderate or severe hypothermia"] },
+        { "t": "h", "x": "Heat" },
+        { "t": "p", "x": "**Heatstroke** (body temperature above 40 °C, confusion, hot skin) is a life-threatening emergency: move to shade, cool by every means (water, ventilation, wet cloths), call the emergency services. Prevent it: water, hat, loose clothing, effort during the cool hours." },
+        { "t": "key", "x": ["Hypothermia: below 35 °C", "Shivering that stops = serious sign", "Heatstroke: cool and alert"] }
+      ]
+    }
+  ],
+  "quiz": [
+    { "id": "b2-q1", "q": "What is the normal core body temperature?", "o": ["25 °C", "About 37 °C", "30 °C", "42 °C"], "why": "About 37 °C." },
+    { "id": "b2-q2", "q": "Which mode of heat loss is responsible for wind chill?", "o": ["Conduction", "Radiation", "Convection", "Condensation"], "why": "Wind carries away the layer of warm air: this is convection." },
+    { "id": "b2-q3", "q": "What is the role of the base layer?", "o": ["Wick away perspiration", "Protect from rain", "Insulate from the ground", "Block the wind"], "why": "It keeps the skin dry." },
+    { "id": "b2-q4", "q": "What should you do first when building a shelter?", "o": ["Light a fire", "Look for food", "Decorate", "Insulate from the ground"], "why": "The ground steals a lot of heat." },
+    { "id": "b2-q5", "q": "At what core temperature do we speak of hypothermia?", "o": ["Below 37 °C", "Below 30 °C", "Below 35 °C", "Below 25 °C"], "why": "Below 35 °C." },
+    { "id": "b2-q6", "q": "What does the end of shivering in a very chilled person mean?", "o": ["They are warmed up", "They are getting better", "It is a sign of severity: the hypothermia is worsening", "They are asleep"], "why": "When heat production runs out, hypothermia becomes moderate to severe." },
+    { "id": "b2-q7", "q": "Where should you not shelter?", "o": ["In a dry stream bed or under a dead tree", "On flat, dry ground", "At the foot of a dry rock on the lee side", "Behind an embankment"], "why": "Sudden flood and falling branches." },
+    { "id": "b2-q8", "q": "Which precaution is essential for a snow shelter?", "o": ["Close the entrance completely", "Light a fire inside", "Use a stove with no ventilation", "Maintain ventilation"], "why": "CO₂ and CO build up in an enclosed space." },
+    { "id": "b2-q9", "q": "Which drink should you give a conscious hypothermic person?", "o": ["Only very strong coffee", "A hot, sweet drink", "Ice-cold water", "Strong alcohol"], "why": "Alcohol dilates the blood vessels and promotes heat loss." },
+    { "id": "b2-q10", "q": "In case of heatstroke, what should you do?", "o": ["Give food", "Make the person walk", "Cool rapidly and call the emergency services", "Wrap them in a warm blanket"], "why": "It is a life-threatening emergency." },
+    { "id": "b2-q11", "q": "Why is cotton discouraged in cold, damp weather?", "o": ["It absorbs water and dries poorly, so it chills", "It burns", "It is too light", "It is too expensive"], "why": "A wet fabric conducts heat away from the body." },
+    { "id": "b2-q12", "q": "What is the purpose of a small shelter volume?", "o": ["To save space", "To see the stars", "To warm up more easily with your own heat", "To avoid sleeping"], "why": "Less air to heat." }
+  ]
+}

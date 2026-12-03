@@ -1,0 +1,24 @@
+{
+  "name": "tactx-mw-android",
+  "version": "2.10.1",
+  "private": true,
+  "description": "TACTX MW — application Android autonome (Capacitor + serveur TACTX MW embarqué)",
+  "scripts": {
+    "www": "node local/build-www.js", "test:local": "node local/test-local.js", "sync": "node local/build-www.js && cap sync android",
+    "open": "cap open android",
+    "apk": "node local/build-www.js && cap sync android && cd android && ./gradlew assembleDebug",
+    "release": "node local/build-www.js && cap sync android && cd android && ./gradlew bundleRelease assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.10",
+    "@capacitor/core": "7.6.10"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.10",
+    "@noble/hashes": "^2.4.0",
+    "buffer": "^6.0.3",
+    "esbuild": "^0.28.2",
+    "path-browserify": "^1.0.1",
+    "sql.js": "^1.16.0"
+  }
+}

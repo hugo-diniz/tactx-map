@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TACTX MW</string>
+    <string name="title_activity_main">TACTX MW</string>
+    <string name="package_name">org.tactx.mw</string>
+    <string name="custom_url_scheme">org.tactx.mw</string>
+    <string name="dl_started">Téléchargement : %1$s</string>
+    <string name="dl_saved">Enregistré dans Téléchargements : %1$s</string>
+    <string name="dl_failed">Échec du téléchargement : %1$s</string>
+</resources>

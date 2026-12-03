@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TACTX Field — Charte graphique</title><link rel="icon" href="tactx-mark.svg" type="image/svg+xml">
+<meta name="color-scheme" content="dark light"><link rel="stylesheet" href="tokens.css?v=13"><link rel="stylesheet" href="../style.css?v=13"><link rel="stylesheet" href="brand.css?v=13"><script src="../theme.js?v=13"></script></head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><img src="tactx-mark.svg" alt="">TACTX <b>MW</b></a>
+<nav><a href="#logo">Logo</a><a href="#couleurs">Couleurs</a><a href="#typo">Typographie</a><a href="#motifs">Motifs</a><a href="#composants">Composants</a><a href="#regles">Règles</a><a class="keep" href="../">← Site</a></nav><button class="theme" id="theme" type="button"><i></i></button></div></header>
+<main>
+<section class="hero-b"><div class="wrap"><span class="tag-mgrs"><b>CHARTE</b> TACTX FIELD · v1</span>
+<h1>Une identité de terrain, <span>lisible à 1 m comme à 10 cm.</span></h1>
+<p class="lead">TACTX Field est la charte commune de la carte (TACTX MAP) et du site (TACTX MW). Elle emprunte au vocabulaire de la carte imprimée : repères de recadrage, barre d'échelle, grille MGRS. Sobre, contrastée, utilisable à l'écran comme à l'impression.</p>
+<div class="cta"><a class="btn" href="tokens.css" download>Jetons CSS</a><a class="btn ghost" href="tactx-mark.svg" download>Logo SVG</a></div></div></section>
+
+<section id="logo"><div class="wrap"><div class="hd"><span class="tag-mgrs"><b>01</b> Logo</span><h2>Le repère</h2><p class="intro">Quatre coins de cadre d'export autour d'un réticule et d'un cercle : on cadre une zone, on la lit, on la nord-oriente. Le triangle ambre rappelle le nord de la carte.</p></div>
+<div class="logos"><div class="lg dark crop"><img src="tactx-mark.svg" alt="Repère TACTX sur fond sombre"><span>Fond sombre · version de référence</span></div>
+<div class="lg light crop"><img src="tactx-mark-light.svg" alt="Repère TACTX sur fond clair"><span>Fond clair · olive profond</span></div>
+<div class="lg dark crop"><div class="lock"><img src="tactx-mark.svg" alt=""><b>TACTX <i>MW</i></b></div><span>Signature horizontale</span></div></div>
+<ul class="rules"><li><b>Zone de protection :</b> au moins la largeur d'un coin de cadre autour du repère.</li><li><b>Taille minimale :</b> 16 px à l'écran, 8 mm à l'impression.</li><li><b>Interdit :</b> déformer, pivoter, recolorer hors palette, ajouter une ombre.</li></ul></div></section>
+
+<section class="alt" id="couleurs"><div class="wrap"><div class="hd"><span class="tag-mgrs"><b>02</b> Couleurs</span><h2>Palette</h2><p class="intro">Des neutres charbon pour le fond, un olive pour l'action et le repère, un ambre réservé à l'alerte douce et au nord, un bleu grille pour les repères de grille. Les rapports de contraste sont calculés pour le texte courant (WCAG 2.1). Le site existe en thème sombre et en thème clair : en clair, l'olive profond remplace l'olive, l'ambre et le bleu s'assombrissent. Le bouton en haut de page bascule d'un thème à l'autre.</p></div>
+<div class="sw" id="sw"></div></div></section>
+
+<section id="typo"><div class="wrap"><div class="hd"><span class="tag-mgrs"><b>03</b> Typographie</span><h2>Trois voix, toutes auto-hébergées</h2><p class="intro">Trois familles libres (licence SIL OFL) servies depuis le site lui-même : aucun appel à un service tiers, rendu identique hors ligne. Les polices système restent le repli.</p></div>
+<div class="two"><div><span class="n">TITRES · BARLOW CONDENSED</span><p class="spec big serif">Cartes exactes, imprimées par vous.</p><p>Graisse 600–700, parfois en capitales espacées. Une chasse étroite héritée des cartouches et de la signalétique de terrain : lisible de loin, dense sur peu de place.</p></div><div><span class="n">TEXTE · IBM PLEX SANS</span><p class="spec big">Lisible à l'écran comme au dos d'une feuille.</p><p>Graisse 400 ; 600 pour les boutons et libellés. Dessin technique, très bonne lisibilité en petit corps et pour le français accentué. Interlignage 1,6.</p></div>
+<div><span class="n">DONNÉES · IBM PLEX MONO</span><p class="spec mono big">31T CJ 98 88 · 1:25 000</p><p>Réservée aux données : références MGRS, échelles, dates, versions, références de documents. La chasse fixe est un signe d'instrument ; ailleurs, on s'en passe.</p></div></div></div></section>
+
+<section class="alt" id="motifs"><div class="wrap"><div class="hd"><span class="tag-mgrs"><b>04</b> Motifs</span><h2>Trois motifs hérités de la carte, à employer avec retenue</h2></div>
+<div class="grid"><div class="card crop"><span class="n">REPÈRES DE RECADRAGE</span><h3>Coins de cadre</h3><p>Deux angles olive marquent l'élément principal d'un écran : la feuille de carte, le formulaire. Pas davantage.</p></div>
+<div class="card"><span class="n">BARRE D'ÉCHELLE</span><h3>Séparateur</h3><div class="sbar"><i></i><i></i><i></i><i></i><i></i><i></i></div><p style="margin-top:14px">Alternance pleine / vide : un séparateur ponctuel, pas une décoration à répéter sous chaque titre.</p></div>
+<div class="card"><span class="n">ÉTIQUETTE MGRS</span><h3>Numéro de section</h3><p><span class="tag-mgrs"><b>05</b> Calendrier</span></p><p style="margin-top:10px">Pour l'étiquette d'en-tête d'un document ou d'une page. Le site, lui, repère ses sections par un numéro en marge.</p></div></div></div></section>
+
+<section id="composants"><div class="wrap"><div class="hd"><span class="tag-mgrs"><b>05</b> Composants</span><h2>Boutons, étiquettes, états</h2></div>
+<div class="comp"><div class="cta" style="margin:0"><a class="btn" href="#composants">Action principale</a><a class="btn ghost" href="#composants">Secondaire</a></div>
+<div class="chips"><span class="tag new">Nouveau</span><span class="tag improvement">Amélioration</span><span class="tag fix">Correctif</span><span class="tag security">Sécurité</span><span class="lvl high">Élevé</span><span class="lvl mid">Moyen</span><span class="lvl low">Faible</span></div>
+<div class="gantt" style="max-width:640px"><div class="ph done"><time>Fait</time><h3>Terminé</h3></div><div class="ph now"><time>En cours</time><h3>Actif</h3></div><div class="ph next"><time>À venir</time><h3>Prévu</h3></div></div></div></div></section>
+
+<section class="alt" id="regles"><div class="wrap"><div class="hd"><span class="tag-mgrs"><b>06</b> Règles</span><h2>À faire, à éviter</h2></div>
+<div class="two"><div><h3 style="color:var(--acc)">À faire</h3><ul class="list yes"><li>Fond charbon, texte os, olive pour l'action.</li><li>Un seul bouton plein par écran ou par bloc.</li><li>Titres en Barlow Condensed, texte en IBM Plex Sans, données en IBM Plex Mono.</li><li>Carte : en-tête charbon, panneau clair, mêmes jetons.</li><li>Garder l'ambre pour le nord et les alertes douces.</li></ul></div>
+<div><h3 style="color:var(--sec)">À éviter</h3><ul class="list no"><li>Dégradés, ombres portées marquées, effets néon.</li><li>Texte olive clair sur fond clair (contraste insuffisant).</li><li>Plus de deux niveaux d'accent sur un même écran.</li><li>Coins très arrondis : le rayon maximal est de 2 px.</li><li>Modifier le repère ou ses couleurs.</li></ul></div></div></div></section>
+</main>
+<footer><div class="wrap"><div>TACTX Field v1 · <a href="../">TACTX MW</a></div><div><a href="tokens.css" download>tokens.css</a> · <a href="tactx-mark.svg" download>tactx-mark.svg</a></div></div></footer>
+<script src="brand.js"></script>
+</body></html>

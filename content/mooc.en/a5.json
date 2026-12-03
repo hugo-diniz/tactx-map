@@ -1,0 +1,51 @@
+{
+  "id": "a5",
+  "title": "Navigating: dead reckoning, route and terrain",
+  "summary": "Move with map and compass: dead reckoning, landmarks, walking time, detours, night and fog.",
+  "objectives": ["Navigate by dead reckoning (heading, distance, time)", "Use handrails, attack points and catching features", "Calculate a walking time", "React when you are disoriented"],
+  "lessons": [
+    {
+      "title": "Dead reckoning: heading, distance, time",
+      "blocks": [
+        { "t": "p", "x": "Navigating by **dead reckoning** means knowing your position from three pieces of information: the **heading** (azimuth), the **distance** covered and the **time** elapsed, starting from a known point." },
+        { "t": "ul", "x": ["**Pace count**: count the **double paces** (one step with the right foot + one with the left). On flat ground, you often count 55 to 70 double paces per 100 m; **calibrate yourself** over a measured 100 m, with and without a pack, uphill and downhill", "**Distance by time**: on flat ground, a loaded walker covers about 4 to 5 km/h", "**Heading**: an azimuth followed with the compass, sighting landmarks"] },
+        { "t": "p", "x": "**Naismith's rule** to estimate duration: allow **1 h per 5 km** on the flat, plus **1 h per 600 m of ascent**. On an outing of 10 km with 900 m of climbing: 2 h + 1 h 30 = 3 h 30, before breaks. Add time for load, snow, night, fatigue, the group." },
+        { "t": "note", "x": "Make **short legs** (500 m to 2 km) between identified landmarks. A long straight line lets error build up." },
+        { "t": "key", "x": ["Dead reckoning = heading + distance + time", "Calibrate your double pace over 100 m", "Naismith: 5 km/h + 1 h per 600 m of ascent"] }
+      ]
+    },
+    {
+      "title": "Navigation techniques",
+      "blocks": [
+        { "t": "p", "x": "These techniques keep you from depending on perfect accuracy:" },
+        { "t": "ul", "x": ["**Handrail**: follow a linear feature (river, forest edge, power line, ridge) rather than cutting across country", "**Attack point**: an easily identified landmark close to the target, from which you set off on a short azimuth and distance", "**Catching feature** (stop point): a feature that tells you that you have gone too far (road, river) and that you must stop", "**Deliberate offset** (*aiming off*): knowingly aiming to the left or right of an objective on a line (path, stream), so that you know which way to turn when you reach it", "**Detouring an obstacle**: sight a landmark on the other side, or count paces at right angles then return to the line"] },
+        { "t": "warn", "x": "Never cut \"by eye\" across a dangerous area (cliff, marsh, exposed ridge) because it is shorter: the direct route is not always the safest." },
+        { "t": "key", "x": ["Handrail, attack point, catching feature", "Aim off to know which way to turn", "Detour an obstacle without losing your line"] }
+      ]
+    },
+    {
+      "title": "Night, fog and disorientation",
+      "blocks": [
+        { "t": "p", "x": "At night or in fog, visual landmarks disappear. Shorten your legs, count your paces, check the azimuth more often, light the map with red light if possible (it preserves night vision) and walk in pairs: one reads the map, the other follows the heading." },
+        { "t": "h", "x": "If you no longer know where you are" },
+        { "t": "ol", "x": ["**STOP**: halt. Do not walk \"and hope\"", "Sit down, drink, eat, breathe; think about your **last certain point**", "Review the map: what is the last landmark you identified, how long ago, in which direction?", "Look for a linear feature (road, river) that can serve as a handrail or catching feature", "If the fog lifts, or if it is night and shelter is possible, **wait**. If you have a GPS, use it, then check it on the map"] },
+        { "t": "warn", "x": "Lost walkers often walk in circles, or drift towards the side of their dominant leg. Without a visual landmark, you do not walk straight." },
+        { "t": "key", "x": ["STOP: halt before getting more lost", "Last certain point + heading + time = probable position", "You do not walk straight without a landmark"] }
+      ]
+    }
+  ],
+  "quiz": [
+    { "id": "a5-q1", "q": "With Naismith's rule, how long does 15 km on the flat take?", "o": ["5 h", "3 h", "1 h", "2 h"], "why": "15 km ÷ 5 km/h = 3 h." },
+    { "id": "a5-q2", "q": "What does a \"double pace\" measure?", "o": ["Two steps with the same foot", "Two footfalls in the same second", "One step with the right foot and one with the left", "A 2 m step"], "why": "You count each time the same foot touches the ground." },
+    { "id": "a5-q3", "q": "Outing: 10 km and 900 m of ascent. Naismith estimate?", "o": ["2 h", "4 h 30", "3 h 30", "6 h"], "why": "2 h for the distance + 1 h 30 for 900 m of climbing." },
+    { "id": "a5-q4", "q": "Which feature is a \"catching feature\"?", "o": ["A linear feature that stops you if you go too far (road, river)", "A shelter", "A water point", "A cairn"], "why": "The catching feature tells you that you have passed the objective." },
+    { "id": "a5-q5", "q": "Why deliberately aim beside an objective located on a path?", "o": ["To avoid declination", "To fool an adversary", "To save time", "To know which way to turn once you reach the path"], "why": "An offset aim removes the left/right uncertainty." },
+    { "id": "a5-q6", "q": "You are disoriented. What do you do first?", "o": ["Walk faster", "Climb to a ridge for no reason", "Change maps", "Stop and think (STOP)"], "why": "Ceasing to move avoids making the error worse." },
+    { "id": "a5-q7", "q": "Why calibrate your number of double paces?", "o": ["To save energy", "Because it is mandatory", "Because stride length varies with the person, the load and the terrain", "To find the declination"], "why": "Stride changes with slope, pack, fatigue and ground." },
+    { "id": "a5-q8", "q": "What is the best technique on terrain with no visible landmark, from a known attack point?", "o": ["Wait for another group", "Walk at random", "A short azimuth and distance from that point", "Rely only on the sun"], "why": "An attack point reduces the uncertainty of the last leg." },
+    { "id": "a5-q9", "q": "A 10 km leg with no intermediate landmark should be:", "o": ["Reserved for GPS units", "Split into short legs between identified landmarks", "The best method", "Always preferable at night"], "why": "Error builds up with distance." },
+    { "id": "a5-q10", "q": "Which light best preserves night vision when reading the map?", "o": ["Phone light at full brightness", "Blue", "Very strong white", "Dim red"], "why": "Dim red light avoids dazzling dark-adapted vision." },
+    { "id": "a5-q11", "q": "What effect can fog have on a walker without a compass?", "o": ["They walk straight more easily", "They walk in circles or drift without noticing", "They see distant landmarks better", "They save time"], "why": "Without a landmark, you naturally deviate from a straight line." },
+    { "id": "a5-q12", "q": "Detouring an obstacle consists of:", "o": ["Turning back", "Removing the compass", "Keeping the line by sighting a landmark on the other side or counting paces at right angles", "Trusting instinct"], "why": "You keep the line thanks to a landmark or a count." }
+  ]
+}

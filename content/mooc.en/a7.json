@@ -1,0 +1,48 @@
+{
+  "id": "a7",
+  "title": "Paper maps, GPS and digital tools",
+  "summary": "Combine paper map, compass and devices: strengths, limits, failures, exact printing with TACTX MAP.",
+  "objectives": ["Choose between paper and digital according to the situation", "Prepare and print a reliable map", "Avoid GPS configuration errors"],
+  "lessons": [
+    {
+      "title": "Paper and digital: redundancy",
+      "blocks": [
+        { "t": "p", "x": "Paper never runs out of battery, never goes to sleep, gives an overview and withstands water in a pouch. Digital shows your position, records a track and zooms. **Neither is enough alone**: carry at least two **independent** means of navigation." },
+        { "t": "ul", "x": ["Paper map + compass: the backup reference, always", "Dedicated GPS or smartphone: position, track, searching for objectives", "Digital maps **downloaded** in advance, to work offline", "Power bank, cable, backup light; **airplane mode** and reduced brightness to save power"] },
+        { "t": "warn", "x": "Cold markedly reduces battery life. Keep the device and the battery against your body." },
+        { "t": "key", "x": ["Two independent means", "Offline maps downloaded before departure", "Paper + compass = backup"] }
+      ]
+    },
+    {
+      "title": "GPS: accuracy, settings, errors",
+      "blocks": [
+        { "t": "p", "x": "A civilian GNSS receiver generally gives a position to within a few metres in the open. Accuracy degrades under dense forest, at the bottom of a deep gully, near cliff faces or in dense urban areas." },
+        { "t": "ul", "x": ["Set the **datum** (WGS 84 in general) and the **coordinate format** to match the map (MGRS, UTM or degrees)", "Check the **reference north** (true, magnetic, grid) for the displayed headings", "Calibrate a smartphone's electronic compass, which is often less reliable than a mechanical compass", "Save **waypoints** (start, vehicle, shelter, bivouac) before you need them"] },
+        { "t": "warn", "x": "A wrongly set format or datum can shift a position by hundreds of metres with nothing to warn you. Check against a known landmark." },
+        { "t": "key", "x": ["Datum and format aligned with the map", "Degraded accuracy under cover and in narrow valleys", "Mechanical compass > phone compass"] }
+      ]
+    },
+    {
+      "title": "Printing and protecting your map (TACTX MAP)",
+      "blocks": [
+        { "t": "p", "x": "TACTX MAP produces printable maps at the chosen scale, with an MGRS grid, contour lines and a title block. To make them usable:" },
+        { "t": "ol", "x": ["Choose the **scale** and **format** (A4, A3) suited to the leg", "Export to PDF and print at **100%** (actual size), never \"fit to page\"", "Check with a ruler the **scale bar** and one grid square (4 cm at 1:25,000 for 1 km)", "Fold accordion-style, protect in a waterproof pouch, mark in pencil (no bleeding felt-tip)", "Keep a **second copy** apart from the main pack"] },
+        { "t": "note", "x": "Open map data (OpenStreetMap, contours derived from a digital terrain model) may not be identical to an official map: always check the year and source given in the title block." },
+        { "t": "key", "x": ["Print at 100%", "Check the scale bar with a ruler", "Waterproof pouch, pencil, backup copy"] }
+      ]
+    }
+  ],
+  "quiz": [
+    { "id": "a7-q1", "q": "Why carry a paper map and a compass even with a GPS?", "o": ["Because they are more accurate", "Because they depend on neither battery nor signal", "Out of tradition", "Because they replace the weather forecast"], "why": "They serve as an independent backup." },
+    { "id": "a7-q2", "q": "What must you set on a GPS to find a reference read from the map?", "o": ["The datum and the coordinate format", "The screen colour", "The language", "The volume"], "why": "Datum and format must match the map." },
+    { "id": "a7-q3", "q": "Which print setting should you use for a map at scale?", "o": ["Draft mode", "100% (actual size)", "Fit to page", "Reduce to 80%"], "why": "Scales are only correct if the print is not resized." },
+    { "id": "a7-q4", "q": "How can you quickly check the scale of a map printed at 1:25,000?", "o": ["By measuring a 1 km grid square: about 4 cm", "There is nothing to check", "By counting the trees", "By looking at the colour"], "why": "At 1:25,000, 1 km = 4 cm." },
+    { "id": "a7-q5", "q": "What effect does cold have on batteries?", "o": ["It markedly reduces their life", "It increases accuracy", "None", "It recharges them"], "why": "Keep them warm against your body." },
+    { "id": "a7-q6", "q": "What is the advantage of a mechanical compass over a smartphone compass?", "o": ["It is heavier", "It uses satellites", "It needs no power and is generally more reliable", "It is digital"], "why": "No battery, no software calibration." },
+    { "id": "a7-q7", "q": "In which situations does GNSS accuracy degrade?", "o": ["Under dense cover, in a deep gully, near cliff faces", "In perfectly open terrain", "In the middle of a field", "When the weather is fine"], "why": "The signal is blocked or reflected." },
+    { "id": "a7-q8", "q": "Why download maps before leaving?", "o": ["To save storage", "Because mobile coverage may be missing on site", "To print them", "To change the datum"], "why": "Without coverage, a map that has not been downloaded does not display." },
+    { "id": "a7-q9", "q": "Which type of marking is preferable on a map exposed to rain?", "o": ["Pencil", "Bleeding felt-tip", "Alcohol marker", "None"], "why": "Pencil withstands water and damp." },
+    { "id": "a7-q10", "q": "What are saved GPS waypoints for?", "o": ["To reduce weight", "To change maps", "To quickly find the start, a shelter or a key point", "To free up space"], "why": "They serve as landmarks and a way back." },
+    { "id": "a7-q11", "q": "You notice a 300 m gap between your GPS position and a known landmark. What should you suspect?", "o": ["A wrong datum or format", "A total failure", "Fog", "A map error, necessarily"], "why": "A wrong datum or format is a classic cause." }
+  ]
+}

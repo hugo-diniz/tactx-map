@@ -1,0 +1,57 @@
+{
+  "id": "a4",
+  "title": "Compass and azimuths",
+  "summary": "Orient the map, measure and follow an azimuth, correct for declination, find your position by resection.",
+  "objectives": ["Tell true north, grid north and magnetic north apart", "Measure an azimuth on the map and follow it on the ground", "Apply the declination correction in the right direction", "Locate yourself using bearings"],
+  "lessons": [
+    {
+      "title": "Three norths and declination",
+      "blocks": [
+        { "t": "p", "x": "There are three norths, and mixing them up is the most common navigation error:" },
+        { "t": "ul", "x": ["**Geographic (true) north**: the direction of the North Pole", "**Grid north**: the direction of the vertical grid lines, towards the top of the map", "**Magnetic north**: the direction in which the compass needle points"] },
+        { "t": "p", "x": "**Magnetic declination** is the angle between true north and magnetic north. It is called **East** (positive) if magnetic north lies to the right of true north, **West** (negative) otherwise. In mainland France it is currently small, of the order of 1° to 2° East, and changes slowly. In other parts of the world it can exceed 10°, even 20°." },
+        { "t": "p", "x": "On gridded maps, the angle that matters is the angle between **grid north** and **magnetic north** (diagram in the margin)." },
+        { "t": "warn", "x": "An error of a single degree makes you drift **17 m per kilometre**. A forgotten declination of 10° puts you 175 m off after 1 km, and 1.7 km off after 10 km." },
+        { "t": "key", "x": ["True ≠ grid ≠ magnetic", "East declination: magnetic = true − declination", "One degree of error = 17 m per km"] }
+      ]
+    },
+    {
+      "title": "Measuring and following an azimuth",
+      "blocks": [
+        { "t": "p", "x": "The **azimuth** is the angle, measured clockwise from a reference north, from 0° to 360°. NATO also uses **mils**: a full circle is **6,400 mils**, i.e. 17.8 mils per degree. The **back azimuth** (or reverse azimuth) is the azimuth + 180° (or − 180° if the result exceeds 360°)." },
+        { "t": "h", "x": "Measure on the map, then walk" },
+        { "t": "ol", "x": ["Place the long edge of the compass between your position and the destination, direction-of-travel arrow pointing towards the destination", "Turn the **bezel** until its lines align with the map grid, the N of the bezel towards the top of the map", "Read the grid azimuth at the index mark. Correct for declination to obtain the **magnetic** azimuth", "Hold the compass flat in front of you and turn until the magnetic needle lies over the orienting arrow (**\"red in the shed\"**)", "Sight a distant landmark on the line, walk to it, then start again"] },
+        { "t": "h", "x": "Which way do you correct?" },
+        { "t": "p", "x": "With an **East** declination, the magnetic azimuth is **smaller** than the true azimuth (map → ground: you **subtract**). With a **West** declination, it is larger (you **add**). In the other direction, ground → map, you do the opposite. Many compasses let you **set** the declination once and for all." },
+        { "t": "warn", "x": "Keep the compass away from metal objects, magnets, phones, high-voltage lines, vehicles and weapons, which throw the needle off by several degrees, or even more." },
+        { "t": "ex", "x": "azimuth" },
+        { "t": "key", "x": ["Azimuth = clockwise angle from north, 0° to 360°", "Back azimuth = ± 180°", "Keep the compass away from any metal mass"] }
+      ]
+    },
+    {
+      "title": "Orienting the map and locating yourself",
+      "blocks": [
+        { "t": "p", "x": "**Orienting the map** means making it coincide with the ground: place the compass on the map and turn both together until the needle is parallel to the grid lines (taking declination into account), or align the map with visible features (road, power line, ridge)." },
+        { "t": "h", "x": "Finding your position by resection" },
+        { "t": "ol", "x": ["Pick two or three clearly visible points identified on the map (church tower, summit, pylon), preferably at least 60° apart from one another", "Sight each point and read the magnetic azimuth", "Convert to a grid azimuth, then calculate the **back azimuth**", "Draw on the map, from each point, the line corresponding to the back azimuth", "You are at the **intersection**; with three lines they form a small **triangle of error**, smaller if the measurement is careful"] },
+        { "t": "p", "x": "If you are on a known linear feature (track, river, ridge), a single bearing is enough: your position is at the intersection of the bearing and the line." },
+        { "t": "note", "x": "Conversely, taking a **bearing** on a visible object from a known point, then plotting it on the map, lets you position that object: this is an **intersection**." },
+        { "t": "key", "x": ["Resection = take bearings on known landmarks and draw the back azimuths", "Angular separation of at least 60° for good accuracy", "Small triangle of error = reliable measurements"] }
+      ]
+    }
+  ],
+  "quiz": [
+    { "id": "a4-q1", "q": "What is the consequence of a 1° error over 1 km of walking?", "o": ["About 170 m", "About 17 m", "About 1.7 m", "About 1 km"], "why": "tan(1°) ≈ 0.0175: 17 to 18 m per km." },
+    { "id": "a4-q2", "q": "What is the back azimuth of an azimuth of 70°?", "o": ["110°", "70°", "290°", "250°"], "why": "70 + 180 = 250°." },
+    { "id": "a4-q3", "q": "How many mils (NATO) are there in a full circle?", "o": ["3,600", "400", "6,400", "360"], "why": "A full circle is 6,400 NATO mils." },
+    { "id": "a4-q4", "q": "The declination is 2° East. A true azimuth of 90° gives a magnetic azimuth of:", "o": ["180°", "90°", "88°", "92°"], "why": "East declination: magnetic = true − declination = 88°." },
+    { "id": "a4-q5", "q": "What is the right way to hold the compass to read an azimuth?", "o": ["Hooked onto a metal pack", "Flat, away from any metal", "Tilted towards you", "Against a phone"], "why": "The needle must be able to swing freely, with no magnetic influence." },
+    { "id": "a4-q6", "q": "What does \"grid north\" mean?", "o": ["Magnetic north", "The geographic North Pole", "The direction of the vertical grid lines", "The top of the GPS screen"], "why": "It is the direction of the vertical lines of the map grid." },
+    { "id": "a4-q7", "q": "Why choose landmarks with clearly different azimuths when doing a resection?", "o": ["To save time", "To avoid declination", "So that the lines cross clearly and reduce the error", "To use mils"], "why": "Nearly parallel lines intersect poorly and give an imprecise point." },
+    { "id": "a4-q8", "q": "With a West declination of 5°, converting map → ground for an azimuth of 100°:", "o": ["105°", "100°", "95°", "275°"], "why": "West declination: you add, which gives 105°." },
+    { "id": "a4-q9", "q": "What do you do to keep your line in front of an obstacle?", "o": ["Go back to the start", "Change maps", "Walk without an azimuth", "Sight a landmark beyond the obstacle on the line, then get to it by going around"], "why": "You keep the line by sighting a landmark on the other side of the obstacle." },
+    { "id": "a4-q10", "q": "The back azimuth of an azimuth of 250° is:", "o": ["340°", "70°", "160°", "110°"], "why": "250 − 180 = 70°." },
+    { "id": "a4-q11", "q": "What is the \"triangle of error\" in a three-landmark resection?", "o": ["A type of compass", "The small triangle formed by the three lines that do not meet at one point", "A military symbol", "The shape of a saddle"], "why": "Measurement errors prevent the three lines from meeting exactly at one point." },
+    { "id": "a4-q12", "q": "What strongly disturbs a compass?", "o": ["A limestone pebble", "A high-voltage power line or a steel object nearby", "Night", "Rain"], "why": "Stray magnetic fields throw the needle off." }
+  ]
+}

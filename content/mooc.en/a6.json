@@ -1,0 +1,53 @@
+{
+  "id": "a6",
+  "title": "Terrain analysis and military/outdoor routes",
+  "summary": "Read the terrain methodically, plan a route, prepare a march table and understand basic tactical symbols.",
+  "objectives": ["Apply the OAKOC method of terrain analysis", "Build a route with checkpoints and a fallback plan", "Read the NATO affiliation tactical symbols"],
+  "lessons": [
+    {
+      "title": "Analysing the terrain methodically",
+      "blocks": [
+        { "t": "p", "x": "NATO armed forces analyse terrain with a mnemonic, **OAKOC** (*Observation and fields of fire, Avenues of approach, Key terrain, Obstacles, Cover and concealment*). The approach is useful to a hiker too:" },
+        { "t": "ul", "x": ["**O**bservation and fields of view: where can you see from, where can you be seen from?", "**A**venues of approach: which way to go? Which routes are possible?", "**K**ey terrain: key points that are better controlled (pass, bridge, ridge, water point)", "**O**bstacles: rivers, cliffs, marshes, closed areas", "**C**over and concealment: where to shelter from wind, weather and observation?"] },
+        { "t": "p", "x": "On the map, these elements are deduced from the contours, vegetation, water and roads. **Ridgelines** outline the silhouette of anyone crossing them: avoid them and pass **below the crest** (*military crest*), on the slope." },
+        { "t": "key", "x": ["OAKOC: observation, avenues, key terrain, obstacles, cover", "Pass below the crest rather than on the crest", "A good route is a compromise between speed, safety and discretion"] }
+      ]
+    },
+    {
+      "title": "Preparing the route and the march table",
+      "blocks": [
+        { "t": "p", "x": "A route is prepared at home, not at the summit. A simple method:" },
+        { "t": "ol", "x": ["**Objective and constraints**: schedule, weather, group level, load, daylight remaining before night", "**Main route** drawn on the map, with an alternative (**plan B**) and **escape routes** (ways to get down quickly)", "**Split into legs** between clear landmarks (bridge, junction, pass)", "**March table**: for each leg, start landmark, azimuth, distance, elevation change, estimated time, arrival landmark, catching feature", "**Turn-back time**: the time at which, even without having reached the goal, you turn around", "**Exit plan** left with a third party: where, with whom, planned return, when to raise the alarm"] },
+        { "t": "warn", "x": "Serious mountain accidents often happen when people carry on past their turn-back time. Respect it." },
+        { "t": "note", "x": "A group sets its pace by its slowest member. Allow 5 to 10 minutes of rest each hour, plus time to eat and drink." },
+        { "t": "key", "x": ["Plan B and turn-back time", "March table: landmark, azimuth, distance, time", "Leave your exit plan with someone you trust"] }
+      ]
+    },
+    {
+      "title": "Symbols and position reports",
+      "blocks": [
+        { "t": "p", "x": "Staff maps and military overlays use standardised **tactical symbology** (STANAG **APP-6**, close to MIL-STD-2525). The **shape of the frame** indicates affiliation:" },
+        { "t": "ul", "x": ["**Blue rectangle**: friendly", "**Red diamond**: hostile", "**Green square**: neutral", "**Yellow quatrefoil**: unknown"] },
+        { "t": "p", "x": "In the centre, signs specify the function (infantry, artillery, logistics…); above, an echelon indicator (team, platoon, company…). In an outdoor or civilian context, the main idea to keep is: one symbol = affiliation + function + size, readable by everyone." },
+        { "t": "h", "x": "Reporting a position" },
+        { "t": "p", "x": "A correct position report contains: **who** (call sign), **where** (grid reference, with datum), **when** (time), **what you are doing or planning** (heading, speed, next leg), **status** (fit, casualties), **need**. The more precise the reference, the faster the response." },
+        { "t": "warn", "x": "Never publish online a GPX track or a precise position of a sensitive operation, a home or a protected site." },
+        { "t": "key", "x": ["APP-6: blue rectangle = friendly, red diamond = hostile", "Position report: who, where, when, what, status, need", "Discretion with position data"] }
+      ]
+    }
+  ],
+  "quiz": [
+    { "id": "a6-q1", "q": "In OAKOC, what does the \"K\" stand for?", "o": ["Kit", "Elevation", "Key terrain", "Kilometres"], "why": "Key terrain: a point whose control gives an advantage." },
+    { "id": "a6-q2", "q": "Why pass \"below the crest\" rather than on it?", "o": ["To avoid being silhouetted against the sky", "To walk less", "To get better GPS reception", "To avoid water"], "why": "On the crest you are seen from afar and exposed to the wind." },
+    { "id": "a6-q3", "q": "What is a turn-back time for?", "o": ["To save time", "To decide in advance when you give up and turn around", "To choose the meal time", "To set the compass"], "why": "It avoids improvising under fatigue or the pressure of the goal." },
+    { "id": "a6-q4", "q": "In NATO symbology (APP-6), which shape designates a hostile element?", "o": ["Blue rectangle", "Green square", "Yellow circle", "Red diamond"], "why": "Hostile: red diamond." },
+    { "id": "a6-q5", "q": "Which information belongs in a position report?", "o": ["Where, when, who, status and need", "The map number", "The price of the equipment", "Dinner time"], "why": "Who, where, when, what, status, need." },
+    { "id": "a6-q6", "q": "What does a march table contain for a leg?", "o": ["Only the distance", "Only the azimuth", "The week's weather", "Start landmark, azimuth, distance, time, arrival landmark, catching feature"], "why": "It lets you navigate without recalculating everything." },
+    { "id": "a6-q7", "q": "Why prepare a plan B?", "o": ["To impress", "To weigh down the pack", "To be able to adapt the outing to weather, an obstacle or an injury", "Because a single plan is always enough"], "why": "Conditions change; an alternative plan avoids improvisation." },
+    { "id": "a6-q8", "q": "A group must always:", "o": ["Walk at the speed of the fastest", "Avoid breaks", "Set its pace by the slowest", "Split in two"], "why": "Cohesion and safety depend on the slowest." },
+    { "id": "a6-q9", "q": "What is the shape of the tactical symbol for an unknown entity?", "o": ["Rectangle", "Yellow quatrefoil", "Green square", "Diamond"], "why": "Unknown: yellow quatrefoil (four lobes)." },
+    { "id": "a6-q10", "q": "What does \"key terrain\" mean in practice?", "o": ["Terrain without obstacles", "A car park", "A place whose control eases the mission (pass, bridge, water point)", "Flat terrain"], "why": "A point whose control brings an advantage." },
+    { "id": "a6-q11", "q": "What precaution regarding position data should you take before publishing a GPX track online?", "o": ["Publish it with the exact date", "Check that it does not reveal a home, a sensitive site or an activity to protect", "Publish it in real time", "None"], "why": "A track can expose people and places." },
+    { "id": "a6-q12", "q": "Why split a long journey into legs with landmarks?", "o": ["To avoid GPS", "To limit the build-up of error and make checks easier", "To use more paper", "To slow down"], "why": "Each landmark lets you re-fix your position." }
+  ]
+}

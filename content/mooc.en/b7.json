@@ -1,0 +1,50 @@
+{
+  "id": "b7",
+  "title": "Environments, weather and natural hazards",
+  "summary": "Mountains, snow, heat, watercourses, storms, wildlife: the risks by environment and what to do, with a field ethic.",
+  "objectives": ["Read the signs of a storm and protect yourself", "Know the risks of snow, avalanches, heat and water crossings", "Behave properly around wildlife and respect the environment"],
+  "lessons": [
+    {
+      "title": "Weather and storms",
+      "blocks": [
+        { "t": "ul", "x": ["**Before**: weather forecast and, in the mountains, the avalanche risk bulletin (scale of 1 to 5)", "**During**: sky (towering clouds, cumulonimbus), shifting wind, falling pressure, oppressive heat herald a storm", "**Lightning**: count the seconds between the flash and the thunder; **3 seconds ≈ 1 km**. Under 10 seconds: danger is close"] },
+        { "t": "h", "x": "In a storm" },
+        { "t": "ul", "x": ["Leave **ridges, summits, isolated trees, bodies of water, dominant rocks, cables**", "Spread the group out by a few tens of metres", "Crouch on a mat or a pack, **feet together**, without lying down", "Avoid shallow caves and shelter under an isolated tree; a closed car is a good shelter"] },
+        { "t": "key", "x": ["3 s between flash and thunder ≈ 1 km", "Leave ridges, isolated trees, water", "Crouched, feet together, no contact with conductive ground"] }
+      ]
+    },
+    {
+      "title": "Snow, cold, avalanches, watercourses",
+      "blocks": [
+        { "t": "ul", "x": ["**Avalanche**: most release on slopes of **30° to 45°**. Group equipment: **transceiver** (beacon), **shovel**, **probe**, training. Time is critical: survival falls sharply after 15 minutes of burial", "**Snow blindness**: high-protection glasses, at night as by day, on snow or ice", "**Sweating in the cold**: take off a layer before you sweat", "**Crossing a watercourse**: never in flood. Choose a wide, shallow spot, undo the hip belt and chest strap of the pack, cross diagonally, facing the current or sideways, with a stick and as a group"] },
+        { "t": "h", "x": "Heat" },
+        { "t": "ul", "x": ["Drink before you are thirsty, walk in the cool hours, seek shade, wear loose, light-coloured clothing", "**Heatstroke** is a life-threatening emergency; rest in the shade and active cooling"] },
+        { "t": "key", "x": ["Avalanche: 30°–45°, transceiver + shovel + probe", "Never cross a river in flood", "Undo the pack before crossing"] }
+      ]
+    },
+    {
+      "title": "Wildlife, environment and field ethics",
+      "blocks": [
+        { "t": "ul", "x": ["**Ticks**: wear covering clothing, check yourself in the evening", "**Vipers**: look where you put your hands and feet, wear high boots; they generally flee; do not try to handle them", "**Large animals** (wild boar, bears in the Pyrenees): keep your distance, never come between a mother and her young, never feed them", "**Livestock guardian dogs** (patous): stay calm, go well around the flock, do not run, do not look them in the eye"] },
+        { "t": "h", "x": "Leave as little trace as possible" },
+        { "t": "ul", "x": ["Carry out all your waste", "Respect **protected areas**, nesting periods, private property and the regulations on fires and bivouacking", "Choose durable surfaces, avoid cutting live trees", "Give way, leave paths passable"] },
+        { "t": "note", "x": "Surviving does not mean ignoring the environment: the same rules that protect nature also reduce the risks of fire, water pollution and conflict with local residents." },
+        { "t": "key", "x": ["Ticks and vipers: prevention", "Stay calm around a guardian dog", "Carry out your waste, respect protected areas"] }
+      ]
+    }
+  ],
+  "quiz": [
+    { "id": "b7-q1", "q": "How many seconds between flash and thunder correspond to about 1 km?", "o": ["3", "10", "1", "30"], "why": "Sound travels about 340 m per second." },
+    { "id": "b7-q2", "q": "What should you do in a storm in the mountains?", "o": ["Go onto the ridge", "Lie on the rock", "Stand under an isolated tree", "Leave ridges and isolated trees and crouch with feet together"], "why": "High and conductive points attract lightning." },
+    { "id": "b7-q3", "q": "On what slope angle do most avalanches release?", "o": ["More than 60°", "30° to 45°", "15° to 25°", "Less than 15°"], "why": "It is the critical zone." },
+    { "id": "b7-q4", "q": "What is the standard equipment for a person in avalanche terrain?", "o": ["An umbrella", "A rope", "Transceiver, shovel, probe", "A radio only"], "why": "The three tools for searching and digging out." },
+    { "id": "b7-q5", "q": "Before crossing a watercourse, what should you do with the pack?", "o": ["Tighten it further", "Put it on your head", "Undo the hip belt and chest strap", "Tie it to your wrist"], "why": "You must be able to get rid of it quickly if you fall." },
+    { "id": "b7-q6", "q": "Faced with a patou, what attitude?", "o": ["Stay calm, go well around, do not look it in the eye", "Pet it", "Throw stones at it", "Run"], "why": "Guardian dogs defend the flock." },
+    { "id": "b7-q7", "q": "How often should you check your body for ticks?", "o": ["Once a year", "Never", "In the evening, after an outing in a risk area", "Only in winter"], "why": "Removing a tick quickly reduces the risk of transmission." },
+    { "id": "b7-q8", "q": "Why should you avoid lying on the ground during a storm?", "o": ["Because you get dirty", "Because ground current can spread across a larger area of the body", "There is no risk", "Because of the damp"], "why": "A smaller contact area limits the risk." },
+    { "id": "b7-q9", "q": "Which equipment protects against snow blindness?", "o": ["Earplugs", "A scarf", "A hat alone", "High-protection sunglasses"], "why": "UV radiation reflected by the snow burns the cornea." },
+    { "id": "b7-q10", "q": "What should you do when facing a wild animal with its young?", "o": ["Feed it", "Approach for a photo", "Chase it away", "Keep your distance and leave calmly"], "why": "A protective mother is dangerous." },
+    { "id": "b7-q11", "q": "What does the \"leave no trace\" ethic say?", "o": ["Ignore the regulations", "Carry out your waste and respect protected areas", "Cut down trees for comfort", "Leave your waste"], "why": "Respect the environment and other users." },
+    { "id": "b7-q12", "q": "Why is a closed car a good shelter from lightning?", "o": ["Because it is tall", "Because its metal body conducts the current around the occupants", "Because it is comfortable", "Because it is heavy"], "why": "Faraday cage effect, provided you do not touch the metal parts." }
+  ]
+}

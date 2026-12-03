@@ -1,0 +1,29 @@
+/* Personnalisation du compte (data-* posés sur <html> par prefs.js). Chargé après tokens.css sur toutes les pages. */
+:root[data-accent=amber]{--tx-olive:#d9a441;--tx-olive-deep:#8a5d10;--tx-olive-tint:#f1e2b9}
+:root[data-accent=blue]{--tx-olive:#5aa7c4;--tx-olive-deep:#1f6f8a;--tx-olive-tint:#cfe6ef}
+:root[data-accent=red]{--tx-olive:#d9786a;--tx-olive-deep:#a63f2e;--tx-olive-tint:#f2d3cd}
+:root[data-accent=violet]{--tx-olive:#a78bd4;--tx-olive-deep:#6c4a9a;--tx-olive-tint:#e1d6f0}
+:root[data-accent=sand]{--tx-olive:#cdbb8a;--tx-olive-deep:#7a6a35;--tx-olive-tint:#eee6cc}
+/* taille du texte : le site est en rem ; sur la carte (en px) on agrandit uniquement les panneaux, jamais le canvas */
+:root[data-size=s]{font-size:90%}:root[data-size=l]{font-size:112%}:root[data-size=xl]{font-size:125%}
+:root[data-size=s] aside{zoom:.92}:root[data-size=l] aside{zoom:1.1}:root[data-size=xl] aside{zoom:1.22}
+:root[data-font=system]{--tx-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--tx-mono:ui-monospace,Menlo,Consolas,monospace;--tx-display:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-font=serif]{--tx-sans:Georgia,"Times New Roman",serif;--tx-display:Georgia,"Times New Roman",serif}
+:root[data-motion=reduce] *,:root[data-motion=reduce] *::before,:root[data-motion=reduce] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+:root[data-density=compact] body{line-height:1.42}:root[data-density=compact] section{padding-block:56px}:root[data-density=compact] .sec{gap:24px}
+:root[data-contrast=high]{--line:#8a9399;--mut:#d6dad6;--tx2:#f2f3ef}
+:root[data-contrast=high][data-theme=light]{--line:#4a5155;--mut:#1f2528;--tx2:#12171a;--tx:#000}
+:root[data-contrast=high]:not([data-theme]){--line:#4a5155;--mut:#222;--tx2:#111}
+:root[data-contrast=high] :focus-visible{outline:3px solid #fff;outline-offset:2px}:root[data-contrast=high][data-theme=light] :focus-visible{outline-color:#000}
+/* widget de compte (en-tête) */
+.acct-w{position:relative;flex:none}
+.acct-w>button,.acct-w>a{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 10px;border:1px solid var(--line,#2f3639);border-radius:2px;background:transparent;color:var(--tx,#ebe8de);font:600 .8rem var(--tx-mono,ui-monospace,monospace);letter-spacing:.06em;text-decoration:none;cursor:pointer;text-transform:uppercase;max-width:200px}
+.acct-w>button:hover,.acct-w>a:hover{border-color:var(--tx-olive,#a9b36c)}
+.acct-w .av{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:2px;background:var(--tx-olive,#a9b36c);color:#14180a;font:700 .8rem var(--tx-mono,monospace);flex:none}
+.acct-w .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-w .pop{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:230px;padding:8px;border:1px solid var(--line,#2f3639);border-top:2px solid var(--tx-olive,#a9b36c);background:var(--bg2,#1b1f21);color:var(--tx,#ebe8de);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.acct-w .pop[hidden]{display:none}.acct-w .pop b{display:block;padding:4px 8px 8px;border-bottom:1px solid var(--line,#2f3639);margin-bottom:4px;font:600 .8rem var(--tx-mono,monospace);letter-spacing:.06em}
+.acct-w .pop a,.acct-w .pop button{display:block;width:100%;text-align:left;padding:8px;border:0;background:none;color:inherit;font:inherit;font-size:.88rem;text-decoration:none;cursor:pointer;border-radius:2px}
+.acct-w .pop a:hover,.acct-w .pop button:hover,.acct-w .pop a:focus-visible,.acct-w .pop button:focus-visible{background:var(--bg,#151819);color:var(--tx-olive,#a9b36c);outline:none}
+.acct-w .av{font-size:.7rem}
+@media(max-width:640px){.acct-w .nm{display:none}.acct-w>button,.acct-w>a{padding:0 5px;min-height:32px}}

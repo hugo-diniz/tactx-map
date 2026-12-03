@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<title>TACTX MW — Veille stage</title><link rel="icon" href="../brand/tactx-mark.svg" type="image/svg+xml"><meta name="color-scheme" content="dark light"><link rel="stylesheet" href="../brand/tokens.css?v=13"><link rel="stylesheet" href="../style.css?v=13"><script src="../theme.js?v=13"></script><link rel="stylesheet" href="../admin/admin.css?v=10"><link rel="stylesheet" href="stage.css?v=1"></head>
+<body>
+<header class="top"><div class="wrap"><span class="brand"><img src="../brand/tactx-mark.svg" alt="">TACTX <b>MW</b> <span class="mono" style="color:var(--mut);font-weight:400">/ stage</span></span>
+  <nav></nav><button class="theme" id="theme" type="button"><i></i></button></div></header>
+<main class="wrap adm">
+  <section id="login" class="box narrow" hidden><h2>Accès privé</h2>
+    <p class="intro" id="lmsg" role="alert">Cette page est réservée au compte administrateur.</p>
+    <p><a class="btn" href="../account/">Se connecter avec mon compte</a></p>
+    <p class="hint">Après connexion, revenez à cette adresse.</p></section>
+
+  <div id="app" hidden>
+    <div class="bar"><div><h1 style="margin:0">Veille de stage — BUT R&amp;T 3<sup>e</sup> année</h1><p class="hint" id="win" style="margin:4px 0 0"></p></div>
+      <div class="bar"><button class="btn" id="run" type="button">Lancer la veille maintenant</button></div></div>
+    <p class="msg" id="rmsg" role="status"></p>
+    <div class="kpis" id="kpi"></div>
+    <div class="tabs" role="tablist"><button role="tab" data-t="offers" aria-selected="true">Offres</button><button role="tab" data-t="sources" aria-selected="false">Sources</button><button role="tab" data-t="cfg" aria-selected="false">Réglages</button><button role="tab" data-t="log" aria-selected="false">Journal</button></div>
+
+    <section data-p="offers">
+      <div class="vs-filters"><div class="vs-chips" id="chips" role="group" aria-label="Statut"></div>
+        <label class="inl">Score min.<input id="fmin" type="number" min="0" max="100" value="0" style="width:84px"></label>
+        <label class="inl chk"><input id="fok" type="checkbox"> Dates non incompatibles</label>
+        <input id="fq" type="search" placeholder="Rechercher (titre, entreprise, ville)" aria-label="Rechercher" style="max-width:260px"></div>
+      <div id="olist" class="vs-olist"></div>
+      <details class="box"><summary>Ajouter une offre trouvée ailleurs (LinkedIn, mail d'un contact…)</summary>
+        <form id="addf" class="row4"><label>Lien<input name="url" type="url" required placeholder="https://…"></label><label>Titre<input name="title" maxlength="240"></label><label>Entreprise<input name="company" maxlength="160"></label><label>Ville<input name="location" maxlength="160"></label>
+          <div><button class="btn sm" type="submit">Ajouter au suivi</button></div></form><p class="msg" id="amsg" role="status"></p></details>
+      <p class="bar"><a class="btn ghost sm" id="exp" href="../api/admin/stage/export">Exporter en CSV</a></p></section>
+
+    <section data-p="sources" hidden>
+      <p class="hint">Les sources « officielles » (France Travail, Adzuna) demandent des clés gratuites à mettre dans <code>.env</code> (voir TUTO-stage.md). Les pages d'entreprises et flux RSS se règlent ici. Seules les pages publiques sont lues, en respectant leur <code>robots.txt</code>, avec une pause entre chaque requête.</p>
+      <table class="list"><thead><tr><th>Source</th><th>Type</th><th>Dernier passage</th><th>Résultat</th><th></th></tr></thead><tbody id="srows"></tbody></table>
+      <div class="box"><h3>Sources prêtes à l'emploi (sans clé)</h3><p class="hint">Ajoutez-les puis cliquez sur « Tester » : les sites changent parfois leur adresse de recherche. Si un test indique « Exclu par le robots.txt » ou une erreur 403, le site refuse les robots : créez plutôt son alerte e-mail.</p><div id="presets" class="vs-presets"></div></div>
+      <form id="srcf" class="box"><h3>Ajouter une page ou un flux</h3>
+        <div class="row4"><label>Nom<input name="name" required maxlength="80" placeholder="Orange — offres de stage"></label><label>Type<select name="kind"><option value="html">Page web (offres ou liste d'offres)</option><option value="rss">Flux RSS / Atom</option></select></label>
+          <label style="grid-column:span 2">Adresse (URL)<input name="url" type="url" required placeholder="https://…"></label></div>
+        <details><summary>Réglages avancés d'une page</summary><div class="row4"><label style="grid-column:span 2">Motif d'adresse des offres (facultatif, ex. <code>/emploi/\d+</code>)<input name="link_re" maxlength="160" placeholder="/offres/"></label><label>Pages à lire (si l'adresse contient <code>{page}</code>)<input name="pages" type="number" min="1" max="5" value="1"></label></div>
+          <label class="chk"><input type="checkbox" name="assume_stage"> Cette page ne liste déjà que des stages (ne pas exiger le mot « stage »)</label></details>
+        <label class="chk"><input type="checkbox" name="follow" checked> Ouvrir aussi les pages de détail des offres trouvées (12 maximum par passage)</label>
+        <button class="btn" type="submit">Ajouter</button><p class="msg" id="smsg" role="status"></p></form></section>
+
+    <section data-p="cfg" hidden>
+      <form id="cfgf" class="box">
+        <div class="cols"><div>
+          <label class="chk"><input type="checkbox" name="enabled"> Veille automatique activée</label>
+          <label>Recevoir les e-mails à (séparer par des virgules)<input name="to" placeholder="vous@exemple.org"></label>
+          <div class="row4" style="grid-template-columns:1fr 1fr"><label>Début du stage<input name="start" type="date" required></label><label>Fin du stage<input name="end" type="date" required></label></div>
+          <label>Marge sur les dates (jours avant / après)<input name="flex_days" type="number" min="0" max="120"></label>
+          <label>Vérifier toutes les (minutes)<input name="every_min" type="number" min="30" max="1440"></label>
+          <div class="row4" style="grid-template-columns:1fr 1fr 1fr"><label>Score minimum gardé<input name="min_score" type="number" min="0" max="100"></label><label>Score minimum pour l'e-mail<input name="notify_min_score" type="number" min="0" max="100"></label><label>Offres max par e-mail<input name="max_per_mail" type="number" min="1" max="100"></label></div>
+          <label>Relancer une candidature après (jours)<input name="followup_days" type="number" min="1" max="60"></label></div>
+        <div><label>Recherches envoyées à France Travail et Adzuna (une par ligne)<textarea name="queries" rows="7"></textarea></label>
+          <label>Vos mots-clés en plus (une par ligne : technologie, domaine…)<textarea name="keywords" rows="3" placeholder="Fortinet&#10;Zabbix&#10;5G"></textarea></label>
+          <label>Villes / départements souhaités (une par ligne, facultatif)<textarea name="locations" rows="3" placeholder="Lyon&#10;69&#10;Grenoble"></textarea></label>
+          <label class="chk"><input type="checkbox" name="must_internship"> Ne garder que ce qui mentionne un stage</label>
+          <label class="chk"><input type="checkbox" name="exclude_alt"> Pénaliser les offres en alternance</label></div></div>
+        <button class="btn" type="submit">Enregistrer</button> <button class="btn ghost" id="resc" type="button">Recalculer les scores</button> <button class="btn ghost" id="mtest" type="button">Envoyer un e-mail de test</button><p class="msg" id="cmsg" role="status"></p>
+        <p class="hint" id="mailstate"></p></form>
+      <div class="box"><h3>Comment sont notées les offres ?</h3><p class="hint">Stage dans le titre +30 · thème réseaux / télécoms / cyber / systèmes (jusqu'à +40) · vos mots-clés (jusqu'à +24) · niveau BAC+3 / BUT +12 (BAC+4/5 −25) · dates compatibles avec votre fenêtre ±marge +20 (hors période −30, non précisées 0) · ville souhaitée +8. Les alternances, CDI/CDD et offres sans mention de stage sont écartés. Le détail s'affiche sous chaque offre.</p></div></section>
+
+    <section data-p="log" hidden><table class="list"><thead><tr><th>Début</th><th>Déclencheur</th><th>Trouvées</th><th>Retenues</th><th>Nouvelles</th><th>E-mail</th><th>Erreurs</th></tr></thead><tbody id="lrows"></tbody></table></section>
+  </div>
+</main>
+<script src="stage.js?v=1"></script>
+</body></html>

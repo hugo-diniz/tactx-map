@@ -1,0 +1,54 @@
+{
+  "id": "a3",
+  "title": "Coordinates: latitude, UTM and MGRS",
+  "summary": "Give and read a position without ambiguity, by hand and by GPS, using the grid reference system used by NATO armed forces.",
+  "objectives": ["Tell latitude/longitude, UTM and MGRS apart", "Read and give a 4-, 6-, 8- and 10-digit grid reference", "Avoid format and datum errors"],
+  "lessons": [
+    {
+      "title": "Latitude, longitude and datum",
+      "blocks": [
+        { "t": "p", "x": "**Latitude** (0° to 90°, North or South) and **longitude** (0° to 180°, East or West) locate a point on the globe. They are written in three ways that must not be confused:" },
+        { "t": "ul", "x": ["Decimal degrees: `44.1234° N, 1.7654° E`", "Degrees and decimal minutes: `44° 07.404' N, 001° 45.924' E`", "Degrees, minutes, seconds: `44° 07' 24\" N, 001° 45' 55\" E`"] },
+        { "t": "p", "x": "The **datum** (geodetic system) is the model of the Earth on which the coordinates are calculated. GPS units and most recent maps use **WGS 84**. Older local maps use other datums: the difference from WGS 84 can reach tens to several hundred metres." },
+        { "t": "warn", "x": "A latitude of 44.1234 is not read 44° 12' 34\". Always write the unit and the format. Always state the datum when you communicate a position." },
+        { "t": "key", "x": ["Three formats: DD, DM, DMS", "WGS 84 = the GPS datum", "Wrong format or datum = wrong position, with nothing to warn you"] }
+      ]
+    },
+    {
+      "title": "UTM and MGRS",
+      "blocks": [
+        { "t": "p", "x": "Degrees are impractical for measuring. The **UTM** system divides the globe into **60 zones** of 6° of longitude and expresses position in **metres** (Easting, Northing) within each zone. Mainland France lies mostly in zones 30, 31 and 32." },
+        { "t": "p", "x": "**MGRS** (Military Grid Reference System) is the NATO version of UTM: it replaces large numbers with a compact designation." },
+        { "t": "ul", "x": ["**Zone and band**: zone (1 to 60) + latitude band letter (8° bands). France lies in bands **T** (40° to 48° N) and **U** (48° to 56° N)", "**100 km square**: two letters (e.g. `CJ`)", "**Digits**: Easting then Northing, in an even number of digits"] },
+        { "t": "p", "x": "Example: `31T CJ 98 88` means zone 31, band T, square CJ, then Easting 98, Northing 88 (1 km precision). The more digits, the more precise:" },
+        { "t": "ul", "x": ["4 digits (`98 88`): **1 km** square", "6 digits (`987 885`): **100 m**", "8 digits (`9871 8853`): **10 m**", "10 digits (`98712 88534`): **1 m**"] },
+        { "t": "key", "x": ["MGRS = UTM written compactly", "Format: zone/band + 100 km square + Easting + Northing", "6 digits = 100 m, 8 digits = 10 m"] }
+      ]
+    },
+    {
+      "title": "Reading a reference on a map",
+      "blocks": [
+        { "t": "p", "x": "The rule is the same in all NATO armed forces: **\"read right, then up\"**. First read the **vertical** grid line to the left of the point (Easting), then the **horizontal** line below the point (Northing). The reference designates the **lower-left corner** of the square." },
+        { "t": "ol", "x": ["Find the grid square that contains the point", "Note the number of the vertical line to its left (Easting) and of the horizontal line below it (Northing)", "For 6 digits, estimate in tenths the position of the point within the square, to the right and then upwards", "Write Easting then Northing, without mixing them up"] },
+        { "t": "p", "x": "With a 1 km square, a point three tenths of the way across the square reads `…3`: if the line on the left is `34`, you get `343`. The **grid reader** (or the graduations on the compass) helps you read these tenths." },
+        { "t": "ex", "x": "grid" },
+        { "t": "note", "x": "To give your position to someone by radio, say the reference digit by digit, with the 100 km square: \"Three One Tango, Charlie Juliet, Nine Eight Seven, Eight Eight Five\"." },
+        { "t": "key", "x": ["Always Easting before Northing", "The reference designates the lower-left corner of the square", "Practise: reading a grid is learned by repetition"] }
+      ]
+    }
+  ],
+  "quiz": [
+    { "id": "a3-q1", "q": "In which order is a grid reference read?", "o": ["Northing then Easting", "As the user prefers", "Easting (right) then Northing (up)", "Elevation then Easting"], "why": "\"Right, then up\": Easting first, Northing second." },
+    { "id": "a3-q2", "q": "How many digits do you need for a precision of 100 m?", "o": ["4", "8", "10", "6"], "why": "Six digits: 3 for Easting, 3 for Northing, i.e. 100 m precision." },
+    { "id": "a3-q3", "q": "What precision does an 8-digit reference give?", "o": ["1 km", "10 m", "1 m", "100 m"], "why": "Eight digits: 4 + 4, i.e. a square 10 m on a side." },
+    { "id": "a3-q4", "q": "What does \"31T\" stand for in an MGRS reference?", "o": ["The 100 km square", "UTM zone 31 and latitude band T", "The elevation", "The map scale"], "why": "The UTM zone is 31; T is the latitude band (40° to 48° N)." },
+    { "id": "a3-q5", "q": "Which datum do consumer GPS units use?", "o": ["Bessel", "Clarke 1880", "WGS 84", "ED50"], "why": "WGS 84 is the worldwide standard of GNSS systems." },
+    { "id": "a3-q6", "q": "A teammate announces a latitude of 44.5°. What does 0.5° represent?", "o": ["5 arc minutes", "0.5 arc minute", "30 arc minutes", "50 arc minutes"], "why": "0.5° × 60 = 30 minutes. The decimal format is not DMS." },
+    { "id": "a3-q7", "q": "The 6-digit grid reference 034 067 designates:", "o": ["A square 1 km on a side", "A 10 km rectangle", "A point to the nearest metre", "A square 100 m on a side"], "why": "Six digits: 100 m precision." },
+    { "id": "a3-q8", "q": "Why must you state the datum when you pass on coordinates?", "o": ["It is never necessary", "Because two different datums give shifted positions for the same digits", "Because the datum sets the time zone", "Because datums change the time"], "why": "The same coordinates in another datum designate another point." },
+    { "id": "a3-q9", "q": "In a 1 km square, the point lies 3/10 of the way to the right between Easting line 34 and line 35. The 3-digit Easting part is:", "o": ["340", "350", "343", "34.3"], "why": "Line 34 + 3 tenths = 343." },
+    { "id": "a3-q10", "q": "In the MGRS system, what are the two letters such as \"CJ\"?", "o": ["The month of the map", "The precision level", "The 100 km square within the zone and band", "The operator's initials"], "why": "They identify the 100 km × 100 km square." },
+    { "id": "a3-q11", "q": "A UTM zone covers:", "o": ["15° of longitude", "1° of longitude", "6° of longitude", "3° of longitude"], "why": "60 zones × 6° = 360°." },
+    { "id": "a3-q12", "q": "What format is \"44° 07.404' N\"?", "o": ["UTM", "Degrees and decimal minutes", "Degrees, minutes, seconds", "Decimal degrees"], "why": "The minutes carry a decimal part." }
+  ]
+}

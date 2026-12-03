@@ -1,0 +1,23 @@
+/* Page « Mon compte » : personnalisation, favoris, historique, formation, données. Variables de site/style.css et brand/tokens.css. */
+.acc-head{padding:56px 0 26px;border-bottom:1px solid var(--line)}.acc-head h1{font:600 clamp(1.9rem,4vw,2.8rem)/1.12 var(--serif);margin:0 0 12px}.acc-head p{color:var(--tx2);max-width:68ch;margin:0}
+.acc-head .crumb{font-size:.84rem;color:var(--mut);margin-bottom:14px}.acc-head .crumb a{color:var(--mut)}
+#root{padding-top:26px;padding-bottom:70px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:26px}
+.tabs a{padding:10px 14px;border:1px solid transparent;border-bottom:0;color:var(--mut);text-decoration:none;font:600 .8rem var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:2px 2px 0 0}
+.tabs a:hover{color:var(--tx)}.tabs a[aria-current=page]{color:var(--acc);border-color:var(--line);background:var(--bg2);margin-bottom:-1px;border-bottom:1px solid var(--bg2)}
+.panel{display:grid;gap:22px;max-width:880px}.card{border:1px solid var(--line);background:var(--bg2);padding:20px 22px;border-radius:2px}.card h2{font:600 .78rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 14px}
+.card p.sub{color:var(--tx2);margin:0 0 14px;font-size:.92rem}.who{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.avatar{display:grid;place-items:center;width:64px;height:64px;border-radius:2px;color:#14180a;font:700 1.9rem var(--mono);flex:none}.who b{display:block;font-size:1.2rem}.who span{color:var(--mut);font-size:.88rem}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.pref{display:grid;gap:8px;margin:0 0 18px}.pref:last-child{margin-bottom:0}.pref>span{font:600 .74rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{border:1px solid var(--line);background:transparent;color:var(--tx2);padding:8px 13px;border-radius:2px;font:.88rem var(--sans);cursor:pointer;min-height:38px}
+.seg button:hover{border-color:var(--tx)}.seg button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);font-weight:600}
+.seg button.sw{width:38px;padding:0;position:relative}.seg button.sw i{position:absolute;inset:7px;border-radius:2px}.seg button.gl{width:40px;padding:0;font:700 1.1rem var(--mono)}
+.card select,.card input[type=text],.card input[type=email],.card input[type=password]{max-width:340px}.fld{display:grid;gap:4px;margin:0 0 14px;font:600 .74rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.fld input,.fld select{margin:0;text-transform:none;letter-spacing:0;font-weight:400}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{min-height:1.3em;margin:10px 0 0;font-size:.9rem;color:var(--mut)}.msg.err{color:var(--sec)}.msg.ok{color:var(--acc)}
+.list{list-style:none;margin:0;padding:0;display:grid}.list li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.list li:last-child{border:0}
+.list .t{flex:1;min-width:0}.list .t a{color:var(--tx);text-decoration:none;font-weight:600}.list .t a:hover{color:var(--acc)}.list .t small{display:block;color:var(--mut);font-size:.8rem}.list .none{color:var(--mut);border:0}
+.list button.x{border:1px solid var(--line);background:none;color:var(--mut);padding:5px 10px;border-radius:2px;cursor:pointer}.list button.x:hover{color:var(--sec);border-color:var(--sec)}
+.auth{max-width:460px}.auth .seg{margin-bottom:18px}.bar{height:8px;background:var(--field);border:1px solid var(--line);border-radius:1px;overflow:hidden;margin:6px 0 4px}.bar i{display:block;height:100%;background:var(--acc)}
+.danger{border-color:color-mix(in srgb,var(--sec) 60%,var(--line))}.danger h2{color:var(--sec)}.chk{display:flex;gap:8px;align-items:center;font:.88rem var(--sans);text-transform:none;letter-spacing:0;color:var(--tx2);margin:0 0 14px}.chk input{width:18px;height:18px;margin:0}

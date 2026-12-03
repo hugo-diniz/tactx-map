@@ -1,0 +1,50 @@
+{
+  "id": "a2",
+  "title": "Relief: contour lines and landforms",
+  "summary": "Learn to \"see\" relief in three dimensions from the contours, estimate a slope, and judge whether two points can see each other.",
+  "objectives": ["Read elevation and slope from contour lines", "Recognise ridge, small valley, saddle, spur, summit and depression", "Estimate a slope in percent and in degrees, and judge intervisibility"],
+  "lessons": [
+    {
+      "title": "Contour lines and elevation",
+      "blocks": [
+        { "t": "p", "x": "A **contour line** joins all the points at the same elevation. If you walked along a contour, you would neither climb nor descend. The vertical gap between two neighbouring contours is the **contour interval**: often 5 m or 10 m, always stated in the margin." },
+        { "t": "ul", "x": ["One contour in five is thicker and **labelled**: it is the index contour", "To read an elevation, start from a labelled contour and count the contours between it and the point", "Spot **heights** (summits, passes) give an exact elevation"] },
+        { "t": "p", "x": "**Close contours** = steep slope. **Widely spaced contours** = gentle slope. Contours that almost touch, or even merge, announce a cliff." },
+        { "t": "note", "x": "Between two contours, the map says nothing: a rock or a small mound smaller than the contour interval may not appear. Dotted \"intermediate\" contours sometimes show flat areas more precisely." },
+        { "t": "key", "x": ["One contour = one constant elevation", "Close contours = steep slope, wide spacing = gentle slope", "Count contours from a labelled contour"] }
+      ]
+    },
+    {
+      "title": "Recognising landforms",
+      "blocks": [
+        { "t": "p", "x": "A few shapes are enough to describe almost any landscape. Remember the **V rule**: the tip of the V always points upstream for a small valley, and downhill for a ridge." },
+        { "t": "ul", "x": ["**Summit**: closed concentric contours, the smallest in the centre", "**Ridge**: watershed line, V- or U-shaped contours whose tip points **down**", "**Small valley / drainage line**: a hollow where water flows, V-shaped contours whose tip points **up** (upstream)", "**Spur**: landform that juts out in a point from a ridge", "**Saddle / pass**: low point between two summits, hourglass shape", "**Closed depression**: closed contours with small ticks (hachures) pointing inwards", "**Bench / plateau**: gently sloping area, very widely spaced contours"] },
+        { "t": "p", "x": "Water follows the valleys and falls to either side of a ridge. To **find water**, go down into a valley; to **see far**, climb a ridge or a spur; to **get past a barrier**, look for the saddle." },
+        { "t": "key", "x": ["V pointing up = valley, pointing down = ridge", "Saddle = natural passage between two summits", "Water follows the valleys"] }
+      ]
+    },
+    {
+      "title": "Slopes, profiles and visibility",
+      "blocks": [
+        { "t": "p", "x": "**Slope** in % is the elevation change divided by the horizontal distance, times 100. 20 m of elevation change over 100 m of distance gives **20%**, about 11°. Reference points: 45° corresponds to 100%, 30° to about 58%." },
+        { "t": "ul", "x": ["Less than 15°: easy walking", "15° to 30°: demanding walking, sometimes using the hands", "30° to 45°: the slope range where most avalanches release (in winter); mountaineering terrain", "More than 45°: cliff, outside the scope of walking"] },
+        { "t": "p", "x": "To know whether two points can see each other (**intervisibility**), draw a **profile**: plot the elevations along the line of sight on a sheet of paper, then check that no bump cuts the straight line between the two. An observer on a convex slope cannot see the bottom of that slope: this is **dead ground**." },
+        { "t": "warn", "x": "Forest, buildings and, over very long ranges, the curvature of the Earth add to the relief: the map does not show the height of the trees." },
+        { "t": "key", "x": ["Slope % = elevation change ÷ distance × 100", "30–45°: avalanche release zone", "A profile is used to judge intervisibility"] }
+      ]
+    }
+  ],
+  "quiz": [
+    { "id": "a2-q1", "q": "On a map with a 10 m contour interval, you count 4 contours between two points on the same slope. What is the difference in elevation?", "o": ["Impossible to know", "About 10 m", "About 400 m", "About 40 m (± 10 m depending on the starting point)"], "why": "Each contour adds 10 m; 4 contours separate roughly 40 m of elevation change." },
+    { "id": "a2-q2", "q": "Contour lines that are very close together indicate:", "o": ["A steep slope", "A stream", "A wooded area", "Flat ground"], "why": "The closer the contours, the faster the elevation changes." },
+    { "id": "a2-q3", "q": "The contours draw Vs whose tip points towards higher elevations. This is:", "o": ["A ridge", "A small valley", "A saddle", "A summit"], "why": "The tip of the V points upstream: it is a valley where water flows." },
+    { "id": "a2-q4", "q": "Which landform is a natural passage between two summits?", "o": ["A spur", "A saddle", "A bench", "A closed depression"], "why": "The saddle (or pass) is the low point between two high points." },
+    { "id": "a2-q5", "q": "A slope of 100 m of elevation change over 500 m of horizontal distance is:", "o": ["10%", "5%", "50%", "20%"], "why": "100 ÷ 500 = 0.2, i.e. 20%." },
+    { "id": "a2-q6", "q": "In which slope range do most snow avalanches release?", "o": ["About 30° to 45°", "More than 60°", "15° to 25°", "Less than 15°"], "why": "Between 30° and 45°, the snow is steep enough to slide and stable enough to accumulate." },
+    { "id": "a2-q7", "q": "Where should you look first for running water on a map?", "o": ["On a ridge", "At the top of a spur", "On a dry bench", "At the bottom of the valleys marked by Vs"], "why": "Water concentrates in the hollows of the valleys." },
+    { "id": "a2-q8", "q": "Contour lines that almost join indicate:", "o": ["A cliff or steep face", "A saddle", "A marsh", "A plain"], "why": "Contours merge when the slope approaches vertical." },
+    { "id": "a2-q9", "q": "A high point has closed concentric contours. The smallest contour is:", "o": ["The bottom of a depression without hachures", "In the centre; it is the summit", "On the outer edge", "Nowhere; it is impossible"], "why": "The contours of a summit nest inside one another; the smallest surrounds the highest point." },
+    { "id": "a2-q10", "q": "What is \"dead ground\" for an observer?", "o": ["Ground without vegetation", "An area with no phone signal", "A mined area", "An area they cannot see because of the relief"], "why": "It is the space hidden behind a rise or a convex slope." },
+    { "id": "a2-q11", "q": "A slope of 45° corresponds to about:", "o": ["58%", "100%", "200%", "45%"], "why": "At 45°, elevation change and horizontal distance are equal: 100%." }
+  ]
+}

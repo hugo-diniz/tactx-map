@@ -1,0 +1,32 @@
+/* Test du serveur local : sert www/ en statique (comme Capacitor) et exerce l'API via le service worker. */
+const http = require("http"), fs = require("fs"), path = require("path"), { chromium } = require("playwright");
+const www = path.join(__dirname, "..", "www"), T = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".wasm": "application/wasm" };
+const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split("?")[0]); if (p.endsWith("/")) p += "index.html"; const f = path.join(www, p); if (!f.startsWith(www) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { "content-type": T[path.extname(f)] || "application/octet-stream" }); r.end(fs.readFileSync(f)); });
+let ok = 0, ko = 0; const t = (n, c, x) => { c ? ok++ : (ko++, console.log("ÉCHEC", n, x || "")); };
+(async () => {
+  await new Promise((r) => srv.listen(0, "localhost", r)); const base = "http://localhost:" + srv.address().port;
+  const b = await chromium.launch(), ctx = await b.newContext(), pg = await ctx.newPage(); pg.on("pageerror", (e) => console.log("pageerror", e.message));
+  await pg.goto(base + "/mooc/"); await pg.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 20000 }).catch(() => {}); await pg.waitForTimeout(1500);
+  const call = (m, u, body) => pg.evaluate(async ([m, u, body]) => { const r = await fetch(u, { method: m, headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined }); let j = null; try { j = await r.json(); } catch {} return { s: r.status, j }; }, [m, u, body]);
+  let r = await call("GET", "/api/health"); t("health", r.s === 200, JSON.stringify(r));
+  r = await call("GET", "/api/newsletter/config"); t("newsletter masquée sans courrier", r.s === 200 && r.j.enabled === false, JSON.stringify(r));
+  r = await call("GET", "/api/mooc/course"); t("course fr", r.s === 200 && r.j && (r.j.modules || r.j.course || r.j).length, JSON.stringify(r).slice(0, 200));
+  r = await call("GET", "/api/mooc/course?lang=en"); t("course en", r.s === 200, r.s);
+  r = await call("POST", "/api/mooc/register", { email: "a@a.fr", name: "Admin", password: "motdepasse1" }); t("register", r.s === 200 || r.s === 201, JSON.stringify(r));
+  r = await call("GET", "/api/me/session"); t("me connecté + admin", r.s === 200 && r.j.user && r.j.user.admin === true, JSON.stringify(r));
+  r = await call("POST", "/api/mooc/register", { email: "b@b.fr", name: "Bob", password: "motdepasse2" }); t("2e compte", r.s === 200 || r.s === 201, JSON.stringify(r));
+  r = await call("GET", "/api/me/session"); t("session = 2e compte (user)", r.s === 200 && r.j.user && r.j.user.admin === false, JSON.stringify(r));
+  r = await call("POST", "/api/mooc/logout"); r = await call("POST", "/api/mooc/login", { email: "a@a.fr", password: "motdepasse1" }); t("login", r.s === 200, JSON.stringify(r));
+  r = await call("GET", "/api/library"); t("library", r.s === 200, JSON.stringify(r).slice(0, 150));
+  r = await call("GET", "/api/library/search?q=carte"); t("search sans FTS5", r.s === 200, JSON.stringify(r).slice(0, 150));
+  await pg.reload(); await pg.waitForTimeout(1500); r = await call("GET", "/api/me/session"); t("session après rechargement", r.s === 200 && r.j.user && r.j.user.name === "Admin", JSON.stringify(r));
+  const pg2 = await ctx.newPage(); await pg2.goto(base + "/"); await pg2.waitForTimeout(1500);
+  r = await pg2.evaluate(async () => { const x = await fetch("/api/me/session"); return x.status; }); t("autre page : /api/me", r === 200, r);
+  const errs = []; const pg3 = await ctx.newPage(); pg3.on("pageerror", (e) => errs.push(e.message));
+  await pg3.goto(base + "/mooc/"); await pg3.waitForTimeout(2500); const txt = await pg3.evaluate(() => document.body.innerText); t("page formation affiche le cours", /Module|module/.test(txt) && !/Serveur local/.test(txt), txt.slice(0, 200));
+  const sty = await pg3.evaluate(async () => { const r = await fetch("/style.css"); return { ok: r.ok, ct: r.headers.get("content-type"), sheets: document.styleSheets.length, bg: getComputedStyle(document.body).backgroundColor }; });
+  t("CSS servi sous contrôle du service worker", sty.ok && /css/.test(sty.ct) && sty.sheets > 0 && sty.bg !== "rgba(0, 0, 0, 0)", JSON.stringify(sty));
+  await pg3.goto(base + "/library/"); await pg3.waitForTimeout(1500); t("page bibliothèque", (await pg3.evaluate(() => document.body.innerText)).length > 50);
+  await pg3.goto(base + "/map/"); await pg3.waitForTimeout(2000); t("carte charge (hors réseau : seule l erreur de style attendue)", errs.every((e) => /JSON/.test(e)), errs.join("|"));
+  await b.close(); srv.close(); console.log(ok + " ok, " + ko + " échec"); process.exit(ko ? 1 : 0);
+})().catch((e) => { console.log("ERREUR", e); process.exit(2); });

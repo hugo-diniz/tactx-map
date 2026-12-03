@@ -1,0 +1,49 @@
+{
+  "id": "b3",
+  "title": "Water: needs, sources, purification",
+  "summary": "Where to find water, how to make it drinkable, and how to recognise dehydration.",
+  "objectives": ["Estimate your water needs and recognise dehydration", "Choose a source and treat it correctly", "Know what you must never drink"],
+  "lessons": [
+    {
+      "title": "Needs and dehydration",
+      "blocks": [
+        { "t": "p", "x": "The body loses water through breathing, sweat and urine. At rest in a temperate climate, you often need **2 to 3 litres a day**; during exertion, in heat or at altitude, **4 litres or more**." },
+        { "t": "ul", "x": ["Signs: thirst, dry mouth, **dark and scanty urine**, headaches, dizziness, cramps, fatigue", "**Clear to pale yellow** urine is a good indicator of hydration", "Drink **regularly**, in small amounts, before you become very thirsty"] },
+        { "t": "p", "x": "The saying goes: **ration your sweat, not your water**. Reduce effort in the hot hours, get into the shade, but do not restrict what you drink: it does not lengthen your survival." },
+        { "t": "key", "x": ["2 to 3 L/day at rest, more during exertion", "Dark urine = warning", "Ration effort, not drink"] }
+      ]
+    },
+    {
+      "title": "Finding water",
+      "blocks": [
+        { "t": "ul", "x": ["Prefer **running water** to stagnant water, **upstream** of any dwelling or pasture", "Follow the **small valleys** and the bottoms of combes, areas of greener vegetation", "**Rain**: collect it with a tarp, a garment or a broad leaf", "**Dew**: wipe the grass in the early morning with a cloth", "**Snow and ice**: melt them before consuming (eating them chills the body and burns heat)"] },
+        { "t": "h", "x": "Never drink" },
+        { "t": "ul", "x": ["**Seawater**: the salt dehydrates you even more", "**Urine**: concentrates waste and salts", "**Alcohol**: dehydrates and lowers body temperature", "**Blood** or fish fluids: useless and risky"] },
+        { "t": "warn", "x": "Clear water is not necessarily drinkable: bacteria, viruses and parasites are invisible. Always treat water in the wild." },
+        { "t": "key", "x": ["Running water upstream, never seawater or urine", "Melt snow before consuming it", "Clear water ≠ drinkable water"] }
+      ]
+    },
+    {
+      "title": "Making water drinkable",
+      "blocks": [
+        { "t": "p", "x": "Natural waters can contain **bacteria**, **viruses** and **protozoa** (Giardia, Cryptosporidium). Several methods can be combined:" },
+        { "t": "ul", "x": ["**Filter or settle** through a cloth to remove particles (reduces turbidity, does not purify)", "**Boil** at a rolling boil for **1 minute** (3 minutes above about 2,000 m altitude)", "**Portable filter** (pore size of the order of 0.2 µm): stops bacteria and protozoa, but not always viruses", "**Chemicals** (chlorine, chlorine dioxide): observe dose and contact time; the time is longer in cold or cloudy water", "**UV rays**: effective on clear water"] },
+        { "t": "note", "x": "Boiling is the most reliable method when you have a fire or a stove. *Cryptosporidium* resists chlorine well: prefer boiling, filtration or chlorine dioxide." },
+        { "t": "key", "x": ["Boil 1 min (3 min at high altitude)", "0.2 µm filter: bacteria and protozoa", "Respect the contact time of chemicals"] }
+      ]
+    }
+  ],
+  "quiz": [
+    { "id": "b3-q1", "q": "What is the best source of water in the wild?", "o": ["The sea", "A stagnant pond", "A running stream upstream", "A ditch near a farm"], "why": "Less contamination than downstream or in stagnant water." },
+    { "id": "b3-q2", "q": "What does \"ration your sweat, not your water\" mean?", "o": ["Avoid sweating", "Drink as little as possible", "Reduce effort and heat without restricting what you drink", "Drink only tea"], "why": "Rationing water does not improve survival." },
+    { "id": "b3-q3", "q": "How long should you boil water below 2,000 m?", "o": ["30 minutes", "10 seconds", "1 minute at a rolling boil", "It is pointless"], "why": "One minute is enough to destroy common pathogens." },
+    { "id": "b3-q4", "q": "Why should you never drink seawater?", "o": ["It is too clear", "It contains fish", "The salt worsens dehydration", "It is too cold"], "why": "The kidneys eliminate the salt with more water than you took in." },
+    { "id": "b3-q5", "q": "What is the drawback of eating snow?", "o": ["It is toxic", "It chills the body", "It is salty", "It makes you thirsty"], "why": "Your body spends heat to melt it." },
+    { "id": "b3-q6", "q": "What should you do if the water is cloudy?", "o": ["Leave it in the sun for a few minutes", "Add sugar", "Pre-filter it through a cloth, then treat it", "Drink it as it is"], "why": "Particles reduce the effectiveness of treatment." },
+    { "id": "b3-q7", "q": "Which micro-organisms are removed by a 0.2 µm filter?", "o": ["Bacteria and protozoa, but not always viruses", "Only viruses", "None", "Only visible parasites"], "why": "Viruses are smaller than the pore size of ordinary filters." },
+    { "id": "b3-q8", "q": "What should you expect with dark urine?", "o": ["Over-hydration", "Nothing in particular", "Dehydration", "A certain infection"], "why": "It is a simple indicator." },
+    { "id": "b3-q9", "q": "Why observe the contact time of a chemical purification product?", "o": ["Because too short a time does not destroy all pathogens", "To save the product", "To change the taste", "Out of habit"], "why": "Effectiveness depends on dose and time." },
+    { "id": "b3-q10", "q": "Which is the only method that reliably eliminates bacteria, viruses and parasites without depending on equipment?", "o": ["Boiling", "Cloth filter", "Sugar tablet", "Settling"], "why": "Boiling destroys common pathogens." },
+    { "id": "b3-q11", "q": "You spot a clear stream in the forest. What should you do?", "o": ["Drink directly because it is clear", "Treat the water before drinking", "Add salt", "Drink a small amount untreated"], "why": "Clarity does not prove the absence of pathogens." }
+  ]
+}

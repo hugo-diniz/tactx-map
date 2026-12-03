@@ -1,0 +1,11 @@
+/* Lien reçu par e-mail : ?confirm=JETON (confirmer l'abonnement) ou ?unsub=JETON (se désabonner, après un clic de confirmation). */
+(function () {
+  var q = new URLSearchParams(location.search), $ = function (id) { return document.getElementById(id); }, post = function (u, t) { return fetch(u, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ t: t }) }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); }); };
+  var l; try { l = localStorage.getItem("tmw_lang"); } catch (e) { /* ignoré */ } var en = l === "en" || (l !== "fr" && /^en/i.test(navigator.language || ""));
+  var D = en ? { c: "Confirm your subscription", cd: "Confirming…", cok: "Thank you, you are subscribed to the TACTX MW newsletter.", u: "Unsubscribe", ud: "Click the button to stop receiving the newsletter.", ugo: "Unsubscribe me", uok: "You are unsubscribed. You will not receive any more newsletters.", bad: "This link is invalid or has expired.", back: "← TACTX MW" }
+    : { c: "Confirmer l'abonnement", cd: "Confirmation en cours…", cok: "Merci, vous êtes abonné(e) à la newsletter TACTX MW.", u: "Se désabonner", ud: "Cliquez sur le bouton pour ne plus recevoir la newsletter.", ugo: "Me désabonner", uok: "Vous êtes désabonné(e). Vous ne recevrez plus de newsletter.", bad: "Ce lien est invalide ou a expiré.", back: "← TACTX MW" };
+  document.documentElement.lang = en ? "en" : "fr"; $("back").textContent = D.back;
+  if (q.get("confirm")) { $("h").textContent = D.c; $("p").textContent = D.cd; post("../api/newsletter/confirm", q.get("confirm")).then(function () { $("p").textContent = D.cok; }).catch(function () { $("p").textContent = ""; $("m").className = "msg err"; $("m").textContent = D.bad; }); }
+  else if (q.get("unsub")) { $("h").textContent = D.u; $("p").textContent = D.ud; var b = $("go"); b.hidden = false; b.textContent = D.ugo; b.onclick = function () { b.disabled = true; post("../api/newsletter/unsubscribe", q.get("unsub")).then(function () { b.hidden = true; $("p").textContent = D.uok; }).catch(function () { b.disabled = false; $("m").className = "msg err"; $("m").textContent = D.bad; }); }; }
+  else { $("p").textContent = D.bad; }
+})();

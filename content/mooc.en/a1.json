@@ -1,0 +1,53 @@
+{
+  "id": "a1",
+  "title": "Reading a map: scale, legend, margins",
+  "summary": "What the map tells you before you even look at the ground: scale, date, conventional signs, marginal information.",
+  "objectives": ["Convert a scale into a real distance and back", "Read the legend and the conventional colours", "Use the marginal information (datum, declination, date, contour interval)"],
+  "lessons": [
+    {
+      "title": "Scale and distances",
+      "blocks": [
+        { "t": "p", "x": "A map is a reduction of the ground. The **scale** gives the ratio between a length on the map and the real length: at **1:25,000**, 1 cm on the map represents 25,000 cm on the ground, i.e. **250 m**. A grid square 4 cm wide is therefore worth 1 km." },
+        { "t": "ul", "x": ["1:25,000: 1 cm = 250 m · 4 cm = 1 km", "1:50,000: 1 cm = 500 m · 2 cm = 1 km", "1:100,000: 1 cm = 1 km", "1:250,000: 1 cm = 2.5 km"] },
+        { "t": "p", "x": "A scale is called **large** when the fraction is large: 1:25,000 is a larger scale than 1:100,000. It shows more detail over a smaller area. For walking, choose 1:25,000 or 1:50,000; 1:100,000 and 1:250,000 are used to plan long movements." },
+        { "t": "h", "x": "Measuring a distance" },
+        { "t": "p", "x": "Measure with a ruler, or with the **graduated edge** of the compass, then multiply. For a winding path, mark its length along the edge of a sheet of paper or follow the line with a piece of string, then compare it with the **scale bar** printed in the margin. This bar stays correct even if the map is enlarged or reduced on a photocopier, which is not true of the numerical ratio." },
+        { "t": "warn", "x": "The distance read on the map is a **horizontal** distance. On steep ground, the path you actually walk is longer, and so is the effort." },
+        { "t": "key", "x": ["Ratio 1:25,000 → 1 cm = 250 m", "A scale bar stays valid if the map is resized", "Map distance is horizontal, not the distance your feet cover"] }
+      ]
+    },
+    {
+      "title": "Legend and conventional signs",
+      "blocks": [
+        { "t": "p", "x": "The legend explains the **conventional signs**. They vary from one publisher to another: always read the legend of a map you do not know. A few very common conventions:" },
+        { "t": "ul", "x": ["**Blue**: water (streams, lakes, springs, marshes)", "**Green**: vegetation (forest, orchards, vineyards depending on the map)", "**Brown / orange**: relief (contour lines)", "**Black**: man-made features (buildings, boundaries, railways), and most of the text", "**Red, orange or yellow**: most often roads and dense built-up areas"] },
+        { "t": "p", "x": "Tell **points** (a building, a spring, a pylon), **lines** (track, river, boundary) and **areas** (forest, lake, built-up area) apart. Roads are ranked by width and style: paved road, unpaved road, track, path. A dotted track may have disappeared, or may be only a trace." },
+        { "t": "note", "x": "Allied military maps follow common standards (NATO) for their frame, grid and marginal information, but not for every sign: the legend remains the reference." },
+        { "t": "key", "x": ["Always read the legend of an unfamiliar map", "Usual colours: water blue, vegetation green, relief brown", "A dotted path is no guarantee that you can get through"] }
+      ]
+    },
+    {
+      "title": "Marginal information",
+      "blocks": [
+        { "t": "p", "x": "The margins contain what lets you use the map without making mistakes. Before any outing, locate:" },
+        { "t": "ul", "x": ["**The title and sheet number**, and the index of neighbouring sheets", "**The scale** and the scale bar", "**The contour interval** (difference in elevation between two contours)", "**The geodetic system (datum) and the projection**, for example WGS 84 and UTM", "**The declination diagram**: the angle between grid north and magnetic north, with the date and the annual change", "**The revision date**: roads, tracks and forests change"] },
+        { "t": "p", "x": "**Declination** changes slowly. An old map gives an out-of-date value: correct it with the annual change shown, or with a recent source." },
+        { "t": "warn", "x": "A map several years old may no longer show a track that has been erased, a housing estate, a closed area or a destroyed bridge. Always cross-check with the ground." },
+        { "t": "key", "x": ["Margins = the map's user manual", "Datum and projection must match your GPS", "Check the revision date and the declination"] }
+      ]
+    }
+  ],
+  "quiz": [
+    { "id": "a1-q1", "q": "On a 1:25,000 map, what real length do 6 cm represent?", "o": ["1.5 km", "6 km", "2.5 km", "600 m"], "why": "1 cm = 250 m, so 6 cm = 1,500 m = 1.5 km." },
+    { "id": "a1-q2", "q": "Which of these scales is the largest scale (the most detailed)?", "o": ["1:100,000", "1:50,000", "1:250,000", "1:25,000"], "why": "The smaller the denominator, the larger and more detailed the scale." },
+    { "id": "a1-q3", "q": "Two points are 8 cm apart on a 1:50,000 map. What is the real horizontal distance?", "o": ["8 km", "800 m", "400 m", "4 km"], "why": "1 cm = 500 m; 8 × 500 m = 4,000 m." },
+    { "id": "a1-q4", "q": "Why is the scale bar more reliable than the written ratio (1:25,000) when the map is photocopied?", "o": ["It takes the relief into account", "It is printed in colour", "It shows north", "It is reduced or enlarged along with the map"], "why": "The bar undergoes the same reduction as the map; the written ratio does not change." },
+    { "id": "a1-q5", "q": "What does the colour blue generally mean on a topographic map?", "o": ["Water", "Relief", "Main roads", "Military areas"], "why": "Blue denotes hydrography: streams, bodies of water, springs." },
+    { "id": "a1-q6", "q": "What does the contour interval tell you?", "o": ["The gap between two grid lines", "The difference in elevation between two neighbouring contour lines", "The distance between two roads", "The accuracy of the GPS"], "why": "It is the constant vertical gap between two consecutive contour lines." },
+    { "id": "a1-q7", "q": "You discover that the map is 15 years old. Which conclusion is the most reasonable?", "o": ["Just photocopy it to scale", "It is still reliable because relief does not change", "The relief is reliable, but tracks, buildings, forests and declination may be out of date", "It is unusable"], "why": "Natural relief changes little; man-made features, tracks and declination change." },
+    { "id": "a1-q8", "q": "Which marginal information should you pay particular attention to before using a GPS with a paper map?", "o": ["The datum and the projection", "The colour of the frame", "The name of the printer", "The weight of the paper"], "why": "A different datum can shift the position by tens to hundreds of metres." },
+    { "id": "a1-q9", "q": "Why does the distance measured on the map often underestimate the distance walked?", "o": ["Tracks are always straight", "Maps are always too small", "The ruler deforms", "It is horizontal, whereas the ground goes up and down"], "why": "The map gives a distance projected onto a horizontal plane." },
+    { "id": "a1-q10", "q": "A symbol made of fine dots for a path means that:", "o": ["It may exist but may be hard to see or gone", "It is forbidden", "It can be driven", "It is necessarily well waymarked"], "why": "Dots indicate a faint path: confirm it on the ground." },
+    { "id": "a1-q11", "q": "What is the real distance of 2 cm on a 1:100,000 map?", "o": ["20 km", "200 m", "500 m", "2 km"], "why": "1 cm = 1 km at this scale." }
+  ]
+}
