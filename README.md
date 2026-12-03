@@ -1,10 +1,40 @@
-# TACTX MW — cartes topographiques imprimables & site auto-hébergé
+<div align="center">
 
-**TACTX MW** est un site complet qui tourne chez vous avec Docker : un **générateur de cartes topographiques PDF** (TACTX MAP), une **bibliothèque de PDF**, une **formation de lecture de carte et de survie** (TACTX Field) avec attestation vérifiable, des **comptes**, une **newsletter**, et une application **Android autonome**.
+[README](README.md) · [Journal des versions](CHANGELOG.md) · [Licence MIT](LICENSE)
 
-> Version actuelle : **2.10.2** · [Journal des versions](CHANGELOG.md) · [Historique technique](docs/HISTORIQUE.md)
+<img src="docs/logo.svg" alt="TACTX" width="96" height="96">
 
-## Ce que contient le projet
+# TACTX MW / TACTX MAP
+
+**Des cartes de terrain exactes, et une bibliothèque de référence.**
+
+Un générateur de cartes topographiques imprimables, auto-hébergé, qui fonctionne chez vous et même hors ligne.
+
+[**Ouvrir le site**](https://hugo-diniz.github.io/tactx-map/) · Version **2.10.2**
+
+</div>
+
+## Fonctionnalités
+
+- Générez des cartes topographiques en **PDF** (US Letter, A4, A3) ou en **KMZ**, du 1:5 000 au 1:250 000
+- Grille MGRS, relief, courbes de niveau, déclinaison magnétique, cartouche et QR code
+- Une **bibliothèque de PDF** avec recherche plein texte et OCR
+- Une formation **TACTX Field** : 14 modules, exercices, examen et attestation, en français et en anglais
+- Un compte unique pour tout le site, une newsletter, une administration complète
+- Vos données restent chez vous : tout tourne avec Docker, sans service externe obligatoire
+- Une **application Android autonome** et une version web autonome sur GitHub Pages
+
+## Captures d'écran
+
+<p align="center">
+  <img src="docs/screenshots/accueil.png" alt="Accueil" width="48%">
+  <img src="docs/screenshots/formation.png" alt="Formation" width="48%">
+</p>
+<p align="center">
+  <img src="docs/screenshots/bibliotheque.png" alt="Bibliothèque" width="48%">
+</p>
+
+## Les pages du site
 
 | Adresse | Contenu |
 |---|---|
