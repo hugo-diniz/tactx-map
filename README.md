@@ -120,3 +120,7 @@ docs/           historique technique détaillé
 - Les fonds de carte et le relief viennent de services externes (OpenStreetMap et autres) : Internet est nécessaire pour la carte, sauf cache hors ligne.
 - L'envoi direct d'e-mails depuis un domicile échoue souvent (port 25 bloqué, mauvaise réputation d'IP) : utilisez un relais comme Brevo.
 - L'application Android n'a pas été validée sur tous les modèles de téléphone.
+
+## Licence
+
+[MIT](LICENSE) © 2026 Hugo Diniz.
