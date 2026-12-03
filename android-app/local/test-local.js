@@ -8,6 +8,8 @@ let ok = 0, ko = 0; const t = (n, c, x) => { c ? ok++ : (ko++, console.log("ÉCH
   const b = await chromium.launch(), ctx = await b.newContext(), pg = await ctx.newPage(); pg.on("pageerror", (e) => console.log("pageerror", e.message));
   await pg.goto(base + "/mooc/"); await pg.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 20000 }).catch(() => {}); await pg.waitForTimeout(1500);
   const call = (m, u, body) => pg.evaluate(async ([m, u, body]) => { const r = await fetch(u, { method: m, headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined }); let j = null; try { j = await r.json(); } catch {} return { s: r.status, j }; }, [m, u, body]);
+  t("la carte est dans l'application", fs.existsSync(path.join(www, "map", "index.html")) && fs.existsSync(path.join(www, "map", "app.js")));
+  t("scripts de démarrage relatifs (sous-dossier)", !/src="\/tmw-boot/.test(fs.readFileSync(path.join(www, "index.html"), "utf8")) && /src="\.\.\/tmw-boot/.test(fs.readFileSync(path.join(www, "mooc", "index.html"), "utf8")));
   let r = await call("GET", "/api/health"); t("health", r.s === 200, JSON.stringify(r));
   r = await call("GET", "/api/newsletter/config"); t("newsletter masquée sans courrier", r.s === 200 && r.j.enabled === false, JSON.stringify(r));
   r = await call("GET", "/api/mooc/course"); t("course fr", r.s === 200 && r.j && (r.j.modules || r.j.course || r.j).length, JSON.stringify(r).slice(0, 200));

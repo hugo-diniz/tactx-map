@@ -4,6 +4,7 @@
 import initSqlJs from "sql.js/dist/sql-wasm-browser.js";
 import wasmBinary from "sql.js/dist/sql-wasm-browser.wasm";
 const { createServer } = require("../../api/server.js");
+const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, ""), rel = (p) => (BASE && p.startsWith(BASE) ? p.slice(BASE.length) : p) || "/";   // sous-dossier (GitHub Pages) ou racine
 const VERSION = "tmw-local-1", TILES = "tmw-tiles-v1";
 
 /* ---------- IndexedDB (clé/valeur) ---------- */
@@ -56,10 +57,10 @@ async function api(request) {
       await boot();
       const u = new URL(request.url), m = request.method, body = m === "GET" || m === "HEAD" ? new Uint8Array() : new Uint8Array(await request.arrayBuffer());
       const headers = {}; request.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; }); headers.host = u.host; const ck = cookieHeader(); if (ck) headers.cookie = ck;
-      const req = new FakeReq(m, u.pathname + u.search, headers, body), res = new FakeRes();
+      const req = new FakeReq(m, rel(u.pathname) + u.search, headers, body), res = new FakeRes();
       await server.handler(req, res); await res.done;
       absorb(res.headers["set-cookie"]); delete res.headers["set-cookie"];
-      if (m !== "GET" && m !== "HEAD") await persist(); else if (u.pathname.startsWith("/api/me/") || u.pathname.startsWith("/api/mooc/")) await idbSet("jar", jar);
+      if (m !== "GET" && m !== "HEAD") await persist(); else if (rel(u.pathname).startsWith("/api/me/") || rel(u.pathname).startsWith("/api/mooc/")) await idbSet("jar", jar);
       const h = new Headers(); for (const k in res.headers) h.set(k, [].concat(res.headers[k]).join(", "));
       return new Response([204, 304].includes(res.statusCode) ? null : Buffer.concat(res.chunks), { status: res.statusCode, headers: h });
     } catch (e) { return new Response(JSON.stringify({ error: "Serveur local : " + (e && e.message || e) }), { status: 500, headers: { "content-type": "application/json" } }); }
@@ -70,13 +71,13 @@ async function api(request) {
 /* ---------- cache des tuiles (/p/…) ---------- */
 const UP = { ofm: "https://tiles.openfreemap.org/", terr: "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/", sea: "https://tiles.openseamap.org/seamark/" };
 async function tiles(request) {
-  const u = new URL(request.url), m = u.pathname.match(/^\/p\/(ofm|terr|sea)\/(.*)$/); if (!m) return new Response("", { status: 404 });
+  const u = new URL(request.url), m = rel(u.pathname).match(/^\/p\/(ofm|terr|sea)\/(.*)$/); if (!m) return new Response("", { status: 404 });
   const cache = await caches.open(TILES), key = new Request(u.origin + u.pathname + u.search), hit = await cache.match(key), isStyle = m[1] === "ofm" && /^(styles\/|planet$)/.test(m[2]);
   if (hit && !isStyle) return hit;                                              // tuiles, polices, sprites : conservés
   try {
     const r = await fetch(UP[m[1]] + m[2] + u.search, { mode: "cors" });
     if (!r.ok) return hit || r;
-    if (isStyle) { const txt = (await r.text()).split("https://tiles.openfreemap.org/").join(u.origin + "/p/ofm/"), resp = new Response(txt, { headers: { "content-type": "application/json" } }); await cache.put(key, resp.clone()); return resp; }
+    if (isStyle) { const txt = (await r.text()).split("https://tiles.openfreemap.org/").join(u.origin + BASE + "/p/ofm/"), resp = new Response(txt, { headers: { "content-type": "application/json" } }); await cache.put(key, resp.clone()); return resp; }
     await cache.put(key, r.clone()); return r;
   } catch { return hit || new Response("", { status: 504 }); }                  // hors ligne : ce qui est en cache, sinon rien
 }
@@ -94,7 +95,8 @@ self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url); if (u.origin !== self.location.origin) return;
-  if (u.pathname.startsWith("/api/")) e.respondWith(api(e.request)); else if (u.pathname.startsWith("/p/")) e.respondWith(tiles(e.request));
-  else if (e.request.method === "GET" && u.pathname !== "/sw.js") e.respondWith(assets(e.request));
+  const p = rel(u.pathname);
+  if (p.startsWith("/api/")) e.respondWith(api(e.request)); else if (p.startsWith("/p/")) e.respondWith(tiles(e.request));
+  else if (e.request.method === "GET" && p !== "/sw.js") e.respondWith(assets(e.request));
 });
 self.addEventListener("message", (e) => { if (e.data === "version" && e.source) e.source.postMessage(VERSION); });

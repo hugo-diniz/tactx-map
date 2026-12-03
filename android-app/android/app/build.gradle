@@ -12,8 +12,8 @@ android {
         def clear = "false"
         if (cfgFile.exists()) { def cfg = new groovy.json.JsonSlurper().parse(cfgFile); if (cfg.server && cfg.server.cleartext == true) clear = "true" }
         manifestPlaceholders = [usesCleartextTraffic: clear]
-        versionCode 21001
-        versionName "2.10.1"
+        versionCode 21002
+        versionName "2.10.2"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

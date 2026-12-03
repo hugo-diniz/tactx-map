@@ -2,6 +2,11 @@
 
 Toutes les versions de TACTX MW / TACTX MAP, de la plus récente à la plus ancienne. Le détail technique de chaque étape est dans [docs/HISTORIQUE.md](docs/HISTORIQUE.md).
 
+## 2.10.2 — Site sur GitHub Pages
+*Amélioration · 03/12/2026*
+
+Le site est publié sur GitHub Pages (https://hugo-diniz.github.io/tactx-map/) : c'est la version autonome, qui fonctionne dans le navigateur de chaque visiteur (comptes et données restent sur son appareil). Ni newsletter, ni e-mail, ni veille de stage. Correctif : la carte était absente de l'application Android depuis la 2.10.0.
+
 ## 2.10.1 — Veille de stage : sources sans clé
 *Amélioration · 23/11/2026*
 

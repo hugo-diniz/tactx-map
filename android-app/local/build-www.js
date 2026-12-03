@@ -5,7 +5,9 @@ const fs = require("fs"), path = require("path"), esbuild = require("esbuild");
 const root = path.join(__dirname, "..", ".."), www = path.join(__dirname, "..", "www"), here = __dirname;
 const cp = (a, b) => fs.cpSync(a, b, { recursive: true, filter: (s) => !/(^|\/)(\.DS_Store|node_modules)$/.test(s) });
 fs.rmSync(www, { recursive: true, force: true }); fs.mkdirSync(www, { recursive: true });
-cp(path.join(root, "site"), www); fs.rmSync(path.join(www, "stage"), { recursive: true, force: true });   // la veille de stage (page privée) n'existe pas dans l'application cp(path.join(root, "web"), path.join(www, "map"));
+cp(path.join(root, "site"), www);
+fs.rmSync(path.join(www, "stage"), { recursive: true, force: true });           // la veille de stage (page privée) n'existe pas dans l'application
+cp(path.join(root, "web"), path.join(www, "map"));
 fs.copyFileSync(path.join(root, "content", "default.json"), path.join(www, "content.default.json"));
 const shim = (f) => path.join(here, "shims", f), stub = shim("empty.js");
 esbuild.buildSync({
@@ -16,5 +18,5 @@ esbuild.buildSync({
 });
 fs.copyFileSync(path.join(here, "tmw-boot.js"), path.join(www, "tmw-boot.js"));
 /* chaque page charge d'abord tmw-boot.js : il installe le serveur local à la première ouverture */
-let pages = 0; (function walk(d) { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); if (fs.statSync(p).isDirectory()) { if (n !== "vendor") walk(p); } else if (n.endsWith(".html")) { const s = fs.readFileSync(p, "utf8"); if (!s.includes("tmw-boot.js")) { fs.writeFileSync(p, s.replace(/<head>/i, '<head>\n<script src="/tmw-boot.js"></script>')); pages++; } } } })(www);
+let pages = 0; (function walk(d) { for (const n of fs.readdirSync(d)) { const p = path.join(d, n); if (fs.statSync(p).isDirectory()) { if (n !== "vendor") walk(p); } else if (n.endsWith(".html")) { const s = fs.readFileSync(p, "utf8"); if (!s.includes("tmw-boot.js")) { fs.writeFileSync(p, s.replace(/<head>/i, '<head>\n<script src="' + "../".repeat(path.relative(www, path.dirname(p)).split(path.sep).filter(Boolean).length) + 'tmw-boot.js"></script>')); pages++; } } } })(www);
 console.log("www prêt :", pages, "pages, sw.js", Math.round(fs.statSync(path.join(www, "sw.js")).size / 1024), "Ko");

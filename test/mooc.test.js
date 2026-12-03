@@ -72,8 +72,8 @@ const src = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "content", "mo
   assert.strictEqual(require("../package.json").version, require("../api/version.js"), "package.json et api/version.js alignés"); assert(/^[12]\.\d+\.\d+$/.test(require("../api/version.js")), "version 1.x ou 2.x");
   { const db = srv.db, notes = db.prepare("SELECT version FROM notes").all().map((r) => r.version); assert(notes.includes("1.0.0") && notes.includes("1.6.0") && notes.includes("2.0.0") && notes.includes(require("../api/version.js")) && !notes.some((v) => /^v\d/.test(v)), "notes de version renumérotées : " + notes); }
   { // mise à jour : une base existante reçoit les nouvelles notes d'origine, une seule fois
-    const { open } = require("../api/db.js"), f = path.join(dir, "old.db"); let o = open(f); o.db.prepare("DELETE FROM notes WHERE version=?").run("2.10.1"); o.db.prepare("DELETE FROM settings WHERE key='seeded'").run(); o.db.close();
-    o = open(f); assert.strictEqual(o.db.prepare("SELECT COUNT(*) n FROM notes WHERE version=?").get("2.10.1").n, 1, "note 2.6.0 ajoutée à une base existante"); o.db.prepare("DELETE FROM notes WHERE version=?").run("2.10.1"); o.db.close();
-    o = open(f); assert.strictEqual(o.db.prepare("SELECT COUNT(*) n FROM notes WHERE version=?").get("2.10.1").n, 0, "une note supprimée n'est pas rajoutée"); o.db.close(); }
+    const { open } = require("../api/db.js"), f = path.join(dir, "old.db"); let o = open(f); o.db.prepare("DELETE FROM notes WHERE version=?").run("2.10.2"); o.db.prepare("DELETE FROM settings WHERE key='seeded'").run(); o.db.close();
+    o = open(f); assert.strictEqual(o.db.prepare("SELECT COUNT(*) n FROM notes WHERE version=?").get("2.10.2").n, 1, "note 2.6.0 ajoutée à une base existante"); o.db.prepare("DELETE FROM notes WHERE version=?").run("2.10.2"); o.db.close();
+    o = open(f); assert.strictEqual(o.db.prepare("SELECT COUNT(*) n FROM notes WHERE version=?").get("2.10.2").n, 0, "une note supprimée n'est pas rajoutée"); o.db.close(); }
   srv.close(); srv.db.close(); fs.rmSync(dir, { recursive: true, force: true }); console.log(`mooc OK (${nq} questions)`);
 })().catch((e) => { console.error("ECHEC", e); process.exit(1); });

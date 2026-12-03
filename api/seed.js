@@ -1,5 +1,8 @@
 /* Notes de version initiales (historique du projet), insérées au premier démarrage si la base est vide. */
 module.exports = [
+  ["2.10.2", "improvement", "2026-12-03", "Site sur GitHub Pages", "Site on GitHub Pages",
+    "Le site est publié sur GitHub Pages (https://hugo-diniz.github.io/tactx-map/) : c'est la version autonome, qui fonctionne dans le navigateur de chaque visiteur (comptes et données restent sur son appareil). Ni newsletter, ni e-mail, ni veille de stage. Correctif : la carte était absente de l'application Android depuis la 2.10.0.",
+    "The site is published on GitHub Pages (https://hugo-diniz.github.io/tactx-map/): this is the standalone version, running in each visitor's browser (accounts and data stay on their device). No newsletter, e-mail or internship watch. Fix: the map was missing from the Android app since 2.10.0."],
   ["2.10.1", "improvement", "2026-11-23", "Veille de stage : sources sans clé", "Internship watch: keyless sources",
     "La veille de stage propose des sources prêtes à l'emploi (HelloWork, PASS, défense / aéronautique) et lit désormais les listes paginées, avec un motif d'adresse des offres et l'option « page déjà filtrée sur les stages ».",
     "The internship watch now offers ready-made keyless sources (HelloWork, PASS, defence / aerospace) and reads paginated lists, with an offer-URL pattern and a \"page already filtered on internships\" option."],

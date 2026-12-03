@@ -1,6 +1,6 @@
 {
   "name": "tactx-mw-android",
-  "version": "2.10.1",
+  "version": "2.10.2",
   "private": true,
   "description": "TACTX MW — application Android autonome (Capacitor + serveur TACTX MW embarqué)",
   "scripts": {

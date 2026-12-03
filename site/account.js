@@ -13,10 +13,11 @@
   var S = { user: null, prefs: null }, listeners = [], mem = null;
   var fire = function (what) { listeners.slice().forEach(function (f) { try { f(what, S); } catch (e) { /* écouteur fautif ignoré */ } }); };
 
+  var ROOT = (document.currentScript && document.currentScript.src ? document.currentScript.src.replace(/[^\/]*$/, "") : location.origin + "/");   // racine du site (fonctionne aussi sous un sous-dossier, ex. GitHub Pages)
   function http(method, path, body) {
     var o = { method: method, credentials: "same-origin", headers: {} };
     if (body !== undefined) { o.headers["content-type"] = "application/json"; o.body = JSON.stringify(body); } else if (method !== "GET") o.headers["content-type"] = "application/json";
-    return fetch("/api/" + path, o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.error || "Erreur " + r.status); e.status = r.status; throw e; } return j; }); });
+    return fetch(ROOT + "api/" + path, o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.error || "Erreur " + r.status); e.status = r.status; throw e; } return j; }); });
   }
 
   /* ---- stockage local (non connecté) ---- */

@@ -7,11 +7,12 @@ const SCALES = { 5000: "1:5,000", 10000: "1:10,000", 15000: "1:15,000", 24000: "
 const CI = { 5000: 5, 10000: 5, 15000: 10, 24000: 20, 25000: 20, 48000: 40, 50000: 40, 100000: 40, 200000: 100, 250000: 100 };          // équidistance (m)
 const PAPERS = { letter: "US Letter", a4: "A4", a3: "A3" };
 /* cache local (nginx) : les tuiles passent par /p/… et sont conservées, la carte fonctionne alors sans réseau pour les zones déjà vues */
+const ROOT = (document.currentScript && document.currentScript.src ? document.currentScript.src : location.href).replace(/map\/[^\/]*$/, "");   // racine du site (sous-dossier possible : GitHub Pages)
 const OFFLINE = (() => { try { return localStorage.getItem("offline") === "1"; } catch { return false; } })();
-const STYLE_URL = OFFLINE ? "/p/ofm/styles/liberty" : "https://tiles.openfreemap.org/styles/liberty";
-const TERR = OFFLINE ? location.origin + "/p/terr/{z}/{x}/{y}.png" : "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
+const STYLE_URL = OFFLINE ? ROOT + "p/ofm/styles/liberty" : "https://tiles.openfreemap.org/styles/liberty";
+const TERR = OFFLINE ? ROOT + "p/terr/{z}/{x}/{y}.png" : "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
 const FLOOD = "https://hazards.fema.gov/arcgis/services/public/NFHLWMS/MapServer/WMSServer?service=WMS&request=GetMap&layers=12&crs=EPSG:3857&format=image/png&width=256&height=256&version=1.3.0&styles=&TRANSPARENT=TRUE&bbox={bbox-epsg-3857}";
-const SEAMARK = OFFLINE ? location.origin + "/p/sea/{z}/{x}/{y}.png" : "https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png";
+const SEAMARK = OFFLINE ? ROOT + "p/sea/{z}/{x}/{y}.png" : "https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png";
 const gs = (id) => { try { return map.getSource(id); } catch { return null; } };
 const FC = (f = []) => ({ type: "FeatureCollection", features: f });
 let INFRA = { power: FC(), pipe: FC(), tac: FC(), tacArea: FC() }, GRID = { lines: FC(), labels: FC() };
@@ -594,7 +595,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && MEAS.on)
 /* ---------- cache local (hors ligne) : nginx garde les tuiles ; « Enregistrer cette zone » les précharge ---------- */
 $("offl").checked = OFFLINE; $("prefetch").disabled = !OFFLINE;
 $("offl").onchange = async (e) => { const on = e.target.checked, m = $("offmsg");
-  if (on) { try { const r = await fetch("/p/ofm/styles/liberty"); if (!r.ok) throw new Error(r.status); } catch { e.target.checked = false; m.textContent = t("Cache proxy not available here (use the Docker version)."); return; } }
+  if (on) { try { const r = await fetch(ROOT + "p/ofm/styles/liberty"); if (!r.ok) throw new Error(r.status); } catch { e.target.checked = false; m.textContent = t("Cache proxy not available here (use the Docker version)."); return; } }
   try { localStorage.setItem("offline", on ? "1" : "0"); } catch { /* stockage indisponible */ } location.reload(); };
 const tileXY = (lon, lat, z) => { const n = 2 ** z, r = lat * Math.PI / 180; return [Math.floor((lon + 180) / 360 * n), Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n)]; };
 $("prefetch").onclick = async () => {

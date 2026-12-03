@@ -2,7 +2,7 @@
 
 **TACTX MW** est un site complet qui tourne chez vous avec Docker : un **générateur de cartes topographiques PDF** (TACTX MAP), une **bibliothèque de PDF**, une **formation de lecture de carte et de survie** (TACTX Field) avec attestation vérifiable, des **comptes**, une **newsletter**, et une application **Android autonome**.
 
-> Version actuelle : **2.10.1** · [Journal des versions](CHANGELOG.md) · [Historique technique](docs/HISTORIQUE.md)
+> Version actuelle : **2.10.2** · [Journal des versions](CHANGELOG.md) · [Historique technique](docs/HISTORIQUE.md)
 
 ## Ce que contient le projet
 
@@ -68,6 +68,15 @@ Toutes les variables sont facultatives sauf le choix d'un mot de passe administr
 - **[E-mails, newsletter et SMTP](TUTO-smtp.md)** : Brevo ou serveur intégré, DNS (SPF, DKIM, DMARC), rédaction d'une newsletter.
 - **[Veille de stage](TUTO-stage.md)** : sources, notes des offres, suivi des candidatures, e-mails de synthèse.
 - **[Application Android](android-app/README-ANDROID.md)** : application autonome ou connectée à votre serveur, compilation de l'APK.
+
+## Site sur GitHub Pages
+
+Le site est publié automatiquement sur **https://hugo-diniz.github.io/tactx-map/** (workflow `.github/workflows/pages.yml`, à chaque mise à jour de `main`).
+
+C'est la **version autonome** (celle de l'application Android) : le serveur TACTX tourne dans le navigateur du visiteur, et ses comptes, favoris et progression restent sur son appareil. Le premier compte créé y est administrateur de son propre navigateur.
+Ne sont pas disponibles : newsletter, envoi d'e-mails, veille de stage et partage entre visiteurs. Pour tout cela, utilisez la version Docker.
+
+Activation (une seule fois) : dépôt GitHub → **Settings → Pages → Source : GitHub Actions**.
 
 ## Application Android
 
